@@ -1,0 +1,1008 @@
+<!-- =========================================================
+  RLT EDZARO | HOW TO RECORD GST PURCHASE ENTRIES IN TALLYPRIME
+  Angular component template
+========================================================= -->
+<div class="ledger-blog-page" id="top">
+    <!-- HERO -->
+    <section class="article-hero" aria-labelledby="article-title">
+        <div class="container">
+            <div class="article-hero-content">
+                <button type="button" class="back-to-blog" (click)="goToBlogs()">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    Back to Blog
+                </button>
+
+                <div class="article-category">
+                    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                    Tally &amp; Finance
+                </div>
+
+                <h1 id="article-title">How to Record <span>GST Purchase Entries</span> in TallyPrime</h1>
+                <p class="article-intro">
+                    Learn how to record GST purchases in TallyPrime, configure supplier and purchase ledgers,
+                    calculate CGST, SGST and IGST, understand input tax credit, and review practical purchase examples.
+                </p>
+
+                <div class="article-meta" aria-label="Article information">
+                    <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 13–16 min read</span>
+                    <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Beginner guide</span>
+                    <span><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> GST purchase accounting</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLE BODY -->
+    <section class="article-section">
+        <div class="container article-layout">
+            <article class="article-content">
+                <!-- QUICK ANSWER -->
+                <section class="quick-answer" id="quick-answer">
+                    <div class="quick-answer-label"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick Answer
+                    </div>
+                    <h2>How do you record a GST purchase entry in TallyPrime?</h2>
+                    <p>
+                        Verify that GST is enabled and the supplier, purchase ledger, stock item or service details are
+                        configured.
+                        Open <strong>Vouchers</strong>, select the <strong>Purchase</strong> voucher using
+                        <strong>F9</strong>, enter
+                        the supplier invoice details, record the taxable purchase value, verify the applicable CGST/SGST
+                        or IGST,
+                        review the invoice total and save the voucher. Check the purchase register, supplier ledger and
+                        GST reports afterwards.
+                    </p>
+                    <div class="quick-answer-footer">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        Recording GST in a purchase voucher does not automatically make the tax eligible for input tax
+                        credit. Verify ITC conditions and restrictions before claiming credit.
+                    </div>
+                </section>
+
+                <!-- 01 INTRODUCTION -->
+                <section class="article-block" id="introduction">
+                    <div class="section-number">01 / GETTING STARTED</div>
+                    <h2>How to Record GST Purchase Entries in TallyPrime</h2>
+                    <p>
+                        Recording GST purchase entries in TallyPrime is an essential accounting skill for business
+                        owners,
+                        accounting students and aspiring accountants. When a business purchases goods or services, it
+                        needs to
+                        record the purchase value, applicable Goods and Services Tax (GST), supplier details, and
+                        payment or
+                        outstanding balance accurately.
+                    </p>
+                    <p>
+                        TallyPrime helps businesses record purchase transactions, calculate applicable GST, maintain
+                        supplier
+                        accounts and manage accounting reports. Accurate GST accounting depends on selecting the correct
+                        ledgers,
+                        entering the right tax classification and checking whether input tax credit (ITC) is eligible.
+                    </p>
+                    <p>
+                        This guide explains local and interstate purchases, CGST, SGST and IGST calculations, practical
+                        examples
+                        and common purchase-entry mistakes.
+                    </p>
+                    <div class="quote-box">
+                        <span class="quote-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                        <strong>A correct GST purchase entry records the purchase or expense value, applicable tax and
+                            supplier liability or payment, while treating input tax credit according to the actual
+                            eligibility conditions.</strong>
+                    </div>
+                </section>
+
+                <!-- 02 WHAT IS GST PURCHASE ENTRY -->
+                <section class="article-block" id="what-is-gst-purchase-entry">
+                    <div class="section-number">02 / UNDERSTAND THE BASICS</div>
+                    <h2>What Is a GST Purchase Entry in TallyPrime?</h2>
+                    <p>
+                        A GST purchase entry records a business transaction involving the purchase of goods or services
+                        subject
+                        to applicable GST rules. It typically includes the supplier name and invoice details, purchase
+                        value,
+                        tax rate, CGST and SGST or IGST, and the supplier payable or payment details.
+                    </p>
+                    <div class="example-card">
+                        <div class="example-heading">
+                            <span class="example-number">₹</span>
+                            <div><span class="example-kicker">ILLUSTRATIVE CALCULATION</span>
+                                <h3>Purchase of goods worth ₹10,000</h3>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="article-table compact-table">
+                                <thead>
+                                    <tr>
+                                        <th>Particulars</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Purchase value</td>
+                                        <td>₹10,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>GST at 18%</td>
+                                        <td>₹1,800</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total invoice value</strong></td>
+                                        <td><strong>₹11,800</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="example-note">The actual tax treatment depends on the nature of the supply and
+                            applicable GST rules. The GST amount is not automatically eligible for ITC.</p>
+                    </div>
+                </section>
+
+                <!-- 03 IMPORTANCE -->
+                <section class="article-block" id="why-gst-purchase-entries">
+                    <div class="section-number">03 / WHY ACCURACY MATTERS</div>
+                    <h2>Why Is It Important to Record GST Purchase Entries Correctly?</h2>
+                    <p>Accurate GST purchase entries help businesses maintain reliable accounting records and support
+                        GST compliance.</p>
+                    <div class="steps-list">
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Correct purchase accounting</strong>
+                                <p>Record the value of goods and services purchased using the appropriate purchase or
+                                    expense ledger.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Accurate GST calculations</strong>
+                                <p>Apply the appropriate tax classification and rate to the transaction.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Input tax credit tracking</strong>
+                                <p>Identify and record eligible ITC only after checking the applicable conditions.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Supplier balance management</strong>
+                                <p>Maintain accurate amounts payable to suppliers and track settlements.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>GST reconciliation and reporting</strong>
+                                <p>Review purchase records against relevant GST statements and accounting reports.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p>For accounting students, practising GST purchase entries develops practical bookkeeping and
+                        taxation skills.</p>
+                </section>
+
+                <!-- 04 TYPES -->
+                <section class="article-block" id="gst-purchase-types">
+                    <div class="section-number">04 / PURCHASE TRANSACTION TYPES</div>
+                    <h2>Types of GST Purchase Entries in TallyPrime</h2>
+                    <p>The GST treatment of a purchase depends on the transaction, the supplier and the applicable tax
+                        rules.</p>
+                    <div class="concept-grid">
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-location-dot"
+                                    aria-hidden="true"></i></span><strong>Local Purchase</strong>
+                            <p>An eligible intra-state purchase generally attracts CGST and SGST, or CGST and UTGST
+                                where applicable.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-globe"
+                                    aria-hidden="true"></i></span><strong>Interstate Purchase</strong>
+                            <p>An eligible inter-state purchase generally attracts IGST, subject to the applicable
+                                place-of-supply rules.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-boxes-stacked"
+                                    aria-hidden="true"></i></span><strong>Purchase of Goods</strong>
+                            <p>Records stock items or other goods with the relevant item, quantity, rate, taxable value
+                                and GST classification.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-briefcase"
+                                    aria-hidden="true"></i></span><strong>Purchase of Services</strong>
+                            <p>Records professional services, consultancy and other business services using an
+                                appropriate service or expense ledger.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-arrows-rotate"
+                                    aria-hidden="true"></i></span><strong>Reverse Charge Purchase</strong>
+                            <p>Certain transactions may require the recipient to pay GST under the Reverse Charge
+                                Mechanism (RCM).</p>
+                        </div>
+                    </div>
+                    <div class="warning-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <p>Do not treat every purchase as a standard supplier-charged GST transaction. Verify the nature
+                            of supply, place of supply, applicable GST rules and whether reverse charge applies.</p>
+                    </div>
+                    <p>For a separate explanation of RCM entries, read <a
+                            routerLink="/how-to-record-reverse-charge-entries-in-tallyprime">How to Record Reverse
+                            Charge Entries in TallyPrime</a>.</p>
+                </section>
+
+                <!-- 05 PREREQUISITES -->
+                <section class="article-block" id="prerequisites">
+                    <div class="section-number">05 / PREPARE YOUR COMPANY</div>
+                    <h2>Prerequisites Before Recording GST Purchase Entries</h2>
+                    <p>Verify the company, supplier and purchase configuration before creating a purchase voucher.</p>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-number">01</span>
+                            <div class="timeline-content"><span class="timeline-label">COMPANY GST SETTINGS</span>
+                                <h3>Enable GST in TallyPrime</h3>
+                                <p>Open the relevant company and check its statutory and taxation settings. Verify GST
+                                    registration details, state and registration type, then save the configuration. Menu
+                                    names may vary by TallyPrime release.</p>
+                                <p>Need help with the initial setup? Read <a
+                                        routerLink="/how-to-enable-gst-in-tallyprime">How to Enable GST in
+                                        TallyPrime</a>.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">02</span>
+                            <div class="timeline-content"><span class="timeline-label">SUPPLIER MASTER</span>
+                                <h3>Create or Verify the Supplier Ledger</h3>
+                                <p>Check the supplier name, address, state, GSTIN where applicable, registration type
+                                    and other relevant details. A typical credit-purchase supplier ledger is grouped
+                                    under <strong>Sundry Creditors</strong>.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">03</span>
+                            <div class="timeline-content"><span class="timeline-label">PURCHASE CLASSIFICATION</span>
+                                <h3>Create or Verify the Purchase Ledger</h3>
+                                <p>Use an appropriate purchase ledger, such as Local Purchase, Interstate Purchase,
+                                    Purchase of Raw Materials, Purchase of Trading Goods or Purchase of Services.
+                                    Configure GST applicability and tax classification according to the transaction.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">04</span>
+                            <div class="timeline-content"><span class="timeline-label">ITEM OR SERVICE DETAILS</span>
+                                <h3>Create Stock Items or Expense Ledgers</h3>
+                                <p>For goods, verify the item description, unit of measurement, HSN and applicable GST
+                                    details. For services, configure the appropriate service or expense ledger and
+                                    relevant classification. Different products and services may have different tax
+                                    treatments.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>GST
+                            configuration should be checked at the company, supplier, purchase ledger, item or service
+                            and transaction levels. Creating a purchase ledger alone does not complete the entire GST
+                            setup.</span></div>
+                    <p>You can also review <a routerLink="/create-gst-ledgers-in-tallyprime">How to Create GST Ledgers
+                            in TallyPrime</a> before recording tax transactions.</p>
+                </section>
+
+                <!-- 06 STEP BY STEP -->
+                <section class="article-block" id="record-gst-purchase">
+                    <div class="section-number">06 / PURCHASE VOUCHER WORKFLOW</div>
+                    <h2>How to Record GST Purchase Entries in TallyPrime: Step-by-Step</h2>
+                    <p>Consider ABC Traders purchasing goods worth ₹10,000 from a supplier in Tamil Nadu. For this
+                        illustration, assume an eligible intra-state taxable purchase at an illustrative GST rate of
+                        18%.</p>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-number">01</span>
+                            <div class="timeline-content"><span class="timeline-label">OPEN VOUCHER</span>
+                                <h3>Open the Purchase Voucher</h3>
+                                <ul>
+                                    <li>Open TallyPrime and select the relevant company.</li>
+                                    <li>Open the <strong>Vouchers</strong> screen.</li>
+                                    <li>Select the <strong>Purchase</strong> voucher.</li>
+                                    <li>Choose the appropriate voucher entry mode.</li>
+                                </ul>
+                                <p><strong>F9</strong> is commonly used to select a Purchase voucher in TallyPrime.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">02</span>
+                            <div class="timeline-content"><span class="timeline-label">SUPPLIER DETAILS</span>
+                                <h3>Select the Supplier Ledger</h3>
+                                <p>Select the supplier from whom the goods or services were purchased. Enter or verify
+                                    the supplier invoice number, invoice date, GSTIN and registration details where
+                                    relevant.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">03</span>
+                            <div class="timeline-content"><span class="timeline-label">PURCHASE ACCOUNT</span>
+                                <h3>Enter the Purchase Ledger</h3>
+                                <p>Select the appropriate purchase ledger, such as Local Purchase or Purchase of Trading
+                                    Goods. The correct ledger depends on the nature of the transaction and the company's
+                                    accounting setup.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">04</span>
+                            <div class="timeline-content"><span class="timeline-label">GOODS OR SERVICES</span>
+                                <h3>Enter the Stock Item or Service</h3>
+                                <p>For goods, select the stock item and enter the item name, quantity, rate, amount and
+                                    applicable GST classification. For a service purchase, select the appropriate
+                                    service or expense ledger and enter the taxable value.</p>
+                                <p>Verify the taxable value before applying GST.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">05</span>
+                            <div class="timeline-content"><span class="timeline-label">TAX CALCULATION</span>
+                                <h3>Apply the Applicable GST</h3>
+                                <p>For this example, assume CGST at 9% and SGST at 9% apply.</p>
+                                <div class="table-responsive">
+                                    <table class="article-table compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Particulars</th>
+                                                <th>Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Purchase value</td>
+                                                <td>₹10,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td>CGST at 9%</td>
+                                                <td>₹900</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SGST at 9%</td>
+                                                <td>₹900</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total GST</td>
+                                                <td>₹1,800</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Total invoice value</strong></td>
+                                                <td><strong>₹11,800</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>TallyPrime can calculate tax when the company, supplier, purchase ledger, item or
+                                    service and transaction details are configured correctly. For an eligible
+                                    inter-state supply, the appropriate IGST treatment should apply instead.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">06</span>
+                            <div class="timeline-content"><span class="timeline-label">VOUCHER REVIEW</span>
+                                <h3>Verify the Purchase Voucher</h3>
+                                <ul>
+                                    <li>Supplier name and invoice details.</li>
+                                    <li>Purchase or expense ledger.</li>
+                                    <li>Item description and quantity, where applicable.</li>
+                                    <li>Taxable value and applicable GST rate.</li>
+                                    <li>CGST and SGST or IGST.</li>
+                                    <li>Total invoice value and additional charges or discounts.</li>
+                                </ul>
+                                <p>Confirm that the tax treatment matches the actual transaction.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">07</span>
+                            <div class="timeline-content"><span class="timeline-label">SAVE VOUCHER</span>
+                                <h3>Save the Purchase Entry</h3>
+                                <p>After checking the details, accept and save the voucher. The purchase should then
+                                    appear in the relevant accounting records and reports, subject to the configured
+                                    workflow.</p>
+                                <p>For voucher guidance, read <a
+                                        routerLink="/tallyprime-voucher-types-explained-with-examples">TallyPrime
+                                        Voucher Types Explained</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Review the
+                            supplier invoice and tax breakdown before saving. Do not assume that every GST amount
+                            recorded in the purchase voucher is eligible for input tax credit.</span></div>
+                </section>
+
+                <!-- 07 PRACTICAL EXAMPLES -->
+                <section class="article-block" id="practical-purchase-examples">
+                    <div class="section-number">07 / PRACTICAL ACCOUNTING ENTRIES</div>
+                    <h2>Practical GST Purchase Entry Examples</h2>
+                    <p>The following examples illustrate common purchase-accounting scenarios. All GST rates are assumed
+                        for demonstration and must be checked against the actual transaction.</p>
+
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">01</span>
+                            <div><span class="example-kicker">INTRA-STATE PURCHASE</span>
+                                <h3>Local Purchase With GST</h3>
+                            </div>
+                        </div>
+                        <p>A business purchases goods worth ₹20,000 from a supplier in the same state. Assume an
+                            illustrative GST rate of 18%, split equally between CGST and SGST.</p>
+                        <div class="table-responsive">
+                            <table class="article-table">
+                                <thead>
+                                    <tr>
+                                        <th>Particulars</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Purchase value</td>
+                                        <td>₹20,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CGST at 9%</td>
+                                        <td>₹1,800</td>
+                                    </tr>
+                                    <tr>
+                                        <td>SGST at 9%</td>
+                                        <td>₹1,800</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Total GST</td>
+                                        <td>₹3,600</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Invoice total</strong></td>
+                                        <td><strong>₹23,600</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <span class="entry-title">SIMPLIFIED CREDIT-PURCHASE ACCOUNTING ILLUSTRATION</span>
+                        <div class="table-responsive">
+                            <table class="article-table compact-table">
+                                <thead>
+                                    <tr>
+                                        <th>Account</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Purchase A/c</td>
+                                        <td>₹20,000</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Eligible Input CGST A/c</td>
+                                        <td>₹1,800</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Eligible Input SGST A/c</td>
+                                        <td>₹1,800</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Supplier A/c</td>
+                                        <td>—</td>
+                                        <td>₹23,600</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total</strong></td>
+                                        <td><strong>₹23,600</strong></td>
+                                        <td><strong>₹23,600</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="example-note">This illustration assumes the GST is separately recognised as eligible
+                            input tax credit. Actual voucher and tax-ledger treatment may differ depending on TallyPrime
+                            configuration, ITC eligibility and accounting policy.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">02</span>
+                            <div><span class="example-kicker">INTER-STATE PURCHASE</span>
+                                <h3>Interstate Purchase With IGST</h3>
+                            </div>
+                        </div>
+                        <p>A business purchases goods worth ₹30,000 from another state. Assume an illustrative IGST rate
+                            of 18%.</p>
+                        <div class="table-responsive">
+                            <table class="article-table">
+                                <thead>
+                                    <tr>
+                                        <th>Particulars</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Purchase value</td>
+                                        <td>₹30,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>IGST at 18%</td>
+                                        <td>₹5,400</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Invoice total</strong></td>
+                                        <td><strong>₹35,400</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <span class="entry-title">SIMPLIFIED ELIGIBLE CREDIT-PURCHASE ILLUSTRATION</span>
+                        <div class="table-responsive">
+                            <table class="article-table compact-table">
+                                <thead>
+                                    <tr>
+                                        <th>Account</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Purchase A/c</td>
+                                        <td>₹30,000</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Eligible Input IGST A/c</td>
+                                        <td>₹5,400</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Supplier A/c</td>
+                                        <td>—</td>
+                                        <td>₹35,400</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total</strong></td>
+                                        <td><strong>₹35,400</strong></td>
+                                        <td><strong>₹35,400</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="example-note">Verify the place of supply and applicable tax treatment before recording
+                            an actual transaction.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">03</span>
+                            <div><span class="example-kicker">SERVICE PURCHASE</span>
+                                <h3>Purchase of Services With GST</h3>
+                            </div>
+                        </div>
+                        <p>A business receives a professional service worth ₹15,000. Assume an illustrative GST rate of
+                            18% and eligible intra-state treatment.</p>
+                        <div class="table-responsive">
+                            <table class="article-table">
+                                <thead>
+                                    <tr>
+                                        <th>Particulars</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Professional service expense</td>
+                                        <td>₹15,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CGST at 9%</td>
+                                        <td>₹1,350</td>
+                                    </tr>
+                                    <tr>
+                                        <td>SGST at 9%</td>
+                                        <td>₹1,350</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Total GST</td>
+                                        <td>₹2,700</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Invoice total</strong></td>
+                                        <td><strong>₹17,700</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="example-note">Record the service expense, applicable GST and supplier liability using
+                            the appropriate accounting configuration. ITC eligibility must be assessed separately.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">04</span>
+                            <div><span class="example-kicker">PURCHASE WITHOUT GST CHARGED</span>
+                                <h3>Purchase Without GST</h3>
+                            </div>
+                        </div>
+                        <p>Not every purchase invoice includes GST. A transaction may be exempt, outside the scope of
+                            GST, or otherwise not subject to GST charged by the supplier, depending on the facts and
+                            applicable law.</p>
+                        <p>Record the purchase using the appropriate ledger and tax treatment. Do not automatically
+                            apply GST to every purchase.</p>
+                    </div>
+                </section>
+
+                <!-- 08 IMMEDIATE PAYMENT -->
+                <section class="article-block" id="immediate-payment">
+                    <div class="section-number">08 / PAYMENT TREATMENT</div>
+                    <h2>How to Record a GST Purchase When Payment Is Made Immediately</h2>
+                    <p>If the business pays the supplier immediately, the purchase entry may involve a bank or cash
+                        ledger rather than a supplier outstanding balance, depending on the voucher method used.</p>
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">₹</span>
+                            <div><span class="example-kicker">IMMEDIATE PAYMENT EXAMPLE</span>
+                                <h3>Purchase worth ₹10,000 plus illustrative GST</h3>
+                            </div>
+                        </div>
+                        <div class="field-pills"><span><small>Purchase
+                                    value</small><strong>₹10,000</strong></span><span><small>Illustrative
+                                    GST</small><strong>₹1,800</strong></span><span><small>Total
+                                    payment</small><strong>₹11,800</strong></span></div>
+                        <p>The accounting records must reflect the purchase, applicable GST and payment correctly.
+                            Depending on the workflow, the payment may be recorded in the purchase voucher or through a
+                            separate payment voucher.</p>
+                    </div>
+                    <div class="warning-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <p>Avoid recording the same payment twice. If you use a separate Payment voucher to settle a
+                            purchase already recorded as payable, allocate it against the correct supplier reference.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 09 CHECK ENTRIES -->
+                <section class="article-block" id="check-gst-purchase">
+                    <div class="section-number">09 / VERIFY YOUR RECORDS</div>
+                    <h2>How to Check GST Purchase Entries in TallyPrime</h2>
+                    <div class="steps-list">
+                        <div class="step-summary"><span>01</span>
+                            <div><strong>Review the Purchase Register</strong>
+                                <p>Check purchase transactions, supplier details, invoice dates, taxable values and tax
+                                    amounts.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>02</span>
+                            <div><strong>Review the Supplier Ledger</strong>
+                                <p>Verify the supplier balance and check that credit purchases and payments are
+                                    reflected correctly.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>03</span>
+                            <div><strong>Review GST Reports</strong>
+                                <p>Use the reports available in your TallyPrime version to review tax classifications,
+                                    purchase details and tax amounts.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>04</span>
+                            <div><strong>Reconcile Purchase Records</strong>
+                                <p>Compare purchase records with supplier invoices and relevant GST statements,
+                                    including GSTR-2B where applicable.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>05</span>
+                            <div><strong>Verify Input Tax Credit Eligibility</strong>
+                                <p>Check applicable ITC conditions and restrictions before claiming credit. A purchase
+                                    voucher alone does not establish eligibility.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10 COMMON MISTAKES -->
+                <section class="article-block" id="common-mistakes">
+                    <div class="section-number">10 / AVOID ACCOUNTING ERRORS</div>
+                    <h2>Common Mistakes to Avoid When Recording GST Purchase Entries</h2>
+                    <div class="mistake-list">
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-percent"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>1. Selecting the Wrong GST Rate</h3>
+                                <p>Using an incorrect rate can result in inaccurate tax calculations and reporting.
+                                    <strong>Solution:</strong> Verify the applicable rate and classification before
+                                    recording the purchase.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-right-left"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>2. Choosing CGST and SGST Instead of IGST</h3>
+                                <p>The wrong tax type may be applied if the transaction is incorrectly classified.
+                                    <strong>Solution:</strong> Verify the nature of supply and applicable
+                                    place-of-supply rules.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-id-card"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>3. Entering an Incorrect Supplier GSTIN</h3>
+                                <p>Incorrect supplier details can affect invoice records and reconciliation.
+                                    <strong>Solution:</strong> Verify the supplier's GSTIN and registration details
+                                    where applicable.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-hand-holding-dollar"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>4. Claiming Ineligible Input Tax Credit</h3>
+                                <p>Recording GST on a purchase does not automatically make the tax eligible for ITC.
+                                    <strong>Solution:</strong> Check applicable ITC eligibility rules and restrictions
+                                    before claiming credit.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-copy"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>5. Recording the Same Purchase Twice</h3>
+                                <p>Duplicate entries can overstate purchases, supplier liabilities and GST amounts.
+                                    <strong>Solution:</strong> Check invoice numbers, dates, supplier ledgers and
+                                    purchase reports.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-receipt"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>6. Applying GST to Every Purchase</h3>
+                                <p>Some purchases may be exempt or otherwise not subject to GST charged by the supplier.
+                                    <strong>Solution:</strong> Confirm the transaction's actual GST treatment before
+                                    selecting the tax classification.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-arrows-rotate"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>7. Ignoring GST Reconciliation</h3>
+                                <p>Differences between accounting records and GST statements can create reporting
+                                    issues. <strong>Solution:</strong> Reconcile purchase records regularly and
+                                    investigate discrepancies before filing returns.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11 FAQ -->
+                <section class="article-block faq-section" id="faqs">
+                    <div class="section-number">11 / COMMON QUESTIONS</div>
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>1. How do I record a GST purchase entry in TallyPrime?</summary>
+                            <p>Open the Purchase voucher, select the supplier ledger, enter the purchase or expense
+                                details, apply the correct GST classification, verify the tax amounts, and save the
+                                voucher.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>2. What is the shortcut key for a purchase voucher in TallyPrime?</summary>
+                            <p>F9 is commonly used to select the Purchase voucher in TallyPrime. The available options
+                                may vary depending on the version and current screen.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>3. How do I record a local purchase with GST in TallyPrime?</summary>
+                            <p>For a purchase that qualifies as an intra-state supply, configure the transaction so that
+                                the applicable CGST and SGST are calculated. Verify the taxable value and tax amounts
+                                before saving.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>4. How do I record an interstate purchase in TallyPrime?</summary>
+                            <p>Enter the supplier and purchase details, then apply the correct GST treatment for the
+                                eligible interstate supply. IGST generally applies, subject to the applicable
+                                place-of-supply rules.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>5. Can I claim ITC on GST paid for purchases?</summary>
+                            <p>A registered business may claim eligible ITC when the applicable GST conditions are
+                                satisfied. Restrictions may apply depending on the transaction, use of the goods or
+                                services, and other legal requirements.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>6. How do I check purchase GST details in TallyPrime?</summary>
+                            <p>Review the purchase register, supplier ledger and relevant GST reports available in your
+                                TallyPrime version. Compare the records with the original supplier invoices and relevant
+                                GST statements.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>7. Can I record service purchases in TallyPrime?</summary>
+                            <p>Yes. Service purchases can be recorded using the appropriate expense or service ledger
+                                and the applicable GST classification.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>8. What is the difference between a purchase entry and a payment entry?</summary>
+                            <p>A purchase entry records the acquisition of goods or services and the associated
+                                accounting or tax treatment. A payment entry records settlement of an amount owed or
+                                paid. Depending on the workflow, a purchase and payment may be recorded together or
+                                separately.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>9. What should beginners practise in GST purchase accounting?</summary>
+                            <p>Beginners should practise local purchases, interstate purchases, service purchases,
+                                credit purchases, immediate payments, GST calculations, supplier ledger reconciliation
+                                and input tax credit checks.</p>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- 12 CONCLUSION -->
+                <section class="article-block final-thoughts" id="conclusion">
+                    <div class="section-number">12 / FINAL TAKEAWAY</div>
+                    <h2>Conclusion</h2>
+                    <p>
+                        Learning how to record GST purchase entries in TallyPrime is an important step towards
+                        developing practical
+                        accounting skills. The process involves configuring GST, maintaining supplier and purchase
+                        ledgers, entering
+                        transaction details, applying the correct tax treatment, and checking the resulting accounting
+                        and GST reports.
+                    </p>
+                    <p>
+                        By practising local purchases, interstate purchases, service transactions and different payment
+                        scenarios,
+                        accounting students can build confidence in GST accounting and TallyPrime.
+                    </p>
+                    <div class="skill-combination"><span>Purchase Vouchers</span><i class="fa-solid fa-plus"
+                            aria-hidden="true"></i><span>GST Calculation</span><i class="fa-solid fa-plus"
+                            aria-hidden="true"></i><span>ITC Review</span><i class="fa-solid fa-plus"
+                            aria-hidden="true"></i><span>Reports</span></div>
+                </section>
+
+                <!-- RELATED ARTICLES -->
+                <section class="related-articles-section" id="related-articles">
+                    <div class="section-number">13 / KEEP LEARNING</div>
+                    <h2>Related Articles to Build Your TallyPrime GST Skills</h2>
+                    <p>Continue learning with these practical guides on GST setup, ledgers, sales, vouchers and
+                        accounting reports.</p>
+                    <div class="related-articles-grid">
+                        <a class="related-article-card" routerLink="/how-to-enable-gst-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-toggle-on"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">GST SETUP</span>
+                            <h3>How to Enable GST in TallyPrime</h3>
+                            <p>Configure company GST settings and registration details before recording taxable
+                                transactions.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/create-gst-ledgers-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-book"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">GST LEDGERS</span>
+                            <h3>How to Create GST Ledgers in TallyPrime</h3>
+                            <p>Learn how to configure CGST, SGST, UTGST and IGST tax ledgers.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/how-to-record-gst-sales-entries-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-file-invoice-dollar"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">GST SALES</span>
+                            <h3>How to Record GST Sales Entries in TallyPrime</h3>
+                            <p>Understand sales vouchers, GST calculations and customer invoice entries.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card"
+                            routerLink="/how-to-record-reverse-charge-entries-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-arrows-rotate"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">REVERSE CHARGE</span>
+                            <h3>How to Record Reverse Charge Entries in TallyPrime</h3>
+                            <p>Explore purchase transactions where GST may be payable by the recipient under RCM.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/tallyprime-voucher-types-explained-with-examples">
+                            <span class="related-article-icon"><i class="fa-solid fa-receipt"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">VOUCHER GUIDE</span>
+                            <h3>TallyPrime Voucher Types Explained</h3>
+                            <p>Understand purchase, sales, payment, receipt and other accounting voucher types.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/generate-trial-balance-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-scale-balanced"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">ACCOUNTING REPORTS</span>
+                            <h3>How to Generate a Trial Balance in TallyPrime</h3>
+                            <p>Review ledger balances and understand how purchase entries affect accounting reports.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- CTA -->
+                <section class="training-cta" id="rlt-edzaro-training">
+                    <div class="training-cta-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+                    <div class="training-cta-content">
+                        <span>Learn with RLT Edzaro</span>
+                        <h2>Build Your Practical GST and TallyPrime Skills</h2>
+                        <p>Explore Tally training to strengthen your understanding of purchase entries, GST
+                            calculations, accounting vouchers and practical TallyPrime workflows.</p>
+                        <a class="training-button" href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                            target="_blank" rel="noopener noreferrer">Explore Tally Training <i
+                                class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </section>
+
+                <div class="article-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <p><strong>Accounting and GST note:</strong> The tax rates and accounting entries in this article
+                        are illustrative. Verify the applicable GST rate, place-of-supply treatment, ITC eligibility,
+                        and voucher workflow before using examples for actual business transactions.</p>
+                </div>
+                <button type="button" class="back-to-top" (click)="scrollToTop($event)"><i class="fa-solid fa-arrow-up"
+                        aria-hidden="true"></i> Back to top</button>
+            </article>
+
+            <!-- SIDEBAR -->
+            <aside class="article-sidebar" aria-label="Article navigation and related information">
+                <div class="sidebar-card">
+                    <div class="sidebar-heading">
+                        <div class="sidebar-heading-icon"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></div>
+                        <div><span>IN THIS ARTICLE</span>
+                            <h3>Contents</h3>
+                        </div>
+                    </div>
+                    <nav class="article-toc" aria-label="Table of contents">
+                        <a href="#introduction"
+                            (click)="scrollToSection($event, 'introduction')"><span>01</span><strong>Introduction</strong></a>
+                        <a href="#what-is-gst-purchase-entry"
+                            (click)="scrollToSection($event, 'what-is-gst-purchase-entry')"><span>02</span><strong>What
+                                Is a GST Purchase Entry?</strong></a>
+                        <a href="#why-gst-purchase-entries"
+                            (click)="scrollToSection($event, 'why-gst-purchase-entries')"><span>03</span><strong>Why
+                                Accurate Entries Matter</strong></a>
+                        <a href="#gst-purchase-types"
+                            (click)="scrollToSection($event, 'gst-purchase-types')"><span>04</span><strong>Types of GST
+                                Purchases</strong></a>
+                        <a href="#prerequisites"
+                            (click)="scrollToSection($event, 'prerequisites')"><span>05</span><strong>Prerequisites</strong></a>
+                        <a href="#record-gst-purchase"
+                            (click)="scrollToSection($event, 'record-gst-purchase')"><span>06</span><strong>Step-by-Step
+                                Purchase Entry</strong></a>
+                        <a href="#practical-purchase-examples"
+                            (click)="scrollToSection($event, 'practical-purchase-examples')"><span>07</span><strong>Practical
+                                Purchase Examples</strong></a>
+                        <a href="#immediate-payment"
+                            (click)="scrollToSection($event, 'immediate-payment')"><span>08</span><strong>Immediate
+                                Payment</strong></a>
+                        <a href="#check-gst-purchase"
+                            (click)="scrollToSection($event, 'check-gst-purchase')"><span>09</span><strong>Check
+                                Purchase Entries</strong></a>
+                        <a href="#common-mistakes"
+                            (click)="scrollToSection($event, 'common-mistakes')"><span>10</span><strong>Common
+                                Mistakes</strong></a>
+                        <a href="#faqs"
+                            (click)="scrollToSection($event, 'faqs')"><span>11</span><strong>FAQs</strong></a>
+                        <a href="#conclusion"
+                            (click)="scrollToSection($event, 'conclusion')"><span>12</span><strong>Conclusion</strong></a>
+                        <a href="#related-articles"
+                            (click)="scrollToSection($event, 'related-articles')"><span>13</span><strong>Related
+                                Articles</strong></a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-card article-info-card">
+                    <span class="sidebar-label">ARTICLE DETAILS</span>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-regular fa-clock"
+                                aria-hidden="true"></i></span>
+                        <div><small>Reading time</small><strong>13–16 minutes</strong></div>
+                    </div>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-solid fa-user-graduate"
+                                aria-hidden="true"></i></span>
+                        <div><small>Level</small><strong>Beginner-friendly</strong></div>
+                    </div>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-solid fa-book-open"
+                                aria-hidden="true"></i></span>
+                        <div><small>Topic</small><strong>GST purchase accounting</strong></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card sidebar-course">
+                    <div class="sidebar-course-icon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></div>
+                    <span class="course-label">TALLY ESSENTIAL</span>
+                    <h3>Build Skills With Tally Essential</h3>
+                    <p>Explore accounting and TallyPrime skills through structured learning and practical examples.</p>
+                    <div class="course-points">
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> GST accounting</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> Purchase vouchers</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> ITC concepts</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> GST reports</div>
+                    </div>
+                    <a class="sidebar-button" href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                        target="_blank" rel="noopener noreferrer">Explore Tally Training <i
+                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="sidebar-card related-topics">
+                    <span class="sidebar-label">RELATED TOPICS</span>
+                    <div class="topic-tags"><span>TallyPrime</span><span>GST</span><span>Purchase
+                            Voucher</span><span>CGST</span><span>SGST</span><span>IGST</span><span>Input Tax
+                            Credit</span></div>
+                </div>
+                <button type="button" class="sidebar-back" (click)="goToBlogs()"><i class="fa-solid fa-arrow-left"
+                        aria-hidden="true"></i> Back to all blogs</button>
+            </aside>
+        </div>
+    </section>
+</div>

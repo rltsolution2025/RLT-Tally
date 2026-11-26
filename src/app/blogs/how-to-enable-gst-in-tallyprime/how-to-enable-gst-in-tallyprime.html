@@ -1,0 +1,545 @@
+<div class="gst-guide" id="top">
+    <header class="gst-hero">
+        <div class="gst-hero-inner">
+            <p class="gst-eyebrow">TALLYPRIME ACCOUNTING GUIDE</p>
+            <h1>How to Enable GST in TallyPrime: Step-by-Step Guide for Beginners</h1>
+            <p class="gst-hero-description">Learn how to enable GST, enter company registration details, configure
+                ledgers and stock items, and test GST calculations before recording transactions.</p>
+            <div class="gst-hero-meta">
+                <span>Beginner friendly</span>
+                <span>GST configuration</span>
+                <span>Practical example</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="gst-page-shell">
+        <aside class="gst-sidebar" aria-label="Article navigation">
+            <div class="gst-toc-card">
+                <p class="gst-toc-heading">ON THIS PAGE</p>
+                <nav class="gst-toc-links">
+                    <a href="#introduction" (click)="scrollToSection($event, 'introduction')">Introduction</a>
+                    <a href="#what-is-gst" (click)="scrollToSection($event, 'what-is-gst')">What Is GST in
+                        TallyPrime?</a>
+                    <a href="#why-enable-gst" (click)="scrollToSection($event, 'why-enable-gst')">Why Enable GST?</a>
+                    <a href="#prerequisites" (click)="scrollToSection($event, 'prerequisites')">Prerequisites</a>
+                    <a href="#enable-gst-steps" (click)="scrollToSection($event, 'enable-gst-steps')">Enable GST: Step
+                        by Step</a>
+                    <a href="#configure-ledgers" (click)="scrollToSection($event, 'configure-ledgers')">Configure GST
+                        Ledgers</a>
+                    <a href="#configure-stock" (click)="scrollToSection($event, 'configure-stock')">Configure Stock or
+                        Services</a>
+                    <a href="#test-configuration" (click)="scrollToSection($event, 'test-configuration')">Test the
+                        Configuration</a>
+                    <a href="#gst-calculation" (click)="scrollToSection($event, 'gst-calculation')">GST Calculation
+                        Example</a>
+                    <a href="#verify-gst" (click)="scrollToSection($event, 'verify-gst')">Check GST Is Enabled</a>
+                    <a href="#common-problems" (click)="scrollToSection($event, 'common-problems')">Common Problems</a>
+                    <a href="#best-practices" (click)="scrollToSection($event, 'best-practices')">Best Practices</a>
+                    <a href="#faqs" (click)="scrollToSection($event, 'faqs')">FAQs</a>
+                    <a href="#conclusion" (click)="scrollToSection($event, 'conclusion')">Conclusion</a>
+                </nav>
+                <div class="gst-sidebar-cta">
+                    <span class="gst-cta-kicker">BUILD PRACTICAL SKILLS</span>
+                    <strong>Learn TallyPrime with guided practice.</strong>
+                    <a routerLink="/tally-training-institute-in-chennai">Explore Tally Training <span
+                            aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="gst-article">
+            <section class="gst-section" id="introduction">
+                <p class="gst-section-label">GETTING STARTED</p>
+                <h2>Introduction</h2>
+                <p>Goods and Services Tax (GST) is an important part of accounting for many businesses in India.
+                    Companies need to maintain accurate GST records, calculate applicable taxes, prepare invoices, and
+                    organise their accounting information for GST compliance.</p>
+                <p>TallyPrime helps businesses manage GST-related transactions, including sales, purchases, tax
+                    calculations, and relevant reports. Before recording GST transactions, you need to enable GST and
+                    configure the applicable details for your company.</p>
+                <p>This guide explains how to activate GST, enter your company's GSTIN, configure tax details, create
+                    GST-ready ledgers, and verify that your company is ready to record GST transactions. It is useful
+                    for accounting students, beginners, business owners, and aspiring accountants.</p>
+                <div class="gst-note gst-note-important">
+                    <strong>Important distinction</strong>
+                    <p>Enabling GST features in TallyPrime does not register a business under GST. GST registration is a
+                        separate legal process.</p>
+                </div>
+            </section>
+
+            <section class="gst-section" id="what-is-gst">
+                <p class="gst-section-label">GST BASICS</p>
+                <h2>What Is GST in TallyPrime?</h2>
+                <p>GST in TallyPrime refers to the taxation features used to record and manage transactions covered by
+                    India's Goods and Services Tax system. Once GST is configured correctly, TallyPrime can help users:
+                </p>
+                <div class="gst-feature-grid">
+                    <div class="gst-feature-card"><span class="gst-feature-number">01</span><strong>Record
+                            transactions</strong>
+                        <p>Record GST sales and purchase transactions.</p>
+                    </div>
+                    <div class="gst-feature-card"><span class="gst-feature-number">02</span><strong>Calculate
+                            taxes</strong>
+                        <p>Calculate applicable CGST, SGST, and IGST.</p>
+                    </div>
+                    <div class="gst-feature-card"><span class="gst-feature-number">03</span><strong>Maintain party
+                            details</strong>
+                        <p>Maintain customer and supplier GST details.</p>
+                    </div>
+                    <div class="gst-feature-card"><span class="gst-feature-number">04</span><strong>Prepare
+                            invoices</strong>
+                        <p>Create GST sales invoices and purchase records.</p>
+                    </div>
+                    <div class="gst-feature-card"><span class="gst-feature-number">05</span><strong>Review
+                            adjustments</strong>
+                        <p>Record eligible tax-related adjustments.</p>
+                    </div>
+                    <div class="gst-feature-card"><span class="gst-feature-number">06</span><strong>Review
+                            reports</strong>
+                        <p>Review relevant GST reports and transaction summaries.</p>
+                    </div>
+                </div>
+                <p>The actual results depend on your company configuration, transaction details, and applicable GST
+                    rules.</p>
+            </section>
+
+            <section class="gst-section" id="why-enable-gst">
+                <h2>Why Should You Enable GST in TallyPrime?</h2>
+                <p>Enabling GST is an important setup step for businesses that need to record GST-related transactions.
+                </p>
+                <div class="gst-benefit-list">
+                    <div class="gst-benefit-item"><span>01</span>
+                        <div>
+                            <h3>Accurate GST calculations</h3>
+                            <p>Correct configuration helps TallyPrime calculate applicable taxes based on transaction
+                                details and tax settings.</p>
+                        </div>
+                    </div>
+                    <div class="gst-benefit-item"><span>02</span>
+                        <div>
+                            <h3>GST invoice creation</h3>
+                            <p>Configure sales transactions to generate invoices containing the relevant tax details.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="gst-benefit-item"><span>03</span>
+                        <div>
+                            <h3>Better accounting records</h3>
+                            <p>Record GST-related transactions alongside other business transactions.</p>
+                        </div>
+                    </div>
+                    <div class="gst-benefit-item"><span>04</span>
+                        <div>
+                            <h3>Easier reconciliation</h3>
+                            <p>Use relevant reports to review tax amounts and identify differences in accounting
+                                records.</p>
+                        </div>
+                    </div>
+                    <div class="gst-benefit-item"><span>05</span>
+                        <div>
+                            <h3>Practical accounting experience</h3>
+                            <p>GST configuration is a useful skill for students preparing for accounting and accounts
+                                executive roles.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="gst-section" id="prerequisites">
+                <h2>Prerequisites Before Enabling GST in TallyPrime</h2>
+                <p>Before starting the configuration, keep the following details ready:</p>
+                <ul class="gst-check-list">
+                    <li>Company name and address.</li>
+                    <li>State in which the business is registered.</li>
+                    <li>GST registration type.</li>
+                    <li>GSTIN, if the business is registered under GST.</li>
+                    <li>Applicable GST registration and effective-date details.</li>
+                    <li>Relevant tax information for the goods or services supplied.</li>
+                </ul>
+                <div class="gst-note gst-note-warning">
+                    <strong>Do not enter a fictitious GSTIN</strong>
+                    <p>If the business is not registered under GST, configure the company according to its actual
+                        registration status and the features needed for the transactions being recorded. Do not select a
+                        registered status or enter a GSTIN unless the business has the corresponding registration.</p>
+                </div>
+            </section>
+
+            <section class="gst-section" id="enable-gst-steps">
+                <p class="gst-section-label">CONFIGURATION WALKTHROUGH</p>
+                <h2>How to Enable GST in TallyPrime: Step-by-Step Instructions</h2>
+                <p>Follow these steps to enable GST for your company. Menu names and screen layouts may vary slightly
+                    depending on your TallyPrime release.</p>
+
+                <article class="gst-step-card">
+                    <div class="gst-step-heading"><span>01</span>
+                        <h3>Open TallyPrime</h3>
+                    </div>
+                    <p>Launch TallyPrime on your computer. Select the company for which you want to configure GST. If
+                        you have not created a company yet, create one and enter the required company information first.
+                    </p>
+                    <p>Make sure you are working in the correct company before changing its statutory settings.</p>
+                </article>
+                <article class="gst-step-card">
+                    <div class="gst-step-heading"><span>02</span>
+                        <h3>Open Company Features or GST Settings</h3>
+                    </div>
+                    <p>Open the company's features or statutory and taxation settings. In supported TallyPrime versions,
+                        you can generally access the relevant configuration by pressing <kbd>F11</kbd> (Features) and
+                        locating the GST or taxation options.</p>
+                    <p>The exact navigation may differ depending on your software version and screen.</p>
+                </article>
+                <article class="gst-step-card">
+                    <div class="gst-step-heading"><span>03</span>
+                        <h3>Enable GST</h3>
+                    </div>
+                    <p>Locate the option for enabling Goods and Services Tax. Set the GST feature to
+                        <strong>Yes</strong> or enable it as prompted by your version.</p>
+                    <p>Once enabled, TallyPrime makes the relevant GST configuration options available for the company.
+                        Review the settings carefully before saving them.</p>
+                </article>
+                <article class="gst-step-card">
+                    <div class="gst-step-heading"><span>04</span>
+                        <h3>Enter the State and Registration Details</h3>
+                    </div>
+                    <p>Verify the company's state and other relevant business information. For a GST-registered
+                        business, configure the appropriate registration type and enter the GSTIN and other requested
+                        statutory details.</p>
+                    <p>Check that the information matches the company's actual GST registration. For an unregistered
+                        business, select the appropriate available option for its actual status.</p>
+                </article>
+                <article class="gst-step-card">
+                    <div class="gst-step-heading"><span>05</span>
+                        <h3>Enter the GST Registration Details</h3>
+                    </div>
+                    <p>Depending on the TallyPrime release and company setup, the GST configuration screen may request
+                        details such as:</p>
+                    <ul>
+                        <li>GST registration type.</li>
+                        <li>GSTIN or UIN, where applicable.</li>
+                        <li>Registration-effective date.</li>
+                        <li>Applicable state.</li>
+                        <li>Other GST-related settings.</li>
+                    </ul>
+                    <p>Enter the correct information and verify it before saving. The fields shown may vary depending on
+                        the registration type selected.</p>
+                </article>
+                <article class="gst-step-card">
+                    <div class="gst-step-heading"><span>06</span>
+                        <h3>Save the GST Configuration</h3>
+                    </div>
+                    <p>After entering the relevant details, accept or save the configuration. In many TallyPrime
+                        screens, pressing <kbd>Ctrl</kbd> + <kbd>A</kbd> saves the current configuration, although the
+                        available confirmation options may vary.</p>
+                    <p>Return to the company screen and verify that GST is enabled with the correct registration
+                        details.</p>
+                </article>
+            </section>
+
+            <section class="gst-section" id="configure-ledgers">
+                <h2>Configure GST Details for Ledgers</h2>
+                <p>Enabling GST at the company level is only the first part of the process. You may also need to
+                    configure the relevant ledgers, such as:</p>
+                <div class="gst-ledger-grid">
+                    <span>Sales ledgers</span><span>Purchase ledgers</span><span>Customer ledgers</span><span>Supplier
+                        ledgers</span><span>Expense ledgers</span><span>GST tax ledgers, where applicable</span>
+                </div>
+                <p>Configure the relevant GST classification, taxability, and other required details according to the
+                    nature of each transaction. Do not assume that enabling GST automatically makes every existing
+                    ledger correct.</p>
+                <p>For further practice, see <a routerLink="/how-to-create-ledgers-in-tallyprime">How to Create Ledgers
+                        in TallyPrime</a> and <a
+                        routerLink="/tallyprime-voucher-types-explained-with-examples">TallyPrime Voucher Types
+                        Explained</a>.</p>
+            </section>
+
+            <section class="gst-section" id="configure-stock">
+                <h2>Configure Stock Items or Services</h2>
+                <p>If your business sells goods, verify the stock item's GST details, including its applicable
+                    classification and tax rate.</p>
+                <p>For service transactions, verify the appropriate service or accounting ledger and the corresponding
+                    GST details.</p>
+                <div class="gst-note">
+                    <strong>Choose the correct classification and rate</strong>
+                    <p>Use the correct classification and applicable rate for the actual goods or services. Do not
+                        select a rate solely because it is commonly used for another product or service.</p>
+                </div>
+            </section>
+
+            <section class="gst-section" id="test-configuration">
+                <h2>Test the GST Configuration</h2>
+                <p>Before recording live transactions, create a suitable test transaction in a practice company or
+                    another appropriate testing environment. For example, enter a taxable sale and verify that the
+                    expected tax treatment appears.</p>
+                <div class="gst-test-panel">
+                    <h3>GST configuration verification checklist</h3>
+                    <ul class="gst-check-list">
+                        <li>Correct company GST details.</li>
+                        <li>Correct customer and supplier details.</li>
+                        <li>Correct tax classification.</li>
+                        <li>Correct applicable GST rate.</li>
+                        <li>Correct CGST and SGST or IGST treatment.</li>
+                        <li>Correct taxable value and invoice total.</li>
+                    </ul>
+                </div>
+                <p>If the tax is not calculated correctly, review the configuration before proceeding.</p>
+            </section>
+
+            <section class="gst-section" id="gst-calculation">
+                <p class="gst-section-label">PRACTICAL EXAMPLE</p>
+                <h2>Verify GST Calculation in TallyPrime</h2>
+                <p>Suppose a business records a taxable sale worth <strong>₹10,000</strong> at an illustrative GST rate
+                    of <strong>18%</strong>. Assume the transaction is an intra-state supply to which CGST and SGST
+                    apply.</p>
+                <div class="gst-table-wrap">
+                    <table class="gst-table">
+                        <thead>
+                            <tr>
+                                <th>Particulars</th>
+                                <th class="gst-amount">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Taxable value</td>
+                                <td class="gst-amount">₹10,000</td>
+                            </tr>
+                            <tr>
+                                <td>CGST at 9%</td>
+                                <td class="gst-amount">₹900</td>
+                            </tr>
+                            <tr>
+                                <td>SGST at 9%</td>
+                                <td class="gst-amount">₹900</td>
+                            </tr>
+                            <tr>
+                                <td>Total GST</td>
+                                <td class="gst-amount">₹1,800</td>
+                            </tr>
+                            <tr class="gst-table-total">
+                                <td>Total invoice value</td>
+                                <td class="gst-amount">₹11,800</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="gst-calculation-banner">
+                    <span>Illustrative invoice total</span>
+                    <strong>₹11,800</strong>
+                    <small>₹10,000 taxable value + ₹1,800 GST</small>
+                </div>
+                <p>After configuring GST, TallyPrime should reflect the appropriate tax treatment when the company,
+                    ledgers, item or service details, and transaction are configured correctly.</p>
+                <p>For an eligible inter-state transaction at the same illustrative total rate, IGST would generally be
+                    ₹1,800 instead.</p>
+                <div class="gst-note gst-note-warning">
+                    <strong>Rate and place-of-supply reminder</strong>
+                    <p>These amounts are examples, not a recommendation to apply an 18% GST rate to every transaction.
+                        Confirm the actual rate and place-of-supply treatment before recording a real invoice.</p>
+                </div>
+            </section>
+
+            <section class="gst-section" id="verify-gst">
+                <h2>How to Check Whether GST Is Enabled in TallyPrime</h2>
+                <p>After saving the settings, follow these checks:</p>
+                <ol class="gst-numbered-list">
+                    <li>Open the company in TallyPrime.</li>
+                    <li>Access the company's GST or statutory configuration.</li>
+                    <li>Verify that GST is enabled.</li>
+                    <li>Confirm the GST registration type and GSTIN, where applicable.</li>
+                    <li>Open a suitable sales or purchase voucher.</li>
+                    <li>Check whether the relevant GST fields and calculations are available.</li>
+                    <li>Review the resulting voucher and relevant GST reports.</li>
+                </ol>
+                <p>If the expected GST options are missing, verify the company configuration, transaction type, ledger
+                    settings, and software version.</p>
+            </section>
+
+            <section class="gst-section" id="common-problems">
+                <h2>Common Problems When Enabling GST in TallyPrime</h2>
+                <div class="gst-problem-card">
+                    <h3>1. GST Option Is Not Visible</h3>
+                    <p><strong>Possible reasons:</strong> You are viewing a different configuration screen, the software
+                        version has a different menu layout, or the relevant company or feature settings have not been
+                        opened.</p>
+                    <p><strong>Solution:</strong> Open the correct company, check the available features or statutory
+                        settings, and consult the help documentation for your TallyPrime release.</p>
+                </div>
+                <div class="gst-problem-card">
+                    <h3>2. GST Is Enabled but Tax Is Not Calculated</h3>
+                    <p><strong>Possible reasons:</strong> The sales or purchase ledger is incorrectly configured, the
+                        stock item or service classification is incomplete, the tax rate is missing or incorrect, or
+                        transaction details are incomplete.</p>
+                    <p><strong>Solution:</strong> Review the relevant ledgers, stock items, GST classifications, and
+                        transaction details.</p>
+                </div>
+                <div class="gst-problem-card">
+                    <h3>3. Incorrect GSTIN Appears</h3>
+                    <p><strong>Possible reasons:</strong> The company GSTIN was entered incorrectly, an incorrect
+                        customer or supplier ledger was selected, or registration details are outdated.</p>
+                    <p><strong>Solution:</strong> Verify the registration details against the actual GST records and
+                        correct the relevant company or ledger configuration.</p>
+                </div>
+                <div class="gst-problem-card">
+                    <h3>4. CGST and SGST Appear Instead of IGST</h3>
+                    <p><strong>Possible reasons:</strong> The transaction has been classified incorrectly, the relevant
+                        state or place-of-supply information is incorrect, or ledger and transaction details do not
+                        reflect the actual supply.</p>
+                    <p><strong>Solution:</strong> Review the supplier's location, recipient details, place-of-supply
+                        rules, and transaction classification. The correct treatment depends on GST law, not simply on
+                        the state names entered.</p>
+                </div>
+                <div class="gst-problem-card">
+                    <h3>5. GST Is Missing from the Invoice</h3>
+                    <p><strong>Possible reasons:</strong> The relevant ledger or item is not configured correctly, the
+                        voucher does not contain the expected GST details, or the invoice-printing configuration does
+                        not display the required information.</p>
+                    <p><strong>Solution:</strong> Check the transaction calculations and preview the invoice before
+                        printing. See <a routerLink="/tallyprime-gst-invoice-format">TallyPrime GST Invoice Format:
+                            Complete Guide</a>.</p>
+                </div>
+            </section>
+
+            <section class="gst-section" id="best-practices">
+                <h2>Best Practices for GST Configuration in TallyPrime</h2>
+                <p>To maintain accurate GST records, follow these practices:</p>
+                <ul class="gst-check-list">
+                    <li>Enter the correct company registration details.</li>
+                    <li>Use accurate customer and supplier GST information.</li>
+                    <li>Configure ledgers and stock items carefully.</li>
+                    <li>Verify the applicable tax rate for each transaction.</li>
+                    <li>Check whether CGST and SGST or IGST applies.</li>
+                    <li>Test the configuration before recording important transactions.</li>
+                    <li>Back up your company data before making significant changes.</li>
+                    <li>Review GST reports and reconcile records regularly.</li>
+                    <li>Update your knowledge of applicable GST rules when requirements change.</li>
+                </ul>
+                <p>Correct configuration at the beginning can help reduce accounting errors and improve the reliability
+                    of GST-related reports.</p>
+            </section>
+
+            <section class="gst-section gst-faq-section" id="faqs">
+                <p class="gst-section-label">COMMON QUESTIONS</p>
+                <h2>Frequently Asked Questions</h2>
+                <div class="gst-faq-list">
+                    <details class="gst-faq-item">
+                        <summary>1. How do I enable GST in TallyPrime?</summary>
+                        <div class="gst-faq-answer">
+                            <p>Open your company, access the available company features or statutory settings, enable
+                                GST, enter the applicable registration details, and save the configuration. Then verify
+                                the GST settings for the relevant ledgers and transactions.</p>
+                        </div>
+                    </details>
+                    <details class="gst-faq-item">
+                        <summary>2. What is the shortcut to enable GST in TallyPrime?</summary>
+                        <div class="gst-faq-answer">
+                            <p>F11 commonly opens the Features screen in TallyPrime, where relevant company feature
+                                settings may be available. The exact navigation can vary by release and configuration.
+                            </p>
+                        </div>
+                    </details>
+                    <details class="gst-faq-item">
+                        <summary>3. Can I enable GST in TallyPrime without a GSTIN?</summary>
+                        <div class="gst-faq-answer">
+                            <p>You can configure TallyPrime for certain business situations without entering a GSTIN,
+                                depending on the company's actual registration status and requirements. Do not enter a
+                                false GSTIN or configure an unregistered business as registered. Enabling software
+                                features does not create a legal GST registration.</p>
+                        </div>
+                    </details>
+                    <details class="gst-faq-item">
+                        <summary>4. Does enabling GST automatically calculate taxes?</summary>
+                        <div class="gst-faq-answer">
+                            <p>Not necessarily. The company-level configuration must be supported by correct ledger,
+                                stock item or service, classification, rate, and transaction details.</p>
+                        </div>
+                    </details>
+                    <details class="gst-faq-item">
+                        <summary>5. How do I enter a GSTIN in TallyPrime?</summary>
+                        <div class="gst-faq-answer">
+                            <p>Open the relevant company or party ledger's GST configuration and enter the GSTIN in the
+                                appropriate field, where applicable. Verify that the number and associated registration
+                                details are correct.</p>
+                        </div>
+                    </details>
+                    <details class="gst-faq-item">
+                        <summary>6. Can I enable GST in an existing TallyPrime company?</summary>
+                        <div class="gst-faq-answer">
+                            <p>Yes, you can generally enable and configure GST in an existing company. Before making
+                                changes, review the existing accounting data and back up the company to protect your
+                                records.</p>
+                        </div>
+                    </details>
+                    <details class="gst-faq-item">
+                        <summary>7. Why is GST not showing in my TallyPrime sales voucher?</summary>
+                        <div class="gst-faq-answer">
+                            <p>Check whether GST is enabled for the company and whether the relevant sales ledger,
+                                customer, stock item or service, and transaction details are correctly configured.</p>
+                        </div>
+                    </details>
+                    <details class="gst-faq-item">
+                        <summary>8. Is learning GST configuration important for TallyPrime students?</summary>
+                        <div class="gst-faq-answer">
+                            <p>Yes. Understanding GST configuration helps students learn how to set up accounting
+                                records, create tax invoices, record purchases and sales, and review GST-related
+                                reports. These skills are useful for practical accounting work.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section class="gst-section" id="conclusion">
+                <h2>Conclusion</h2>
+                <p>Enabling GST in TallyPrime is an important step in preparing a company for GST-related accounting.
+                    The process includes opening the company settings, enabling GST, entering the correct registration
+                    information, configuring the relevant ledgers and stock items, and testing the setup with a suitable
+                    transaction.</p>
+                <p>However, enabling GST alone does not guarantee that every transaction will be compliant. Accurate GST
+                    accounting also depends on the correct classification of goods and services, applicable tax rates,
+                    place-of-supply rules, and current statutory requirements.</p>
+                <p>For accounting students and beginners, practising these steps in a test company is a useful way to
+                    develop practical TallyPrime skills.</p>
+            </section>
+
+            <section class="gst-training-cta">
+                <p class="gst-section-label">LEARN WITH RLT EDZARO</p>
+                <h2>Learn TallyPrime and Practical GST Accounting</h2>
+                <p>Improve your accounting and GST skills with practical learning in TallyPrime, GST invoicing, ledger
+                    creation, and other essential accounting operations.</p>
+                <a routerLink="/tally-training-institute-in-chennai" class="gst-primary-button">Explore Tally Training
+                    <span aria-hidden="true">↗</span></a>
+                <p class="gst-cta-website">Or visit <a href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                        target="_blank" rel="noopener noreferrer">rltedzaro.com/tally-training-institute-in-chennai</a>
+                </p>
+            </section>
+
+            <section class="gst-related-section" aria-labelledby="related-articles-heading">
+                <p class="gst-section-label">KEEP LEARNING</p>
+                <h2 id="related-articles-heading">Related Articles</h2>
+                <div class="gst-related-grid">
+                    <a class="gst-related-card" routerLink="/tallyprime-gst-invoice-format"><span
+                            class="gst-related-category">GST INVOICING</span><strong>TallyPrime GST Invoice Format:
+                            Complete Guide</strong><span class="gst-related-read">Read article <b
+                                aria-hidden="true">↗</b></span></a>
+                    <a class="gst-related-card" routerLink="/how-to-record-reverse-charge-entries-in-tallyprime"><span
+                            class="gst-related-category">GST ACCOUNTING</span><strong>How to Record Reverse Charge
+                            Entries in TallyPrime</strong><span class="gst-related-read">Read article <b
+                                aria-hidden="true">↗</b></span></a>
+                    <a class="gst-related-card" routerLink="/tallyprime-voucher-types-explained-with-examples"><span
+                            class="gst-related-category">VOUCHERS</span><strong>TallyPrime Voucher Types
+                            Explained</strong><span class="gst-related-read">Read article <b
+                                aria-hidden="true">↗</b></span></a>
+                    <a class="gst-related-card" routerLink="/generate-trial-balance-in-tallyprime"><span
+                            class="gst-related-category">ACCOUNTING REPORTS</span><strong>How to Generate a Trial
+                            Balance in TallyPrime</strong><span class="gst-related-read">Read article <b
+                                aria-hidden="true">↗</b></span></a>
+                    <a class="gst-related-card" routerLink="/how-to-create-ledgers-in-tallyprime"><span
+                            class="gst-related-category">LEDGER MANAGEMENT</span><strong>How to Create Ledgers in
+                            TallyPrime</strong><span class="gst-related-read">Read article <b
+                                aria-hidden="true">↗</b></span></a>
+                </div>
+            </section>
+            <div class="gst-back-top"><a href="#top" (click)="scrollToTop($event)">Back to top ↑</a></div>
+        </main>
+    </div>
+</div>

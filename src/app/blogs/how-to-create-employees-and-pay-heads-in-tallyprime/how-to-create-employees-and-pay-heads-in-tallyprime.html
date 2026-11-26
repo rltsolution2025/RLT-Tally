@@ -1,0 +1,676 @@
+<main class="entries-blog" id="top">
+    <section class="entries-hero">
+        <div class="entries-hero__inner">
+            <p class="eyebrow">TALLYPRIME PAYROLL GUIDE</p>
+            <h1>How to Create Employees and Pay Heads in TallyPrime</h1>
+            <p class="entries-hero__lead">Learn how to create employee masters, organise employee groups, configure pay
+                heads, and define salary structures in TallyPrime with practical examples.</p>
+            <div class="entries-hero__meta">
+                <span><i class="meta-dot"></i> Step-by-step payroll guide</span>
+                <span><i class="meta-dot"></i> Employee masters and salary components</span>
+                <span><i class="meta-dot"></i> RLT Edzaro</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="article-layout">
+        <aside class="article-sidebar" aria-label="Article navigation">
+            <div class="sidebar-card">
+                <p class="sidebar-label">IN THIS ARTICLE</p>
+                <nav class="toc-links">
+                    <a href="#overview" (click)="scrollToSection($event, 'overview')">Employees and pay heads</a>
+                    <a href="#benefits" (click)="scrollToSection($event, 'benefits')">Why they are needed</a>
+                    <a href="#prerequisites" (click)="scrollToSection($event, 'prerequisites')">Prerequisites</a>
+                    <a href="#enable-payroll" (click)="scrollToSection($event, 'enable-payroll')">1. Enable payroll</a>
+                    <a href="#employee-group" (click)="scrollToSection($event, 'employee-group')">2. Create employee
+                        group</a>
+                    <a href="#employee-master" (click)="scrollToSection($event, 'employee-master')">3. Create employee
+                        master</a>
+                    <a href="#verify-employee" (click)="scrollToSection($event, 'verify-employee')">4. Verify employee
+                        record</a>
+                    <a href="#pay-heads" (click)="scrollToSection($event, 'pay-heads')">What are pay heads?</a>
+                    <a href="#pay-head-types" (click)="scrollToSection($event, 'pay-head-types')">Pay head types</a>
+                    <a href="#create-pay-head" (click)="scrollToSection($event, 'create-pay-head')">Create a pay
+                        head</a>
+                    <a href="#basic-salary-example" (click)="scrollToSection($event, 'basic-salary-example')">Basic
+                        Salary example</a>
+                    <a href="#hra-example" (click)="scrollToSection($event, 'hra-example')">HRA example</a>
+                    <a href="#assign-salary" (click)="scrollToSection($event, 'assign-salary')">Assign salary
+                        structure</a>
+                    <a href="#salary-example" (click)="scrollToSection($event, 'salary-example')">Salary structure
+                        example</a>
+                    <a href="#common-mistakes" (click)="scrollToSection($event, 'common-mistakes')">Common mistakes</a>
+                    <a href="#faqs" (click)="scrollToSection($event, 'faqs')">FAQs</a>
+                    <a href="#conclusion" (click)="scrollToSection($event, 'conclusion')">Conclusion</a>
+                </nav>
+            </div>
+            <div class="sidebar-cta">
+                <span class="sidebar-cta__icon">✦</span>
+                <h3>Build practical TallyPrime skills</h3>
+                <p>Explore accounting and payroll training with hands-on practice at RLT Edzaro.</p>
+                <a href="https://rltedzaro.com/tally-training-institute-in-chennai" target="_blank"
+                    rel="noopener">Explore training <span aria-hidden="true">↗</span></a>
+            </div>
+        </aside>
+
+        <article class="article-content">
+            <section id="overview" class="article-section intro-section">
+                <p class="section-kicker">GETTING STARTED</p>
+                <h2>What Are Employees and Pay Heads in TallyPrime?</h2>
+                <p>Managing employee information and salary components is an essential part of payroll accounting.
+                    Businesses need to maintain employee records, define salary structures, configure earnings and
+                    deductions, and prepare accurate payroll information every month.</p>
+                <p><strong>TallyPrime</strong> provides payroll features that help businesses create employee masters,
+                    organise employees into groups, configure pay heads, and define salary details for payroll
+                    processing.</p>
+                <div class="two-column-cards">
+                    <div class="definition-card"><span class="definition-label">EMPLOYEE MASTER</span>
+                        <h3>Employee information</h3>
+                        <p>An employee master stores information about an individual employee, such as their name,
+                            employee group, joining date, and other relevant details.</p>
+                    </div>
+                    <div class="definition-card"><span class="definition-label">PAY HEAD</span>
+                        <h3>Salary component</h3>
+                        <p>A pay head represents a salary component used to calculate or record employee earnings,
+                            deductions, or applicable contributions.</p>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-card__label">PRACTICAL EXAMPLE</div>
+                    <p>A company may create an employee named Arun and configure pay heads such as Basic Salary, HRA,
+                        Conveyance Allowance, and PF Deduction. These records form part of the foundation for managing
+                        employee salaries in TallyPrime.</p>
+                </div>
+                <div class="key-takeaway"><span class="takeaway-icon">✦</span>
+                    <div><strong>Key takeaway</strong>
+                        <p>Employee masters store who is being paid. Pay heads define the salary components used to
+                            calculate or record the employee's earnings and deductions.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="benefits" class="article-section">
+                <p class="section-kicker">WHY IT MATTERS</p>
+                <h2>Why Do You Need Employee Masters and Pay Heads?</h2>
+                <p>Creating employee masters and pay heads helps businesses organise payroll information and prepare
+                    salary calculations consistently.</p>
+                <div class="two-column-cards">
+                    <div class="definition-card"><span class="definition-label">01 / RECORDS</span>
+                        <h3>Organised employee records</h3>
+                        <p>Maintain employee details in one place.</p>
+                    </div>
+                    <div class="definition-card"><span class="definition-label">02 / COMPONENTS</span>
+                        <h3>Structured salary components</h3>
+                        <p>Separate basic salary, allowances, bonuses, and deductions.</p>
+                    </div>
+                    <div class="definition-card"><span class="definition-label">03 / PROCESS</span>
+                        <h3>Consistent payroll processing</h3>
+                        <p>Reuse configured salary components for applicable employees.</p>
+                    </div>
+                    <div class="definition-card"><span class="definition-label">04 / CALCULATION</span>
+                        <h3>Simplified salary calculations</h3>
+                        <p>Configure calculation methods according to company policy.</p>
+                    </div>
+                    <div class="definition-card"><span class="definition-label">05 / REPORTING</span>
+                        <h3>Better payroll reporting</h3>
+                        <p>Maintain salary-related information for payslips and payroll reports.</p>
+                    </div>
+                    <div class="definition-card"><span class="definition-label">06 / SCALABILITY</span>
+                        <h3>Scalable employee management</h3>
+                        <p>Organise employees by departments or roles as the business grows.</p>
+                    </div>
+                </div>
+                <p>For example, if a company has 30 employees across Accounts, Sales, and Administration, employee
+                    groups can help organise them, while pay heads define the salary components applicable to each
+                    employee.</p>
+            </section>
+
+            <section id="prerequisites" class="article-section">
+                <p class="section-kicker">BEFORE YOU START</p>
+                <h2>Prerequisites Before Creating Employees in TallyPrime</h2>
+                <p>Before creating employee records and pay heads, check the following:</p>
+                <ol class="numbered-steps">
+                    <li>Open the correct company in TallyPrime.</li>
+                    <li>Enable the payroll feature in the company configuration.</li>
+                    <li>Create employee groups if you want to organise employees by department or function.</li>
+                    <li>Identify the salary components used by the company.</li>
+                    <li>Decide which earnings and deductions apply to each employee.</li>
+                    <li>Prepare the relevant employee and salary information.</li>
+                </ol>
+                <div class="notice-card"><strong>Statutory setup:</strong> If the company uses statutory payroll
+                    features, configure the applicable statutory settings and employee details as required.</div>
+                <p>For a broader overview of the payroll workflow, read <a
+                        routerLink="/tallyprime-payroll-how-to-manage-employee-salaries">how to manage employee salaries
+                        in TallyPrime</a>.</p>
+            </section>
+
+            <section id="enable-payroll" class="article-section">
+                <p class="section-kicker">EMPLOYEE SETUP / STEP 01</p>
+                <h2>Step 1: Enable Payroll</h2>
+                <p>First, make sure payroll is enabled for the selected company.</p>
+                <ol class="numbered-steps">
+                    <li>Open the company in TallyPrime.</li>
+                    <li>Press <strong>F11 (Features)</strong> or open the company configuration screen.</li>
+                    <li>Locate the payroll settings.</li>
+                    <li>Enable the relevant payroll feature.</li>
+                    <li>Save the configuration.</li>
+                </ol>
+                <p>Once payroll is enabled, you can proceed with creating employee records and other payroll masters.
+                </p>
+                <div class="notice-card"><strong>Version note:</strong> The exact option names may vary by TallyPrime
+                    version and configuration. Use the options shown in your installed version.</div>
+            </section>
+
+            <section id="employee-group" class="article-section">
+                <p class="section-kicker">EMPLOYEE SETUP / STEP 02</p>
+                <h2>Step 2: Create an Employee Group</h2>
+                <p>Employee groups help classify employees according to their department, role, or function.</p>
+                <h3>Common employee groups</h3>
+                <div class="tag-list"><span>Accounts</span><span>Sales</span><span>Marketing</span><span>Human
+                        Resources</span><span>Administration</span><span>Production</span></div>
+                <h3>Steps to create an employee group</h3>
+                <ol class="numbered-steps">
+                    <li>Press <strong>Alt+G (Go To)</strong>.</li>
+                    <li>Select <strong>Create Master</strong>.</li>
+                    <li>Choose <strong>Employee Group</strong>.</li>
+                    <li>Enter the employee group name, such as Accounts.</li>
+                    <li>Select the appropriate parent group under <strong>Under</strong>.</li>
+                    <li>Configure salary details if you want to define a common salary structure for the group.</li>
+                    <li>Press <strong>Ctrl+A</strong> to save.</li>
+                </ol>
+                <p>You can create separate groups for different departments. If employees within a group share common
+                    salary components, a group-level salary structure can reduce repetitive setup.</p>
+            </section>
+
+            <section id="employee-master" class="article-section">
+                <p class="section-kicker">EMPLOYEE SETUP / STEP 03</p>
+                <h2>Step 3: Create an Employee Master</h2>
+                <p>After creating the required employee groups, create individual employee records.</p>
+                <h3>Steps to create an employee</h3>
+                <ol class="numbered-steps">
+                    <li>Press <strong>Alt+G (Go To)</strong>.</li>
+                    <li>Select <strong>Create Master</strong>.</li>
+                    <li>Choose <strong>Employee</strong>.</li>
+                    <li>Enter the employee's name.</li>
+                    <li>Select the appropriate employee group under <strong>Under</strong>.</li>
+                    <li>Enter the date of joining and other relevant details shown in the employee creation screen.</li>
+                    <li>Complete any additional fields required for your payroll configuration.</li>
+                    <li>Press <strong>Ctrl+A</strong> to save the employee master.</li>
+                </ol>
+                <h3>Illustrative employee details</h3>
+                <div class="table-wrap">
+                    <table class="article-table">
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Employee Name</td>
+                                <td>Arun</td>
+                            </tr>
+                            <tr>
+                                <td>Employee Group</td>
+                                <td>Accounts</td>
+                            </tr>
+                            <tr>
+                                <td>Designation</td>
+                                <td>Accounts Executive</td>
+                            </tr>
+                            <tr>
+                                <td>Date of Joining</td>
+                                <td>1 October 2026</td>
+                            </tr>
+                            <tr>
+                                <td>Salary Frequency</td>
+                                <td>Monthly, where applicable</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>These details are illustrative. Enter the actual information required by your organisation and the
+                    fields available in your TallyPrime version.</p>
+                <div class="notice-card"><strong>Important:</strong> If the employee is subject to statutory payroll
+                    requirements, enter the relevant information in the appropriate fields and configure the applicable
+                    features correctly.</div>
+            </section>
+
+            <section id="verify-employee" class="article-section">
+                <p class="section-kicker">EMPLOYEE SETUP / STEP 04</p>
+                <h2>Step 4: Verify the Employee Record</h2>
+                <p>After saving the employee master, verify that the employee appears in the employee list.</p>
+                <ul class="check-list">
+                    <li>Correct employee name</li>
+                    <li>Correct employee group</li>
+                    <li>Correct joining date</li>
+                    <li>Required employment details</li>
+                    <li>Applicable statutory information, where required</li>
+                </ul>
+                <p>Correct any errors before assigning the employee's salary structure.</p>
+            </section>
+
+            <section id="pay-heads" class="article-section">
+                <p class="section-kicker">PAYROLL COMPONENTS</p>
+                <h2>What Are Pay Heads in TallyPrime?</h2>
+                <p>Pay heads are the individual components that make up an employee's salary or payroll calculation.
+                    They can represent earnings, deductions, employer contributions, bonuses, and other payroll-related
+                    items.</p>
+                <h3>Examples of salary components</h3>
+                <div class="reports-grid"><span>Basic Salary</span><span>House Rent Allowance (HRA)</span><span>Other
+                        Allowances</span><span>Overtime</span><span>PF Deduction</span><span>Professional Tax</span>
+                </div>
+                <p>Each pay head needs to be configured according to its purpose, accounting treatment, and calculation
+                    method.</p>
+            </section>
+
+            <section id="pay-head-types" class="article-section">
+                <p class="section-kicker">PAY HEAD CLASSIFICATION</p>
+                <h2>Different Types of Pay Heads in TallyPrime</h2>
+                <p>The pay head types available in TallyPrime allow businesses to classify payroll components
+                    appropriately.</p>
+                <div class="table-wrap">
+                    <table class="article-table">
+                        <thead>
+                            <tr>
+                                <th>Pay head type</th>
+                                <th>Purpose</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Earnings for Employees</td>
+                                <td>Records employee earnings</td>
+                                <td>Basic Salary, HRA</td>
+                            </tr>
+                            <tr>
+                                <td>Deductions from Employees</td>
+                                <td>Records applicable employee deductions</td>
+                                <td>Canteen Deduction</td>
+                            </tr>
+                            <tr>
+                                <td>Employees' Statutory Deductions</td>
+                                <td>Records applicable statutory deductions</td>
+                                <td>Employee PF deduction</td>
+                            </tr>
+                            <tr>
+                                <td>Employer's Statutory Contributions</td>
+                                <td>Records employer contributions</td>
+                                <td>Employer PF contribution</td>
+                            </tr>
+                            <tr>
+                                <td>Loans and Advances</td>
+                                <td>Records relevant employee loans or advances</td>
+                                <td>Salary Advance</td>
+                            </tr>
+                            <tr>
+                                <td>Reimbursements</td>
+                                <td>Records eligible employee reimbursements, where configured</td>
+                                <td>Expense Reimbursement</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="notice-card"><strong>Configuration note:</strong> The options displayed depend on the pay
+                    head and payroll configuration. Select the appropriate type for the component you are creating.
+                </div>
+            </section>
+
+            <section id="create-pay-head" class="article-section">
+                <p class="section-kicker">CREATE A PAY HEAD</p>
+                <h2>How to Create Pay Heads in TallyPrime</h2>
+                <p>To create a pay head, open <strong>Alt+G (Go To) &gt; Create Master</strong>, search for or select
+                    <strong>Pay Head</strong>, and press Enter to open the pay head creation screen.</p>
+                <ol class="numbered-steps">
+                    <li><strong>Enter the pay head name:</strong> Use a descriptive name, such as Basic Salary, HRA,
+                        Conveyance Allowance, Overtime, Bonus, or Canteen Deduction.</li>
+                    <li><strong>Select the pay head type:</strong> Choose the type according to the component's purpose.
+                        For example, Basic Salary uses <strong>Earnings for Employees</strong>. Ordinary and statutory
+                        deductions require their relevant deduction types and settings.</li>
+                    <li><strong>Select the income type:</strong> For an ordinary salary earning, select the relevant
+                        income type, such as <strong>Fixed</strong>, where appropriate. Options depend on the selected
+                        pay head type and intended calculation.</li>
+                    <li><strong>Select the accounting group:</strong> Choose the appropriate group in the
+                        <strong>Under</strong> field. Salary expenses and statutory liabilities may require different
+                        accounting classifications according to the company's setup.</li>
+                    <li><strong>Configure net salary and payslip details:</strong> Where available, review whether the
+                        pay head affects net salary, the name displayed in the payslip, and the calculation details.
+                    </li>
+                    <li><strong>Configure the calculation method:</strong> Select a method that matches the salary
+                        component and company policy.</li>
+                    <li><strong>Review the configuration:</strong> Check the pay head name, type, accounting group, and
+                        calculation settings.</li>
+                    <li><strong>Save the pay head:</strong> Press <strong>Ctrl+A</strong> to save. Repeat the process
+                        for the other salary components required by the business.</li>
+                </ol>
+                <h3>Common calculation methods</h3>
+                <div class="reports-grid"><span>As Computed Value</span><span>As User Defined Value</span><span>Flat
+                        Rate</span><span>On Attendance</span><span>On Production</span></div>
+                <p>A fixed salary component may use a configured fixed amount, while an attendance-based component may
+                    depend on eligible attendance or payable days. Choose the calculation method that matches the actual
+                    salary policy.</p>
+                <div class="notice-card"><strong>Important:</strong> The available fields and calculation options can
+                    depend on the pay head type and payroll configuration. Verify the displayed options in your
+                    installed version.</div>
+            </section>
+
+            <section id="basic-salary-example" class="article-section">
+                <p class="section-kicker">PRACTICAL EXAMPLE / 01</p>
+                <h2>Practical Example: Creating a Basic Salary Pay Head</h2>
+                <p>Suppose a company wants to create a Basic Salary pay head for monthly payroll. The configuration may
+                    include:</p>
+                <div class="table-wrap">
+                    <table class="article-table">
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Example setting</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Name</td>
+                                <td>Basic Salary</td>
+                            </tr>
+                            <tr>
+                                <td>Pay Head Type</td>
+                                <td>Earnings for Employees</td>
+                            </tr>
+                            <tr>
+                                <td>Income Type</td>
+                                <td>Fixed</td>
+                            </tr>
+                            <tr>
+                                <td>Under</td>
+                                <td>Appropriate salary expense group</td>
+                            </tr>
+                            <tr>
+                                <td>Affect Net Salary</td>
+                                <td>Yes, as applicable</td>
+                            </tr>
+                            <tr>
+                                <td>Calculation Method</td>
+                                <td>Appropriate fixed salary calculation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>The exact options and values should match the company's payroll setup and TallyPrime version. Once
+                    the pay head is saved, it can be selected while defining the salary structure for an employee or
+                    employee group.</p>
+            </section>
+
+            <section id="hra-example" class="article-section">
+                <p class="section-kicker">PRACTICAL EXAMPLE / 02</p>
+                <h2>Practical Example: Creating an HRA Pay Head</h2>
+                <p>House Rent Allowance (HRA) is a salary component that may be provided to eligible employees.</p>
+                <h3>General HRA pay head setup</h3>
+                <ol class="numbered-steps">
+                    <li>Open <strong>Alt+G &gt; Create Master &gt; Pay Head</strong>.</li>
+                    <li>Enter the name as HRA.</li>
+                    <li>Select the appropriate employee earnings pay head type.</li>
+                    <li>Select the relevant income type.</li>
+                    <li>Choose the appropriate accounting group.</li>
+                    <li>Configure the calculation method and rate according to company policy.</li>
+                    <li>Configure any applicable statutory or income-tax details, where required.</li>
+                    <li>Save the pay head.</li>
+                </ol>
+                <div class="example-card">
+                    <div class="example-card__label">ILLUSTRATIVE HRA AMOUNT</div>
+                    <p>For learning purposes, suppose an employee receives <strong>₹5,000</strong> as monthly HRA. The
+                        amount or calculation method can be reflected in the employee's salary structure, subject to the
+                        configured calculation.</p>
+                </div>
+                <p>Do not assume that HRA tax treatment is identical for every employee. Applicable tax treatment
+                    depends on the employee's circumstances and current rules.</p>
+            </section>
+
+            <section id="assign-salary" class="article-section">
+                <p class="section-kicker">SALARY SETUP</p>
+                <h2>How to Assign Pay Heads to an Employee's Salary Structure</h2>
+                <p>Creating employee masters and pay heads is only part of the process. You also need to define which
+                    salary components apply to each employee.</p>
+                <ol class="numbered-steps">
+                    <li>Press <strong>Alt+G (Go To)</strong>.</li>
+                    <li>Select <strong>Alter Master</strong>.</li>
+                    <li>Search for or select <strong>Define Salary</strong>.</li>
+                    <li>Select the employee or employee group.</li>
+                    <li>Enter the <strong>Effective From</strong> date.</li>
+                    <li>Select the applicable pay heads.</li>
+                    <li>Enter the relevant rates or values, as required.</li>
+                    <li>Review the salary structure.</li>
+                    <li>Press <strong>Ctrl+A</strong> to save.</li>
+                </ol>
+                <p>If a salary structure already exists at the employee group level, you may be able to copy it and
+                    adjust the values for an individual employee.</p>
+                <p>For example, employees in the Accounts department may share common salary components but receive
+                    different basic salary amounts. A group-level structure can provide a starting point, while
+                    employee-specific details can be adjusted where necessary.</p>
+            </section>
+
+            <section id="salary-example" class="article-section">
+                <p class="section-kicker">SALARY STRUCTURE EXAMPLE</p>
+                <h2>Example of an Employee Salary Structure</h2>
+                <p>Consider the following illustrative monthly salary structure for an employee.</p>
+                <div class="table-wrap">
+                    <table class="article-table">
+                        <thead>
+                            <tr>
+                                <th>Salary component</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Basic Salary</td>
+                                <td>₹15,000</td>
+                            </tr>
+                            <tr>
+                                <td>HRA</td>
+                                <td>₹5,000</td>
+                            </tr>
+                            <tr>
+                                <td>Other Allowances</td>
+                                <td>₹2,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gross Salary</strong></td>
+                                <td><strong>₹22,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>PF Deduction</td>
+                                <td>₹1,800</td>
+                            </tr>
+                            <tr>
+                                <td>Other Deduction</td>
+                                <td>₹200</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Deductions</strong></td>
+                                <td><strong>₹2,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Net Salary</strong></td>
+                                <td><strong>₹20,000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>This example demonstrates how earnings and deductions can be organised using separate pay heads.</p>
+                <div class="notice-card"><strong>Important:</strong> Actual payroll values depend on the employee's
+                    salary terms, eligibility, configured calculations, and applicable laws. The deduction figures above
+                    are illustrative, not a recommendation of statutory rates.</div>
+            </section>
+
+            <section id="common-mistakes" class="article-section">
+                <p class="section-kicker">ACCURACY CHECK</p>
+                <h2>Common Mistakes to Avoid When Creating Employees and Pay Heads</h2>
+                <p>Review the employee and pay head setup carefully before using it for payroll processing.</p>
+                <div class="mistake-list">
+                    <div class="mistake-item"><strong>01. Choosing the wrong pay head type</strong>
+                        <p>Selecting an incorrect type may cause the component to be treated incorrectly. Check whether
+                            the item is an earning, deduction, statutory contribution, or loan or advance.</p>
+                    </div>
+                    <div class="mistake-item"><strong>02. Selecting an incorrect accounting group</strong>
+                        <p>Salary expenses, employee deductions, and liabilities may require different accounting
+                            classifications. Verify the Under field carefully.</p>
+                    </div>
+                    <div class="mistake-item"><strong>03. Forgetting the effective date</strong>
+                        <p>Salary structures should have the correct effective date, particularly when an employee joins
+                            or receives a salary revision.</p>
+                    </div>
+                    <div class="mistake-item"><strong>04. Using the wrong calculation method</strong>
+                        <p>A fixed salary, attendance-based earning, and variable bonus may require different
+                            calculation methods. Configure the method according to the component.</p>
+                    </div>
+                    <div class="mistake-item"><strong>05. Applying the same salary structure to everyone</strong>
+                        <p>Employees may have different salaries, allowances, and deduction requirements. Use
+                            group-level structures only where appropriate and review each employee's eligibility.</p>
+                    </div>
+                    <div class="mistake-item"><strong>06. Ignoring statutory settings</strong>
+                        <p>PF, ESI, professional tax, and income-tax configurations must be handled according to
+                            applicable rules and employee circumstances. Do not rely on default settings without
+                            verification.</p>
+                    </div>
+                    <div class="mistake-item"><strong>07. Not reviewing the payslip</strong>
+                        <p>After processing a test payroll, review the salary calculation and payslip to confirm that
+                            the expected components and amounts appear correctly.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faqs" class="article-section">
+                <p class="section-kicker">QUICK ANSWERS</p>
+                <h2>Frequently Asked Questions About Employees and Pay Heads</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>1. How do I create an employee in TallyPrime?</summary>
+                        <div class="faq-answer">
+                            <p>Press Alt+G, select Create Master, choose Employee, enter the employee's name and
+                                required details, assign the employee group, and save the master using Ctrl+A.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>2. How do I create a pay head in TallyPrime?</summary>
+                        <div class="faq-answer">
+                            <p>Press Alt+G, select Create Master, choose Pay Head, enter the pay head name, select the
+                                appropriate type and accounting group, configure the calculation details, and save.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>3. What is a pay head in TallyPrime Payroll?</summary>
+                        <div class="faq-answer">
+                            <p>A pay head is a payroll component used to represent employee earnings, deductions,
+                                contributions, or other salary-related items.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>4. What are the common pay heads used in TallyPrime?</summary>
+                        <div class="faq-answer">
+                            <p>Common examples include Basic Salary, HRA, Conveyance Allowance, Overtime, Bonus, and
+                                applicable deduction components such as PF and professional tax.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>5. Can I create different employee groups in TallyPrime?</summary>
+                        <div class="faq-answer">
+                            <p>Yes. You can create employee groups based on departments, roles, or functions, such as
+                                Accounts, Sales, Marketing, and Administration.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>6. Can I assign the same salary structure to multiple employees?</summary>
+                        <div class="faq-answer">
+                            <p>Yes. You can define a common salary structure at the employee group level and apply it to
+                                employees where appropriate. Individual salary details can be adjusted according to each
+                                employee's terms.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>7. Can I change an employee's salary structure later?</summary>
+                        <div class="faq-answer">
+                            <p>Yes. You can alter salary details and define the applicable effective date. Review the
+                                revised structure carefully before processing payroll.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>8. Is it necessary to create pay heads before processing payroll?</summary>
+                        <div class="faq-answer">
+                            <p>You need the pay heads required by your salary structure before processing the
+                                corresponding payroll components. Employee masters, relevant salary details, and any
+                                applicable attendance or statutory configurations must also be set up.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>9. Can I create PF and ESI pay heads in TallyPrime?</summary>
+                        <div class="faq-answer">
+                            <p>TallyPrime supports statutory payroll configurations for applicable deductions and
+                                employer contributions. The correct pay head type, statutory settings, employee
+                                eligibility, and current legal requirements must be verified.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>10. Where can I learn TallyPrime Payroll in Chennai?</summary>
+                        <div class="faq-answer">
+                            <p>You can explore Tally training at RLT Edzaro in Chennai. Visit the <a
+                                    href="https://rltedzaro.com/tally-training-institute-in-chennai" target="_blank"
+                                    rel="noopener">Tally Training Institute in Chennai</a> page to learn more about the
+                                training program.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section id="conclusion" class="article-section conclusion-section">
+                <p class="section-kicker">FINAL THOUGHTS</p>
+                <h2>Conclusion</h2>
+                <p>Creating employees and pay heads is an important first step in setting up payroll in TallyPrime.
+                    Employee masters help maintain employee information, while pay heads define the earnings,
+                    deductions, and other components used in salary calculations.</p>
+                <p>By configuring employee groups, creating suitable pay heads, and defining salary structures
+                    correctly, businesses can prepare for more organised payroll processing and reporting.</p>
+                <p>If you want to develop practical accounting skills, learning employee creation, pay head
+                    configuration, salary structures, and payroll processing can help you understand how payroll works
+                    in a real business environment.</p>
+                <div class="training-cta">
+                    <div class="training-cta__content"><span class="cta-eyebrow">LEARN WITH RLT EDZARO</span>
+                        <h3>Build practical TallyPrime payroll skills</h3>
+                        <p>Explore Tally training and develop practical knowledge of employee records, pay heads, salary
+                            structures, and payroll workflows.</p><a
+                            href="https://rltedzaro.com/tally-training-institute-in-chennai" target="_blank"
+                            rel="noopener">Explore Tally training <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="training-cta__mark" aria-hidden="true">RLT<span>EDZARO</span></div>
+                </div>
+            </section>
+
+            <section class="related-articles" aria-labelledby="related-title">
+                <div class="related-heading-row">
+                    <div>
+                        <p class="section-kicker">KEEP LEARNING</p>
+                        <h2 id="related-title">Related TallyPrime Guides</h2>
+                    </div><span class="related-heading-mark">RLT EDZARO / PAYROLL</span>
+                </div>
+                <div class="related-grid">
+                    <a class="related-card" routerLink="/tallyprime-payroll-how-to-manage-employee-salaries"><span
+                            class="related-card__type">PAYROLL</span><strong>TallyPrime Payroll: How to Manage Employee
+                            Salaries</strong><span class="related-card__arrow">Read guide ↗</span></a>
+                    <a class="related-card" routerLink="/tallyprime-voucher-types-explained-with-examples"><span
+                            class="related-card__type">VOUCHER ENTRY</span><strong>TallyPrime Voucher Types Explained
+                            with Examples</strong><span class="related-card__arrow">Read guide ↗</span></a>
+                    <a class="related-card" routerLink="/how-to-create-ledgers-in-tallyprime"><span
+                            class="related-card__type">ACCOUNTING BASICS</span><strong>How to Create Ledgers in
+                            TallyPrime</strong><span class="related-card__arrow">Read guide ↗</span></a>
+                    <a class="related-card" routerLink="/tally-accountant-interview-preparation"><span
+                            class="related-card__type">CAREER PREPARATION</span><strong>How to Prepare for a Tally
+                            Accountant Interview</strong><span class="related-card__arrow">Read guide ↗</span></a>
+                </div>
+            </section>
+
+            <div class="article-bottom"><a href="#top" class="back-to-top" (click)="scrollToTop($event)">↑ Back to
+                    top</a><span class="article-bottom__brand">RLT EDZARO</span></div>
+        </article>
+    </div>
+</main>

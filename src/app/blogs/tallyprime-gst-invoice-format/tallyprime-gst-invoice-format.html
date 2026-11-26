@@ -1,0 +1,738 @@
+<div class="invoice-blog-page" id="top">
+    <header class="invoice-hero">
+        <div class="invoice-hero-inner">
+            <div class="invoice-breadcrumbs">
+                <a routerLink="/">Home</a><span>/</span><a routerLink="/blogs">Blogs</a><span>/</span><span>GST Invoice
+                    Format</span>
+            </div>
+            <span class="hero-kicker">TALLYPRIME • GST ACCOUNTING</span>
+            <h1>TallyPrime GST Invoice Format: Complete Guide for Beginners</h1>
+            <p class="hero-description">Learn what a GST invoice should contain, how to create and customise a GST
+                invoice in TallyPrime, and how to check the final invoice before printing or sharing it.</p>
+            <div class="hero-meta">
+                <span><i class="meta-dot"></i> Beginner's guide</span>
+                <span><i class="meta-dot"></i> Practical TallyPrime tutorial</span>
+                <span><i class="meta-dot"></i> GST invoicing</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="invoice-article-container">
+        <div class="invoice-article-grid">
+            <aside class="article-sidebar">
+                <div class="toc-card">
+                    <div class="toc-heading"><span class="toc-heading-icon">☰</span>
+                        <div><small>ON THIS PAGE</small>
+                            <h2>Contents</h2>
+                        </div>
+                    </div>
+                    <nav class="article-toc" aria-label="Table of contents">
+                        <a href="#introduction"
+                            (click)="scrollToSection($event, 'introduction')"><span>01</span><strong>Introduction</strong></a>
+                        <a href="#what-is-gst-invoice"
+                            (click)="scrollToSection($event, 'what-is-gst-invoice')"><span>02</span><strong>What Is a
+                                GST Invoice?</strong></a>
+                        <a href="#why-gst-invoice"
+                            (click)="scrollToSection($event, 'why-gst-invoice')"><span>03</span><strong>Why It Is
+                                Important</strong></a>
+                        <a href="#invoice-format-fields"
+                            (click)="scrollToSection($event, 'invoice-format-fields')"><span>04</span><strong>Invoice
+                                Format and Fields</strong></a>
+                        <a href="#invoice-types"
+                            (click)="scrollToSection($event, 'invoice-types')"><span>05</span><strong>Types of GST
+                                Invoices</strong></a>
+                        <a href="#create-gst-invoice"
+                            (click)="scrollToSection($event, 'create-gst-invoice')"><span>06</span><strong>Create a GST
+                                Invoice</strong></a>
+                        <a href="#sample-invoice"
+                            (click)="scrollToSection($event, 'sample-invoice')"><span>07</span><strong>Sample GST
+                                Invoice</strong></a>
+                        <a href="#customise-invoice"
+                            (click)="scrollToSection($event, 'customise-invoice')"><span>08</span><strong>Customise
+                                Invoice Format</strong></a>
+                        <a href="#common-problems"
+                            (click)="scrollToSection($event, 'common-problems')"><span>09</span><strong>Common
+                                Problems</strong></a>
+                        <a href="#best-practices"
+                            (click)="scrollToSection($event, 'best-practices')"><span>10</span><strong>Best
+                                Practices</strong></a>
+                        <a href="#faqs" (click)="scrollToSection($event, 'faqs')"><span>11</span><strong>Frequently
+                                Asked Questions</strong></a>
+                        <a href="#conclusion"
+                            (click)="scrollToSection($event, 'conclusion')"><span>12</span><strong>Conclusion</strong></a>
+                        <a href="#related-articles"
+                            (click)="scrollToSection($event, 'related-articles')"><span>13</span><strong>Related
+                                Articles</strong></a>
+                    </nav>
+                </div>
+                <div class="sidebar-cta">
+                    <span class="sidebar-cta-label">LEARN BY PRACTISING</span>
+                    <h3>Build your TallyPrime skills</h3>
+                    <p>Learn GST accounting, vouchers and invoicing through practical exercises.</p>
+                    <a href="https://rltedzaro.com/tally-training-institute-in-chennai" target="_blank"
+                        rel="noopener">Explore Tally Training <span>↗</span></a>
+                </div>
+            </aside>
+
+            <main class="article-content">
+                <section class="article-block" id="introduction">
+                    <span class="section-eyebrow">01 / GETTING STARTED</span>
+                    <h2>Introduction</h2>
+                    <p>Creating a correct GST invoice is an essential task for businesses registered under India's Goods
+                        and Services Tax (GST) system. A GST invoice records the details of a sale, identifies the goods
+                        or services supplied, and shows the applicable taxes.</p>
+                    <p>TallyPrime helps businesses create GST-compliant sales invoices, calculate applicable GST,
+                        maintain customer and product details, and print or share invoices.</p>
+                    <p>Whether you are an accounting student, a business owner, or an aspiring accountant, learning the
+                        TallyPrime GST invoice format can help you understand practical invoicing and GST accounting.
+                    </p>
+                    <div class="article-highlight"><strong>What you will learn</strong>
+                        <p>What a GST invoice is, which details it should contain, how to create a GST invoice in
+                            TallyPrime, how to customise the invoice format, and how to resolve common invoicing
+                            problems.</p>
+                    </div>
+                </section>
+
+                <section class="article-block" id="what-is-gst-invoice">
+                    <span class="section-eyebrow">02 / BASICS</span>
+                    <h2>What Is a GST Invoice?</h2>
+                    <p>A GST invoice is a document issued by a registered supplier for a taxable supply of goods or
+                        services, subject to the applicable GST invoicing rules.</p>
+                    <p>It generally includes the supplier's details, invoice number, date, customer information,
+                        description of goods or services, taxable value, applicable GST rates, tax amounts, and total
+                        invoice value.</p>
+                    <p>Businesses use GST invoices to maintain sales records, communicate tax information to customers,
+                        and support GST compliance.</p>
+                </section>
+
+                <section class="article-block" id="why-gst-invoice">
+                    <span class="section-eyebrow">03 / BUSINESS VALUE</span>
+                    <h2>Why Is a GST Invoice Important?</h2>
+                    <p>A correctly prepared GST invoice helps businesses maintain accurate sales and accounting records.
+                        It also provides customers with the tax information relevant to the supply.</p>
+                    <div class="benefit-grid">
+                        <div class="benefit-card"><span>01</span>
+                            <h3>Accurate records</h3>
+                            <p>Maintain reliable sales and accounting information.</p>
+                        </div>
+                        <div class="benefit-card"><span>02</span>
+                            <h3>Tax transparency</h3>
+                            <p>Show applicable CGST, SGST or IGST and the amount payable.</p>
+                        </div>
+                        <div class="benefit-card"><span>03</span>
+                            <h3>Return preparation</h3>
+                            <p>Support GST return preparation and reconciliation.</p>
+                        </div>
+                        <div class="benefit-card"><span>04</span>
+                            <h3>Customer documentation</h3>
+                            <p>Provide documentation that may support eligible ITC claims.</p>
+                        </div>
+                    </div>
+                    <p>The invoice requirements depend on the nature of the supply, the supplier's registration status,
+                        and the applicable GST rules.</p>
+                </section>
+
+                <section class="article-block" id="invoice-format-fields">
+                    <span class="section-eyebrow">04 / INVOICE STRUCTURE</span>
+                    <h2>What Is the GST Invoice Format in TallyPrime?</h2>
+                    <p>The GST invoice format in TallyPrime is the layout used to display information associated with a
+                        sales transaction. Depending on the business and transaction, the invoice can include the
+                        following fields.</p>
+                    <div class="table-wrap">
+                        <table class="article-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice field</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Supplier name and address</td>
+                                    <td>Identifies the seller.</td>
+                                </tr>
+                                <tr>
+                                    <td>Supplier GSTIN</td>
+                                    <td>Displays the supplier's GST registration number, where applicable.</td>
+                                </tr>
+                                <tr>
+                                    <td>Invoice number and date</td>
+                                    <td>Provides a unique invoice reference and issue date.</td>
+                                </tr>
+                                <tr>
+                                    <td>Customer name and address</td>
+                                    <td>Identifies the buyer.</td>
+                                </tr>
+                                <tr>
+                                    <td>Customer GSTIN</td>
+                                    <td>Records the buyer's GSTIN, where applicable.</td>
+                                </tr>
+                                <tr>
+                                    <td>Place of supply</td>
+                                    <td>Helps determine the appropriate GST treatment.</td>
+                                </tr>
+                                <tr>
+                                    <td>HSN or SAC code</td>
+                                    <td>Identifies the goods or services, as applicable.</td>
+                                </tr>
+                                <tr>
+                                    <td>Description, quantity and rate</td>
+                                    <td>Explains what was supplied and the quantity or unit price, where relevant.</td>
+                                </tr>
+                                <tr>
+                                    <td>Taxable value and GST rate</td>
+                                    <td>Shows the value on which GST is calculated and the applicable rate.</td>
+                                </tr>
+                                <tr>
+                                    <td>CGST and SGST or IGST</td>
+                                    <td>Shows the applicable tax amounts.</td>
+                                </tr>
+                                <tr>
+                                    <td>Total invoice value</td>
+                                    <td>Displays the final amount payable.</td>
+                                </tr>
+                                <tr>
+                                    <td>Signature or authorised signatory</td>
+                                    <td>Included where required or appropriate.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Additional fields may be necessary depending on the transaction, including delivery details,
+                        reverse charge information, export-related details, or other prescribed particulars.</p>
+                    <div class="notice-box"><strong>Important</strong>
+                        <p>Not every field applies to every invoice. Refer to the current GST invoicing requirements for
+                            your particular transaction.</p>
+                    </div>
+                </section>
+
+                <section class="article-block" id="invoice-types">
+                    <span class="section-eyebrow">05 / DOCUMENT TYPES</span>
+                    <h2>Types of GST Invoices in TallyPrime</h2>
+                    <p>TallyPrime supports different invoicing workflows depending on the transaction and the company's
+                        configuration.</p>
+                    <div class="type-list">
+                        <article class="type-card"><span class="type-number">01</span>
+                            <div>
+                                <h3>Local Sales Invoice</h3>
+                                <p>A local sales invoice generally relates to a taxable supply within the same state,
+                                    where the transaction is treated as an intra-state supply. CGST and SGST generally
+                                    apply to an eligible intra-state supply.</p>
+                            </div>
+                        </article>
+                        <article class="type-card"><span class="type-number">02</span>
+                            <div>
+                                <h3>Interstate Sales Invoice</h3>
+                                <p>An interstate sales invoice generally relates to a supply between different states or
+                                    union territories where the transaction qualifies as an inter-state supply. IGST
+                                    generally applies to an eligible inter-state supply.</p>
+                            </div>
+                        </article>
+                        <article class="type-card"><span class="type-number">03</span>
+                            <div>
+                                <h3>B2B GST Invoice</h3>
+                                <p>A business-to-business invoice is issued for a supply to another business. The
+                                    buyer's GSTIN and other applicable recipient details are important for correctly
+                                    recording and reporting the transaction.</p>
+                            </div>
+                        </article>
+                        <article class="type-card"><span class="type-number">04</span>
+                            <div>
+                                <h3>B2C GST Invoice</h3>
+                                <p>A business-to-consumer invoice is issued to a consumer or other recipient who is not
+                                    being billed as a registered business recipient for the transaction. Documentation
+                                    requirements depend on the transaction and current GST rules.</p>
+                            </div>
+                        </article>
+                        <article class="type-card"><span class="type-number">05</span>
+                            <div>
+                                <h3>Tax Invoice and Bill of Supply</h3>
+                                <p>A tax invoice is generally issued for taxable supplies when required under GST law. A
+                                    bill of supply is generally used in specified circumstances, such as certain exempt
+                                    supplies or supplies by a composition taxpayer.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="notice-box"><strong>Choose the correct document</strong>
+                        <p>Select the appropriate document type based on the nature of the supply and the supplier's GST
+                            status.</p>
+                    </div>
+                </section>
+
+                <section class="article-block" id="create-gst-invoice">
+                    <span class="section-eyebrow">06 / PRACTICAL WORKFLOW</span>
+                    <h2>How to Create a GST Invoice in TallyPrime: Step-by-Step Guide</h2>
+                    <p>Follow these steps to create a GST sales invoice in TallyPrime. Menu names and options may vary
+                        slightly by release and configuration.</p>
+                    <div class="steps-list">
+                        <article class="step-card"><span class="step-index">01</span>
+                            <div>
+                                <h3>Enable GST in Your Company</h3>
+                                <p>Verify that GST is enabled and configured correctly.</p>
+                                <ol>
+                                    <li>Open TallyPrime and select the relevant company.</li>
+                                    <li>Open the company features or statutory and taxation settings.</li>
+                                    <li>Enable GST, if it is not already enabled.</li>
+                                    <li>Enter the applicable GST registration details.</li>
+                                    <li>Verify the state, registration type, and other relevant information, then save.
+                                    </li>
+                                </ol>
+                                <p>Check that the company's GSTIN and state details are accurate.</p><a
+                                    class="inline-link" routerLink="/how-to-enable-gst-in-tallyprime">Read: How to
+                                    Enable GST in TallyPrime ↗</a>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">02</span>
+                            <div>
+                                <h3>Create the Customer Ledger</h3>
+                                <ol>
+                                    <li>Open the ledger creation screen.</li>
+                                    <li>Enter the customer's name.</li>
+                                    <li>Select <strong>Sundry Debtors</strong> as the group for a typical credit
+                                        customer.</li>
+                                    <li>Enter the applicable address and state.</li>
+                                    <li>Enter the customer's GSTIN if applicable.</li>
+                                    <li>Select the appropriate registration type and taxation details, then save.</li>
+                                </ol>
+                                <p>For cash sales or other billing situations, the appropriate ledger setup may differ.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">03</span>
+                            <div>
+                                <h3>Create the Sales Ledger</h3>
+                                <ol>
+                                    <li>Open ledger creation.</li>
+                                    <li>Enter a suitable name, such as <strong>Local Sales</strong> or
+                                        <strong>Interstate Sales</strong>.</li>
+                                    <li>Select the appropriate sales group.</li>
+                                    <li>Configure the relevant GST applicability and tax classification.</li>
+                                    <li>Save the ledger.</li>
+                                </ol>
+                                <p>The exact tax settings depend on the nature of the goods or services and your
+                                    company's configuration.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">04</span>
+                            <div>
+                                <h3>Create Stock Items or Service Ledgers</h3>
+                                <p>For goods, create stock items with the correct description, unit of measurement, and
+                                    applicable GST classification. For services, configure the appropriate service or
+                                    accounting ledger and its relevant GST details.</p>
+                                <p>Where required, verify the HSN or SAC code and applicable tax rate before entering
+                                    the transaction.</p><a class="inline-link"
+                                    routerLink="/create-gst-ledgers-in-tallyprime">Read: How to Create GST Ledgers in
+                                    TallyPrime ↗</a>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">05</span>
+                            <div>
+                                <h3>Open the Sales Voucher</h3>
+                                <ol>
+                                    <li>Select the relevant company.</li>
+                                    <li>Open <strong>Vouchers</strong>.</li>
+                                    <li>Select the <strong>Sales</strong> voucher.</li>
+                                    <li>Choose the appropriate invoice entry mode.</li>
+                                    <li>Enter the invoice date and other required details.</li>
+                                </ol>
+                                <p>In TallyPrime, the shortcut commonly used to open a sales voucher is
+                                    <strong>F8</strong>, although available options may depend on your current screen
+                                    and configuration.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">06</span>
+                            <div>
+                                <h3>Enter the Customer and Sales Details</h3>
+                                <p>Select the customer ledger and enter the relevant transaction details. For an
+                                    item-based invoice, enter the stock item, quantity, and rate. For a service invoice,
+                                    select the appropriate service or accounting ledger and enter the amount.</p>
+                                <p>Verify that the taxable value is correct before proceeding.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">07</span>
+                            <div>
+                                <h3>Apply the Correct GST</h3>
+                                <p>Check the applicable GST treatment for the transaction. TallyPrime calculates GST
+                                    based on the configured company, ledger, item, and transaction details.</p>
+                                <div class="table-wrap">
+                                    <table class="article-table compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Particulars</th>
+                                                <th>Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Taxable value</td>
+                                                <td>₹10,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td>CGST at 9%</td>
+                                                <td>₹900</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SGST at 9%</td>
+                                                <td>₹900</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total GST</td>
+                                                <td>₹1,800</td>
+                                            </tr>
+                                            <tr class="total-row">
+                                                <td>Total invoice value</td>
+                                                <td>₹11,800</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>For an eligible inter-state sale at the same illustrative total GST rate, IGST would
+                                    generally be ₹1,800 instead. Confirm the actual rate, classification, and
+                                    place-of-supply treatment for your transaction.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">08</span>
+                            <div>
+                                <h3>Verify the Invoice</h3>
+                                <p>Before saving, review the customer name and GSTIN where applicable, invoice date and
+                                    number, goods or services supplied, HSN or SAC details where required, taxable
+                                    value, GST rate and amounts, place of supply where applicable, and total invoice
+                                    amount.</p>
+                                <p>Correct any errors before saving the voucher.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">09</span>
+                            <div>
+                                <h3>Save and Print the GST Invoice</h3>
+                                <p>After verifying the transaction, save the voucher. Open the relevant printing or
+                                    invoice-preview options to review the final layout. Select the appropriate print
+                                    configuration and print or export the invoice using the options available in your
+                                    TallyPrime release.</p>
+                                <p>If you send the invoice digitally, verify the resulting document before sharing it
+                                    with the customer.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="article-block" id="sample-invoice">
+                    <span class="section-eyebrow">07 / WORKED EXAMPLE</span>
+                    <h2>Sample GST Invoice Format</h2>
+                    <p>The following is an illustrative GST invoice for a local taxable sale.</p>
+                    <div class="sample-invoice-card">
+                        <div class="sample-invoice-top">
+                            <div><span class="sample-label">ILLUSTRATIVE TAX INVOICE</span>
+                                <h3>ABC Enterprises</h3>
+                                <p>Tamil Nadu</p>
+                            </div>
+                            <div class="invoice-stamp">GST<br />INVOICE</div>
+                        </div>
+                        <div class="sample-invoice-meta">
+                            <div><small>Customer</small><strong>XYZ Traders</strong></div>
+                            <div><small>Invoice number</small><strong>INV-001</strong></div>
+                            <div><small>Invoice date</small><strong>12 October 2026</strong></div>
+                            <div><small>Supply type</small><strong>Assumed intra-state</strong></div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="article-table invoice-sample-table">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Product A</td>
+                                        <td>₹10,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Taxable value</td>
+                                        <td>₹10,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CGST at 9%</td>
+                                        <td>₹900</td>
+                                    </tr>
+                                    <tr>
+                                        <td>SGST at 9%</td>
+                                        <td>₹900</td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td>Total invoice value</td>
+                                        <td>₹11,800</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="amount-words"><small>AMOUNT IN WORDS</small><strong>Eleven Thousand Eight Hundred
+                                Rupees Only.</strong></div>
+                    </div>
+                    <p>This sample demonstrates a basic invoice layout. A real GST invoice may require additional
+                        information, including the supplier's GSTIN, recipient details, invoice numbering, HSN or SAC,
+                        and other particulars prescribed by the applicable GST rules.</p>
+                    <div class="notice-box"><strong>Do not use this as a universal statutory template</strong>
+                        <p>Use the appropriate format for the actual supply instead of copying this simplified example
+                            directly into a live transaction.</p>
+                    </div>
+                </section>
+
+                <section class="article-block" id="customise-invoice">
+                    <span class="section-eyebrow">08 / LAYOUT SETTINGS</span>
+                    <h2>How to Customise the GST Invoice Format in TallyPrime</h2>
+                    <p>Businesses may need to adjust their invoice layout to display relevant information clearly.
+                        Depending on the available options in your TallyPrime version, review these settings.</p>
+                    <div class="customise-grid">
+                        <div class="customise-item"><span>01</span>
+                            <div>
+                                <h3>Display Company Details</h3>
+                                <p>Verify the company name, address, GSTIN, and other applicable registration
+                                    information.</p>
+                            </div>
+                        </div>
+                        <div class="customise-item"><span>02</span>
+                            <div>
+                                <h3>Display Customer Details</h3>
+                                <p>Configure the invoice to show relevant recipient details, including address, GSTIN,
+                                    and place-of-supply information where applicable.</p>
+                            </div>
+                        </div>
+                        <div class="customise-item"><span>03</span>
+                            <div>
+                                <h3>Display HSN or SAC Details</h3>
+                                <p>Ensure the required HSN or SAC information is included for the relevant goods or
+                                    services.</p>
+                            </div>
+                        </div>
+                        <div class="customise-item"><span>04</span>
+                            <div>
+                                <h3>Display GST Breakup</h3>
+                                <p>Review the invoice configuration to ensure applicable tax rates and amounts are shown
+                                    clearly.</p>
+                            </div>
+                        </div>
+                        <div class="customise-item"><span>05</span>
+                            <div>
+                                <h3>Configure Printing Options</h3>
+                                <p>Use available invoice-printing and preview settings to adjust supported options such
+                                    as descriptions, quantities, rates, totals, and other invoice details.</p>
+                            </div>
+                        </div>
+                        <div class="customise-item"><span>06</span>
+                            <div>
+                                <h3>Preview Before Printing</h3>
+                                <p>Check that important information is readable and that the final invoice reflects the
+                                    saved transaction accurately.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tip-box"><strong>Tip</strong>
+                        <p>Available customisation options vary by TallyPrime version, voucher type, and configuration.
+                            Use the settings available in your installation rather than assuming every field can be
+                            customised in the same way.</p>
+                    </div>
+                </section>
+
+                <section class="article-block" id="common-problems">
+                    <span class="section-eyebrow">09 / TROUBLESHOOTING</span>
+                    <h2>Common GST Invoice Problems in TallyPrime and Their Solutions</h2>
+                    <div class="problem-list">
+                        <article class="problem-card">
+                            <h3><span>01</span> GST Is Not Calculated Automatically</h3>
+                            <p><strong>Possible reasons:</strong> GST is not enabled correctly, sales ledger or stock
+                                item tax settings are incorrect, the applicable tax classification is missing, or
+                                transaction details are incomplete.</p>
+                            <p><strong>Solution:</strong> Review the company GST configuration, ledger settings, stock
+                                item or service details, and applicable tax classification.</p>
+                        </article>
+                        <article class="problem-card">
+                            <h3><span>02</span> Wrong GST Amount Appears on the Invoice</h3>
+                            <p><strong>Possible reasons:</strong> An incorrect GST rate has been selected, the
+                                transaction has been classified incorrectly, or the taxable value or other transaction
+                                details are wrong.</p>
+                            <p><strong>Solution:</strong> Verify the correct classification, rate, taxable value, and
+                                applicable place-of-supply rules.</p>
+                        </article>
+                        <article class="problem-card">
+                            <h3><span>03</span> GSTIN Is Missing from the Invoice</h3>
+                            <p><strong>Possible reasons:</strong> The GSTIN was not entered in the relevant ledger,
+                                customer registration details are incomplete, or the print configuration does not
+                                display the required information.</p>
+                            <p><strong>Solution:</strong> Verify the customer or company ledger details and review the
+                                invoice preview.</p>
+                        </article>
+                        <article class="problem-card">
+                            <h3><span>04</span> HSN or SAC Is Not Displayed</h3>
+                            <p><strong>Possible reasons:</strong> The classification has not been configured, stock item
+                                or service details are incomplete, or printing settings do not show the field.</p>
+                            <p><strong>Solution:</strong> Check the classification and applicable invoice configuration,
+                                then preview the invoice again.</p>
+                        </article>
+                        <article class="problem-card">
+                            <h3><span>05</span> Invoice Total Does Not Match the Expected Amount</h3>
+                            <p><strong>Possible reasons:</strong> Tax calculations are incorrect, additional charges or
+                                discounts have been entered, or rounding and other voucher adjustments affect the total.
+                            </p>
+                            <p><strong>Solution:</strong> Review the taxable value, GST calculation, discounts,
+                                additional charges, and rounding settings.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="article-block" id="best-practices">
+                    <span class="section-eyebrow">10 / ACCOUNTING CHECKLIST</span>
+                    <h2>Best Practices for GST Invoicing in TallyPrime</h2>
+                    <p>Follow these practices to improve invoicing accuracy:</p>
+                    <ul class="check-list">
+                        <li>Keep company and customer GST details updated.</li>
+                        <li>Use accurate HSN and SAC classifications.</li>
+                        <li>Verify applicable GST rates before recording transactions.</li>
+                        <li>Maintain a consistent invoice numbering process.</li>
+                        <li>Check the correct GST treatment for intra-state and inter-state supplies.</li>
+                        <li>Review invoices before printing or sharing them.</li>
+                        <li>Reconcile sales records with relevant GST reports.</li>
+                        <li>Maintain supporting documents and invoice records.</li>
+                        <li>Check current GST rules when invoicing unusual or special transactions.</li>
+                    </ul>
+                    <p>Accurate invoice configuration can reduce errors and make GST reporting and accounting more
+                        efficient.</p>
+                </section>
+
+                <section class="article-block faq-section" id="faqs">
+                    <span class="section-eyebrow">11 / YOUR QUESTIONS</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>1. How do I create a GST invoice in TallyPrime?</summary>
+                            <div class="faq-answer">
+                                <p>Enable and configure GST, create the required customer and sales ledgers, open a
+                                    sales voucher, enter the transaction details, verify the GST calculation, save the
+                                    voucher, and preview or print the invoice.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>2. What is the shortcut key for a sales invoice in TallyPrime?</summary>
+                            <div class="faq-answer">
+                                <p>F8 is commonly used to select a Sales voucher in TallyPrime. The available shortcut
+                                    and screen behaviour can depend on your version and current screen.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>3. Can I print a GST invoice directly from TallyPrime?</summary>
+                            <div class="faq-answer">
+                                <p>Yes. You can generally preview and print a sales invoice using the available
+                                    voucher-printing options. Export and sharing options depend on the software version
+                                    and configuration.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>4. What details are mandatory on a GST invoice in India?</summary>
+                            <div class="faq-answer">
+                                <p>The required details depend on the transaction and applicable GST rules. Common
+                                    particulars include the supplier's details, invoice number and date, recipient
+                                    details where applicable, HSN or SAC, description, taxable value, applicable tax
+                                    rate, tax amount, and other prescribed information.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>5. How do I show CGST and SGST in TallyPrime?</summary>
+                            <div class="faq-answer">
+                                <p>For a transaction correctly classified as an intra-state supply, configure the
+                                    relevant GST details and tax classifications. TallyPrime can then calculate the
+                                    applicable CGST and SGST when the transaction and ledger settings are correct.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>6. How do I show IGST in a TallyPrime invoice?</summary>
+                            <div class="faq-answer">
+                                <p>For an eligible inter-state supply, configure the relevant transaction details and
+                                    GST classifications so that the applicable IGST is calculated. Verify the
+                                    place-of-supply rules before recording the invoice.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>7. Can I customise the GST invoice format in TallyPrime?</summary>
+                            <div class="faq-answer">
+                                <p>Yes. TallyPrime provides invoice configuration and printing options, though the exact
+                                    customisation features depend on the version and setup. Preview the invoice to
+                                    ensure that the required details appear correctly.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>8. What is the difference between a GST invoice and a bill of supply?</summary>
+                            <div class="faq-answer">
+                                <p>A tax invoice is generally used for taxable supplies when required under GST law. A
+                                    bill of supply is used in specified circumstances, such as certain exempt supplies
+                                    or supplies by a composition taxpayer. The correct document depends on the
+                                    transaction and applicable rules.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>9. Can beginners learn GST invoicing using TallyPrime?</summary>
+                            <div class="faq-answer">
+                                <p>Yes. Beginners can practise customer-ledger creation, sales vouchers, tax
+                                    calculations, invoice printing, and GST report verification using a properly
+                                    configured practice company.</p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <section class="article-block conclusion-block" id="conclusion">
+                    <span class="section-eyebrow">12 / FINAL THOUGHTS</span>
+                    <h2>Conclusion</h2>
+                    <p>The TallyPrime GST invoice format helps businesses record sales transactions, calculate
+                        applicable GST, and prepare invoices for customers. Learning how to configure GST, create the
+                        required ledgers, enter sales vouchers, verify tax calculations, and print invoices is an
+                        important part of practical accounting.</p>
+                    <p>For accounting students and aspiring accountants, regular practice with different invoice
+                        scenarios can improve their understanding of GST and TallyPrime workflows.</p>
+                    <div class="training-cta"><span class="cta-kicker">LEARN WITH RLT EDZARO</span>
+                        <h3>Want to learn TallyPrime and practical GST accounting?</h3>
+                        <p>Explore Tally training at RLT Edzaro to strengthen your accounting knowledge and develop
+                            practical software skills.</p><a
+                            href="https://rltedzaro.com/tally-training-institute-in-chennai" target="_blank"
+                            rel="noopener">Explore Tally Training <span>↗</span></a>
+                    </div>
+                </section>
+
+                <section class="related-articles-section" id="related-articles">
+                    <span class="section-eyebrow">13 / CONTINUE LEARNING</span>
+                    <h2>Related Articles</h2>
+                    <p>Explore these TallyPrime tutorials to build your GST and accounting knowledge.</p>
+                    <div class="related-grid">
+                        <a class="related-card" routerLink="/tallyprime-voucher-types-explained-with-examples"><span
+                                class="related-category">ACCOUNTING BASICS</span>
+                            <h3>TallyPrime Voucher Types Explained</h3><span class="related-read">Read article
+                                <b>↗</b></span>
+                        </a>
+                        <a class="related-card" routerLink="/how-to-record-reverse-charge-entries-in-tallyprime"><span
+                                class="related-category">GST ACCOUNTING</span>
+                            <h3>How to Record Reverse Charge Entries in TallyPrime</h3><span class="related-read">Read
+                                article <b>↗</b></span>
+                        </a>
+                        <a class="related-card" routerLink="/generate-trial-balance-in-tallyprime"><span
+                                class="related-category">FINANCIAL REPORTS</span>
+                            <h3>How to Generate a Trial Balance in TallyPrime</h3><span class="related-read">Read
+                                article <b>↗</b></span>
+                        </a>
+                        <a class="related-card" routerLink="/how-to-enable-gst-in-tallyprime"><span
+                                class="related-category">GST SETUP</span>
+                            <h3>How to Enable GST in TallyPrime</h3><span class="related-read">Read article
+                                <b>↗</b></span>
+                        </a>
+                        <a class="related-card" routerLink="/create-gst-ledgers-in-tallyprime"><span
+                                class="related-category">GST LEDGERS</span>
+                            <h3>How to Create GST Ledgers in TallyPrime</h3><span class="related-read">Read article
+                                <b>↗</b></span>
+                        </a>
+                    </div>
+                </section>
+
+                <div class="article-footer-actions"><a href="#top" (click)="scrollToTop($event)" class="back-to-top">↑
+                        Back to top</a><a routerLink="/blogs" class="all-articles-link">Explore all articles
+                        <span>↗</span></a></div>
+            </main>
+        </div>
+    </div>
+</div>

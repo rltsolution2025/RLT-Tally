@@ -20,7 +20,7 @@
 
   background-image: url('/Home-page/New Hero Section.png');
   background-size: cover;
-  background-position:  center;
+  background-position: center;
   background-repeat: no-repeat;
 
   color: #ffffff;
@@ -135,6 +135,87 @@
   border: none;
 }
 
+
+/* =========================================
+   AUTHORISED TALLY TRAINING BADGE
+========================================= */
+
+.tally-authorised-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 22px;
+  padding: 10px 16px;
+  border: 1px solid rgba(11, 42, 104, 0.15);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #0b2a68;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  box-shadow: 0 5px 18px rgba(11, 42, 104, 0.06);
+  backdrop-filter: blur(8px);
+  animation: tallyBadgeReveal 0.8s ease both;
+}
+
+.tally-badge-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #0b2a68;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.tally-authorised-badge:hover {
+  border-color: #312783;
+  box-shadow: 0 8px 25px rgba(49, 39, 131, 0.12);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+@keyframes tallyBadgeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .tally-authorised-badge {
+    gap: 8px;
+    margin: 14px 0 18px;
+    padding: 8px 12px;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+
+  .tally-badge-icon {
+    width: 19px;
+    height: 19px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally-authorised-badge {
+    animation: none;
+  }
+}
+
+
 /* STATISTICS */
 
 .hero-stats {
@@ -148,12 +229,14 @@
 
   border-top: 1px solid rgba(210, 228, 255, 0.25);
 }
-.stat-item{
+
+.stat-item {
   background-color: rgb(255, 255, 255);
   padding: 10px 15px;
   border-radius: 8px;
-  box-shadow:  4px 8px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 4px 8px 8px rgba(0, 0, 0, 0.1);
 }
+
 .stat-item h3 {
   margin: 0 0 5px;
 
@@ -216,10 +299,6 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg,
-        rgba(3, 20, 60, 0.96) 0%,
-        rgba(3, 20, 60, 0.86) 58%,
-        rgba(3, 20, 60, 0.3) 100%);
   }
 
   .hero-content {
@@ -566,12 +645,14 @@
   font-weight: 850;
   letter-spacing: -1.5px;
   line-height: 1.12;
+  text-shadow: 4px 6px 6px #abc4ff;
 }
 
 .header-content h2 span {
   display: block;
   color: transparent;
-  background: linear-gradient(96deg, var(--rlt-blue), var(--rlt-purple) 82%);
+  color: #d4de2b;
+  text-shadow: 4px 6px 6px #1a1a1a;
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -1687,11 +1768,11 @@
   margin-bottom: 12px;
   padding: 6px 11px;
 
-  border: 1px solid rgba(255, 201, 79, 0.3);
+  border: 1px solid #d5de2b77;
   border-radius: 5px;
 
-  background: rgba(255, 201, 79, 0.10);
-  color: #ffd777;
+  background: #d4de2b22;
+  color: #d4de2b;
 
   font-size: 9px;
   font-weight: 900;
@@ -1714,7 +1795,8 @@
 
 .tally-showcase__content h2 span {
   display: block;
-  color: #ffc94f;
+  color: #d4de2b;
+
 }
 
 .tally-showcase__description {
@@ -1761,8 +1843,8 @@
 
   border-radius: 50%;
 
-  background: rgba(91, 212, 177, 0.14);
-  color: #72e0bc;
+  background: #d4de2b33;
+  color: #d4de2b;
 
   font-size: 10px;
   font-style: normal;
@@ -1795,8 +1877,8 @@
   border-radius: 9px;
 
   background: linear-gradient(115deg,
-      #ffd66e,
-      #ffbc38);
+      #d4de2b,
+      #bbc500);
 
   color: #172a52;
   font-size: 12px;
@@ -2990,10 +3072,12 @@
   gap: 11px;
   margin-bottom: 22px;
   padding: 9px 17px;
-  border: 1px solid rgba(97, 84, 189, 0.18);
+  border: 1px solid #d4de2b22;
+  ;
   border-radius: 50px;
-  background: rgba(97, 84, 189, 0.07);
-  color: #6154bd;
+  background: #d4de27;
+  ;
+  color: #0f0f0f;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -3022,7 +3106,7 @@
 .partnerships-heading h2 span {
   display: block;
   margin-top: 6px;
-  background: linear-gradient(90deg, #5143a5, #315d9c 48%, #bd8e32);
+  background: linear-gradient(90deg, #d4de2b, #315d9c 48%, #bd8e32);
   background-size: 200% auto;
   background-clip: text;
   -webkit-background-clip: text;
@@ -4087,9 +4171,8 @@
 
   margin-top: 3px;
 
-  color: #ffcf43;
-
-  text-shadow: 0 3px 18px rgba(255, 195, 50, 0.12);
+  color: #d4de2b;
+  text-shadow: 4px 6px 6px #1a1a1a;
 }
 
 /* =========================================================
@@ -6819,7 +6902,8 @@
 }
 
 .latest-articles__heading h2 span {
-  color: #6685a9;
+  color: #d4de2b;
+  text-shadow: 4px 6px 6px #1a1a1a;
 }
 
 /* =========================================================
@@ -7798,7 +7882,8 @@
 .career-roadmap__header h2 span {
   display: block;
   margin-top: 5px;
-  color: var(--roadmap-secondary);
+  color: #d4de2b;
+  ;
 }
 
 .career-roadmap__subtitle {
@@ -8975,7 +9060,8 @@
 
 .cta-content h2 span {
   display: inline-block;
-  color: #6652bb;
+  color: #d4de2b;
+  text-shadow: 4px 6px 6px #1a1a1a;
 }
 
 /* Description */
@@ -9031,15 +9117,15 @@
 
 .cta-btn-primary {
   color: #182b4d;
-  background: var(--cta-gold);
-  border: 1px solid var(--cta-gold);
+  background: #d4de2b;
+  border: 1px solid #d4de2b;
   box-shadow: 0 7px 18px rgba(234, 191, 73, 0.22);
 }
 
 .cta-btn-primary:hover {
   color: #182b4d;
-  background: #f7d578;
-  border-color: #f7d578;
+  background: #d4de21;
+  border-color: #d4de2b11;
   transform: translateY(-3px);
 }
 
@@ -9636,13 +9722,16 @@
   display: inline-block;
   margin-bottom: 16px;
   padding: 8px 18px;
-  border: 1px solid rgba(11, 42, 104, 0.18);
+  border: 1px solid #d4de2b;
   border-radius: 30px;
-  background: rgba(255, 255, 255, 0.75);
-  color: #312783;
+  background: #f1faff;
+  color: #B8C700;
+
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
+  box-shadow: inset 0 0 0 1px rgba(49, 39, 131, 0.08),
+    0 8px 20px rgba(49, 39, 131, 0.12);
 }
 
 .certificate-heading h2 {
@@ -9655,7 +9744,8 @@
 
 .certificate-heading h2 span {
   display: inline-block;
-  color: #312783;
+  color: #d4de2b;
+  text-shadow: 4px 6px 6px #1a1a1a;
 }
 
 .certificate-heading p {
@@ -10112,7 +10202,8 @@
 }
 
 .faq-header h2 span {
-  color: #5142b8;
+  color: #d4de2b;
+  text-shadow: 4px 6px 6px #1a1a1a;
 }
 
 .faq-header p {

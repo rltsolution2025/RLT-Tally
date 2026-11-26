@@ -1,0 +1,512 @@
+<section class="entries-blog">
+    <header class="entries-hero">
+        <div class="entries-hero__inner">
+            <p class="eyebrow">TALLYPRIME GUIDE <span></span> REMOTE ACCOUNTING</p>
+            <h1>How to Use TallyPrime Remote Access: Step-by-Step Guide</h1>
+            <p class="entries-hero__intro">Learn how to enable Tally.NET services, connect your company, configure user
+                permissions, access accounts remotely, and troubleshoot common issues.</p>
+            <div class="entries-hero__meta">
+                <span><i class="fa-regular fa-folder-open"></i> TallyPrime Tutorials</span>
+                <span><i class="fa-regular fa-clock"></i> Practical Setup Guide</span>
+            </div>
+        </div>
+        <div class="entries-hero__orb entries-hero__orb--one"></div>
+        <div class="entries-hero__orb entries-hero__orb--two"></div>
+    </header>
+
+    <div class="entries-layout">
+        <aside class="article-sidebar" aria-label="Article table of contents">
+            <div class="sidebar-card">
+                <div class="sidebar-heading"><span class="sidebar-heading__icon">☰</span>
+                    <h2>On this page</h2>
+                </div>
+                <nav class="toc-links">
+                    <a href="#what-is-remote-access" (click)="scrollToSection($event, 'what-is-remote-access')">What Is
+                        Remote Access?</a>
+                    <a href="#benefits" (click)="scrollToSection($event, 'benefits')">Benefits</a>
+                    <a href="#requirements" (click)="scrollToSection($event, 'requirements')">Requirements</a>
+                    <a href="#enable-remote-access" (click)="scrollToSection($event, 'enable-remote-access')">Enable
+                        Remote Access</a>
+                    <a class="toc-sub" href="#enable-tallynet"
+                        (click)="scrollToSection($event, 'enable-tallynet')">Enable Tally.NET</a>
+                    <a class="toc-sub" href="#connect-company"
+                        (click)="scrollToSection($event, 'connect-company')">Connect Company</a>
+                    <a class="toc-sub" href="#configure-permissions"
+                        (click)="scrollToSection($event, 'configure-permissions')">Configure Permissions</a>
+                    <a class="toc-sub" href="#access-remotely"
+                        (click)="scrollToSection($event, 'access-remotely')">Access Remotely</a>
+                    <a href="#practical-example" (click)="scrollToSection($event, 'practical-example')">Practical
+                        Example</a>
+                    <a href="#manage-permissions" (click)="scrollToSection($event, 'manage-permissions')">Manage
+                        Permissions</a>
+                    <a href="#troubleshooting" (click)="scrollToSection($event, 'troubleshooting')">Troubleshooting</a>
+                    <a href="#security-tips" (click)="scrollToSection($event, 'security-tips')">Security Tips</a>
+                    <a href="#remote-vs-browser" (click)="scrollToSection($event, 'remote-vs-browser')">Remote Access vs
+                        Browser Reports</a>
+                    <a href="#faqs" (click)="scrollToSection($event, 'faqs')">FAQs</a>
+                    <a href="#conclusion" (click)="scrollToSection($event, 'conclusion')">Conclusion</a>
+                </nav>
+                <div class="sidebar-cta">
+                    <span class="sidebar-cta__label">LEARN PRACTICALLY</span>
+                    <p>Build your accounting and TallyPrime skills with guided practice.</p>
+                    <a href="https://rltedzaro.com/tally-training-institute-in-chennai" target="_blank"
+                        rel="noopener">Explore Tally Training <span>↗</span></a>
+                </div>
+            </div>
+        </aside>
+
+        <article class="article-content">
+            <div class="article-intro">
+                <p><strong>TallyPrime Remote Access</strong> allows business owners, accountants, and finance
+                    professionals to access company data from different locations using an internet connection. It is
+                    useful when you need to manage accounting transactions, check outstanding payments, review financial
+                    reports, or work with business accounts while travelling or working from home.</p>
+                <p>With TallyPrime Remote Access, authorised users can work with company data without being physically
+                    present at the office. To use this feature, you need to configure your company for remote access,
+                    connect it to Tally.NET services, and provide the necessary permissions to users.</p>
+                <p>In this guide, you will learn how to enable TallyPrime Remote Access, configure user permissions,
+                    access company data remotely, and resolve common problems.</p>
+            </div>
+
+            <section id="what-is-remote-access" class="article-section">
+                <span class="section-kicker">01 / OVERVIEW</span>
+                <h2>What Is TallyPrime Remote Access?</h2>
+                <p>TallyPrime Remote Access is a feature that allows authorised users to access a company's TallyPrime
+                    data from another location through an internet connection.</p>
+                <p>For example, if your accountant works from home, you can provide the required access to your
+                    company's TallyPrime data. The accountant can then perform permitted accounting activities without
+                    visiting the office.</p>
+                <div class="info-callout">
+                    <span class="callout-icon">i</span>
+                    <div><strong>Requirements from Tally documentation</strong>
+                        <p>Remote access requires an active Tally Software Services (TSS) subscription, a valid
+                            TallyPrime licence on the office system, an internet connection, and a company connected to
+                            Tally.NET services.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="benefits" class="article-section">
+                <span class="section-kicker">02 / USE CASES</span>
+                <h2>Benefits of TallyPrime Remote Access</h2>
+                <p>Businesses can use TallyPrime Remote Access for several accounting and management activities.</p>
+                <div class="feature-grid">
+                    <div class="feature-card"><span>01</span>
+                        <h3>Work from anywhere</h3>
+                        <p>Access your company's accounts while travelling or working remotely.</p>
+                    </div>
+                    <div class="feature-card"><span>02</span>
+                        <h3>Manage transactions</h3>
+                        <p>Record transactions and perform activities permitted by your user access rights.</p>
+                    </div>
+                    <div class="feature-card"><span>03</span>
+                        <h3>Check financial reports</h3>
+                        <p>Review information such as outstanding receivables and stock availability.</p>
+                    </div>
+                    <div class="feature-card"><span>04</span>
+                        <h3>Support multiple locations</h3>
+                        <p>Allow authorised staff to work with company data from different locations.</p>
+                    </div>
+                    <div class="feature-card"><span>05</span>
+                        <h3>Simplify auditing</h3>
+                        <p>Provide auditors with appropriate access to review accounting information.</p>
+                    </div>
+                    <div class="feature-card"><span>06</span>
+                        <h3>Control user permissions</h3>
+                        <p>Decide which users can access your company and what activities they can perform.</p>
+                    </div>
+                </div>
+                <p>These benefits help businesses maintain access to important accounting information even when their
+                    team members are not working from the same office.</p>
+            </section>
+
+            <section id="requirements" class="article-section">
+                <span class="section-kicker">03 / BEFORE YOU START</span>
+                <h2>Requirements for TallyPrime Remote Access</h2>
+                <p>Before configuring remote access, check whether your system meets the following requirements.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Requirement</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TallyPrime licence</td>
+                                <td>A valid licence on the office system</td>
+                            </tr>
+                            <tr>
+                                <td>TSS subscription</td>
+                                <td>An active Tally Software Services subscription</td>
+                            </tr>
+                            <tr>
+                                <td>Internet connection</td>
+                                <td>Required on the office and remote systems</td>
+                            </tr>
+                            <tr>
+                                <td>Tally.NET services</td>
+                                <td>The company must be connected to the service</td>
+                            </tr>
+                            <tr>
+                                <td>User credentials</td>
+                                <td>A valid Tally.NET ID with the required permissions</td>
+                            </tr>
+                            <tr>
+                                <td>Software version</td>
+                                <td>The office and remote systems should use the same TallyPrime release</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Refer to the official <a href="https://help.tallysolutions.com/remote-access-tally/" target="_blank"
+                        rel="noopener">TallyPrime Remote Access documentation</a> for the latest requirements and
+                    configuration details.</p>
+            </section>
+
+            <section id="enable-remote-access" class="article-section">
+                <span class="section-kicker">04 / SETUP</span>
+                <h2>How to Enable Remote Access in TallyPrime</h2>
+                <p>Follow these steps to configure remote access for your company.</p>
+
+                <div id="enable-tallynet" class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-body">
+                        <h3>Enable Tally.NET Services</h3>
+                        <p>First, open TallyPrime on the computer where your company data is maintained.</p>
+                        <ol>
+                            <li>Open the required company in TallyPrime.</li>
+                            <li>Press <kbd>F11</kbd> (Features).</li>
+                            <li>Under the Online Access section, set <strong>Tally.NET Services for Remote Access and
+                                    Synchronisation</strong> to <strong>Yes</strong>.</li>
+                            <li>Accept and save the configuration.</li>
+                        </ol>
+                        <p class="step-note">The exact menu wording may differ depending on your TallyPrime release.
+                            This setting enables the company to use the connected services required for remote access.
+                        </p>
+                    </div>
+                </div>
+                <div id="connect-company" class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-body">
+                        <h3>Connect Your Company to Tally.NET</h3>
+                        <p>After enabling the required setting, connect your company to Tally.NET services.</p>
+                        <ol>
+                            <li>Press <kbd>Alt+K</kbd> (Company).</li>
+                            <li>Select <strong>Connect</strong>.</li>
+                            <li>Choose the company you want to make available for remote access.</li>
+                            <li>Select End of List if required.</li>
+                            <li>Accept and save the configuration using <kbd>Ctrl+A</kbd>.</li>
+                        </ol>
+                        <p>Once the connection is established, the company will appear as connected in TallyPrime. If
+                            you manage multiple companies, configure the required companies individually or select
+                            multiple companies where supported.</p>
+                    </div>
+                </div>
+                <div id="configure-permissions" class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-body">
+                        <h3>Configure User Access Permissions</h3>
+                        <p>Allow the appropriate users to access your company remotely.</p>
+                        <ol>
+                            <li>Press <kbd>Alt+K</kbd> (Company).</li>
+                            <li>Select <strong>Users and Passwords</strong>.</li>
+                            <li>Choose the relevant company if multiple companies are loaded.</li>
+                            <li>Select the appropriate security level.</li>
+                            <li>Enter the authorised user's Tally.NET ID.</li>
+                            <li>Set <strong>Allow Remote Access</strong> to <strong>Yes</strong>.</li>
+                            <li>Save the changes.</li>
+                        </ol>
+                        <p>Make sure the user has the appropriate permissions for the accounting activities they need to
+                            perform. An accountant may require permission to enter vouchers and view reports, while an
+                            auditor may need only the permissions required for verification.</p>
+                    </div>
+                </div>
+                <div id="access-remotely" class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-body">
+                        <h3>Access TallyPrime From Another Location</h3>
+                        <p>After completing the setup on the office computer, access the company remotely.</p>
+                        <ol>
+                            <li>Install and open TallyPrime on the remote computer.</li>
+                            <li>Ensure the remote computer has an internet connection.</li>
+                            <li>Log in using the authorised user's Tally.NET credentials.</li>
+                            <li>Select the company available for remote access.</li>
+                            <li>Open the company and perform the activities permitted by the assigned user permissions.
+                            </li>
+                        </ol>
+                        <p class="step-note">The office system must remain available and connected as required for the
+                            configured remote-access setup. You can then work with the authorised company data without
+                            being physically present in the office.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="practical-example" class="article-section">
+                <span class="section-kicker">05 / EXAMPLE</span>
+                <h2>Practical Example: Using TallyPrime Remote Access for Accounting</h2>
+                <p>Consider a business in Chennai that maintains its accounting records on an office computer. The
+                    accountant needs to work from home for a few days.</p>
+                <p>Instead of travelling to the office, the business can configure TallyPrime Remote Access and grant
+                    the accountant the necessary permissions. The accountant can then perform permitted tasks such as:
+                </p>
+                <ul class="check-list">
+                    <li>Recording sales and purchase transactions.</li>
+                    <li>Checking outstanding customer payments.</li>
+                    <li>Reviewing payment and receipt entries.</li>
+                    <li>Checking stock availability.</li>
+                    <li>Viewing financial reports.</li>
+                </ul>
+                <p>This arrangement helps the business maintain its accounting workflow while allowing the accountant to
+                    work remotely. The specific activities available depend on the user's security permissions and the
+                    company's configuration.</p>
+            </section>
+
+            <section id="manage-permissions" class="article-section">
+                <span class="section-kicker">06 / ACCESS CONTROL</span>
+                <h2>How to Manage User Permissions in TallyPrime</h2>
+                <p>Giving remote access to every user without restrictions can create unnecessary risks. Assign
+                    permissions according to each person's responsibilities.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Suggested access</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Business owner</td>
+                                <td>Required financial reports and management activities</td>
+                            </tr>
+                            <tr>
+                                <td>Accountant</td>
+                                <td>Accounting entries and relevant reports</td>
+                            </tr>
+                            <tr>
+                                <td>Auditor</td>
+                                <td>Records and reports needed for auditing</td>
+                            </tr>
+                            <tr>
+                                <td>Inventory staff</td>
+                                <td>Stock-related activities, where appropriate</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>These are examples of access arrangements, not fixed default roles. Configure the actual permissions
+                    according to your business requirements. Review user access regularly and remove remote access when
+                    an employee or external professional no longer needs it.</p>
+            </section>
+
+            <section id="troubleshooting" class="article-section">
+                <span class="section-kicker">07 / TROUBLESHOOTING</span>
+                <h2>Common TallyPrime Remote Access Problems and Solutions</h2>
+                <p>Remote access may occasionally fail because of connectivity issues, incorrect credentials, or
+                    configuration problems.</p>
+                <div class="issue-card">
+                    <h3>1. Company Not Appearing for Remote Access</h3>
+                    <p><strong>Possible reasons:</strong> The company is not connected to Tally.NET services, the
+                        remote-access setting is disabled, or the user has not been authorised.</p>
+                    <p><strong>Solution:</strong> Check the company's online-access settings, confirm that the company
+                        is connected, and verify the user's remote-access permissions.</p>
+                </div>
+                <div class="issue-card">
+                    <h3>2. Unable to Log In</h3>
+                    <p><strong>Possible reasons:</strong> Incorrect Tally.NET credentials, an invalid or unauthorised
+                        user ID, or missing access permissions.</p>
+                    <p><strong>Solution:</strong> Verify the user's credentials and confirm that the correct Tally.NET
+                        ID has been authorised for the company.</p>
+                </div>
+                <div class="issue-card">
+                    <h3>3. Remote Access Is Slow</h3>
+                    <p><strong>Possible reasons:</strong> Slow or unstable internet connectivity, large amounts of data
+                        being transferred, or performance issues on the office computer.</p>
+                    <p><strong>Solution:</strong> Check the internet connection on both systems and confirm that the
+                        office computer is functioning properly.</p>
+                </div>
+                <div class="issue-card">
+                    <h3>4. Different TallyPrime Versions</h3>
+                    <p>The office and remote computers may be running different releases of TallyPrime.</p>
+                    <p><strong>Solution:</strong> Check the release installed on both systems and update them to the
+                        same release, as required by the official remote-access guidelines.</p>
+                </div>
+                <div class="issue-card">
+                    <h3>5. Access Denied for Certain Activities</h3>
+                    <p>A user may be able to open the company but may not have permission to perform a particular task.
+                    </p>
+                    <p><strong>Solution:</strong> Review the user's security level and permissions. Grant only the
+                        access required for the user's role.</p>
+                </div>
+                <p>For more troubleshooting guidance, refer to the official <a
+                        href="https://help.tallysolutions.com/remote-access-faq-tally/" target="_blank"
+                        rel="noopener">TallyPrime Remote Access FAQ</a>.</p>
+            </section>
+
+            <section id="security-tips" class="article-section">
+                <span class="section-kicker">08 / DATA PROTECTION</span>
+                <h2>Security Tips for TallyPrime Remote Access</h2>
+                <p>Accounting records contain important financial and business information. Follow these precautions
+                    when enabling remote access.</p>
+                <ul class="check-list">
+                    <li>Use strong, unique passwords for authorised accounts.</li>
+                    <li>Give each user an individual login wherever applicable.</li>
+                    <li>Restrict permissions according to job responsibilities.</li>
+                    <li>Do not share Tally.NET credentials with unauthorised people.</li>
+                    <li>Review user access periodically.</li>
+                    <li>Remove access when a user leaves the organisation or completes an assignment.</li>
+                    <li>Maintain regular backups of your accounting data.</li>
+                    <li>Keep TallyPrime and the operating system updated.</li>
+                </ul>
+                <div class="warning-callout"><strong>Remember</strong>
+                    <p>Remote access is not a replacement for data backup. A reliable backup process helps protect
+                        business records against accidental deletion, system failures, and other data-loss incidents.
+                    </p>
+                </div>
+            </section>
+
+            <section id="remote-vs-browser" class="article-section">
+                <span class="section-kicker">09 / COMPARISON</span>
+                <h2>TallyPrime Remote Access vs Reports in Browser</h2>
+                <p>TallyPrime provides different options for accessing business information remotely. The right option
+                    depends on whether you need to work with accounting data or mainly view reports.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Remote Access</th>
+                                <th>Reports in Browser</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Main purpose</td>
+                                <td>Work with company data remotely</td>
+                                <td>View and download reports</td>
+                            </tr>
+                            <tr>
+                                <td>Accounting entries</td>
+                                <td>Supported according to permissions</td>
+                                <td>Not intended for entering transactions</td>
+                            </tr>
+                            <tr>
+                                <td>Financial reports</td>
+                                <td>Available according to access rights</td>
+                                <td>Designed for browser-based report viewing</td>
+                            </tr>
+                            <tr>
+                                <td>TallyPrime installation on the remote device</td>
+                                <td>Required</td>
+                                <td>Not required</td>
+                            </tr>
+                            <tr>
+                                <td>Internet connection</td>
+                                <td>Required</td>
+                                <td>Required</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>If you need to enter accounting transactions, remote access may be appropriate. If you only need to
+                    review financial reports from a phone, tablet, or laptop, Reports in Browser may be more suitable.
+                    The two features serve different purposes, so choose according to your requirements.</p>
+            </section>
+
+            <section id="faqs" class="article-section faq-section">
+                <span class="section-kicker">10 / COMMON QUESTIONS</span>
+                <h2>Frequently Asked Questions About TallyPrime Remote Access</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>1. Can I use TallyPrime Remote Access from home?</summary>
+                        <p>Yes. You can access your company data from home if remote access is configured, you have the
+                            required user permissions, and the office system and remote computer meet the connectivity
+                            requirements.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>2. Do I need an internet connection for TallyPrime Remote Access?</summary>
+                        <p>Yes. An internet connection is required on the office system and the remote computer to use
+                            this feature.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>3. Do I need TSS for TallyPrime Remote Access?</summary>
+                        <p>Yes. An active Tally Software Services (TSS) subscription is required for the standard
+                            Tally.NET Remote Access feature.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>4. Can multiple users access TallyPrime remotely?</summary>
+                        <p>Yes. Multiple authorised users can be configured for remote access. The number of users
+                            supported depends on the applicable licence, usage policy, and configuration.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>5. Can I access TallyPrime from a laptop?</summary>
+                        <p>Yes. You can use a laptop with TallyPrime installed and an internet connection, provided the
+                            required remote-access configuration and user permissions are in place.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>6. Is TallyPrime Remote Access secure?</summary>
+                        <p>TallyPrime provides controls for managing company access and user permissions. Businesses
+                            should also use strong passwords, restrict permissions, and regularly review authorised
+                            users to protect their accounting information.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>7. Can I access TallyPrime reports remotely?</summary>
+                        <p>Yes. You can view permitted reports through remote access. You can also use the separate
+                            Reports in Browser feature when you mainly need to view reports through a web browser.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>8. What should I do if TallyPrime Remote Access is not working?</summary>
+                        <p>Check the internet connection, confirm that the company is connected to Tally.NET, verify the
+                            user's credentials and permissions, and ensure that the office and remote systems use
+                            compatible TallyPrime releases.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section id="conclusion" class="article-section conclusion-section">
+                <span class="section-kicker">11 / KEY TAKEAWAY</span>
+                <h2>Conclusion</h2>
+                <p>TallyPrime Remote Access makes it easier for businesses and accounting professionals to work with
+                    company data from different locations. By enabling Tally.NET services, connecting the company, and
+                    configuring the appropriate user permissions, you can access authorised accounting information
+                    without being physically present at the office.</p>
+                <p>Whether you are a business owner, accountant, or finance professional, understanding remote access
+                    can help you manage accounting tasks more flexibly while maintaining control over company data.</p>
+                <div class="final-cta">
+                    <div><span class="final-cta__eyebrow">BUILD PRACTICAL SKILLS</span>
+                        <h3>Want to learn TallyPrime practically?</h3>
+                        <p>At RLT Edzaro, you can develop practical accounting skills through Tally training covering
+                            relevant software features and accounting workflows.</p>
+                    </div>
+                    <a href="https://rltedzaro.com/tally-training-institute-in-chennai" target="_blank"
+                        rel="noopener">Explore Tally Training <span>↗</span></a>
+                </div>
+            </section>
+
+            <section class="related-section" aria-labelledby="related-title">
+                <span class="section-kicker">CONTINUE LEARNING</span>
+                <h2 id="related-title">Related TallyPrime Guides</h2>
+                <div class="related-grid">
+                    <a class="related-card"
+                        routerLink="/tallyprime-voucher-types-explained-with-examples"><span>ACCOUNTING
+                            BASICS</span><strong>TallyPrime Voucher Types Explained</strong><i>Read guide ↗</i></a>
+                    <a class="related-card"
+                        routerLink="/how-to-perform-bank-reconciliation-in-tallyprime"><span>BANKING</span><strong>How
+                            to Perform Bank Reconciliation in TallyPrime</strong><i>Read guide ↗</i></a>
+                    <a class="related-card"
+                        routerLink="/generate-trial-balance-in-tallyprime"><span>REPORTING</span><strong>How to Generate
+                            a Trial Balance in TallyPrime</strong><i>Read guide ↗</i></a>
+                    <a class="related-card"
+                        routerLink="/how-to-backup-and-restore-company-data-in-tallyprime"><span>DATA
+                            MANAGEMENT</span><strong>How to Backup and Restore Company Data</strong><i>Read guide
+                            ↗</i></a>
+                </div>
+            </section>
+
+            <div class="article-footer"><span>RLT EDZARO</span><span>Practical TallyPrime Learning</span><button
+                    type="button" (click)="scrollToTop($event)" aria-label="Back to top">↑ Back to top</button></div>
+        </article>
+    </div>
+</section>

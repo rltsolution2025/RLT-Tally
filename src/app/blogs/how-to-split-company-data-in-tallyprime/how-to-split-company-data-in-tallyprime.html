@@ -1,0 +1,469 @@
+<article class="entries-blog">
+    <header class="entries-hero">
+        <div class="hero-inner">
+            <p class="eyebrow">TALLYPRIME ACCOUNTING GUIDE</p>
+            <h1>How to Split Company Data in TallyPrime: Step-by-Step Guide</h1>
+            <p class="hero-summary">Learn how to prepare your company data, choose the right split option, separate
+                accounting periods, and verify the resulting records.</p>
+            <div class="hero-meta"><span>Practical TallyPrime Tutorial</span><span>Company Data Management</span></div>
+        </div>
+    </header>
+
+    <div class="article-layout">
+        <aside class="article-sidebar" aria-label="Article navigation">
+            <div class="sidebar-card">
+                <p class="sidebar-heading">In this guide</p>
+                <nav class="toc-links">
+                    <a href="#what-is-splitting" (click)="scrollToSection($event, 'what-is-splitting')">What is data
+                        splitting?</a>
+                    <a href="#why-split" (click)="scrollToSection($event, 'why-split')">Why split company data?</a>
+                    <a href="#before-splitting" (click)="scrollToSection($event, 'before-splitting')">Before you
+                        split</a>
+                    <a href="#split-process" (click)="scrollToSection($event, 'split-process')">Step-by-step process</a>
+                    <a class="toc-sub" href="#verify-before" (click)="scrollToSection($event, 'verify-before')">Verify
+                        company data</a>
+                    <a class="toc-sub" href="#open-split-data" (click)="scrollToSection($event, 'open-split-data')">Open
+                        Split Data</a>
+                    <a class="toc-sub" href="#select-split-date"
+                        (click)="scrollToSection($event, 'select-split-date')">Select split date</a>
+                    <a class="toc-sub" href="#choose-split-option"
+                        (click)="scrollToSection($event, 'choose-split-option')">Choose a split option</a>
+                    <a class="toc-sub" href="#confirm-split" (click)="scrollToSection($event, 'confirm-split')">Confirm
+                        the split</a>
+                    <a class="toc-sub" href="#review-new-companies"
+                        (click)="scrollToSection($event, 'review-new-companies')">Review new companies</a>
+                    <a href="#split-example" (click)="scrollToSection($event, 'split-example')">Practical example</a>
+                    <a href="#after-splitting" (click)="scrollToSection($event, 'after-splitting')">Checks after
+                        splitting</a>
+                    <a href="#common-problems" (click)="scrollToSection($event, 'common-problems')">Common problems</a>
+                    <a href="#faqs" (click)="scrollToSection($event, 'faqs')">FAQs</a>
+                    <a href="#conclusion" (click)="scrollToSection($event, 'conclusion')">Conclusion</a>
+                </nav>
+                <a class="sidebar-course-link" href="https://rltedzaro.com/">Explore RLT Edzaro <span
+                        aria-hidden="true">↗</span></a>
+            </div>
+        </aside>
+
+        <main class="article-content">
+            <section class="article-intro" id="article-intro">
+                <p>Managing accounting data becomes more challenging as a business records transactions over multiple
+                    financial years. A large volume of sales, purchases, payments, receipts, inventory records, and
+                    ledger entries can make it difficult to organise and review company accounts.</p>
+                <p>TallyPrime provides a <strong>Split Company Data</strong> feature that allows businesses to separate
+                    accounting data into different periods while retaining the original company data. This is
+                    particularly useful when preparing for a new financial year, managing large company data, or
+                    maintaining separate records for reporting and auditing purposes.</p>
+                <p>In this guide, you will learn how to split company data in TallyPrime, the steps to follow before
+                    splitting, the available splitting options, and the important checks to perform afterwards.</p>
+            </section>
+
+            <section class="article-section" id="what-is-splitting">
+                <span class="section-kicker">01 / FUNDAMENTALS</span>
+                <h2>What Is Split Company Data in TallyPrime?</h2>
+                <p>Splitting company data in TallyPrime is the process of dividing an existing company's accounting
+                    records into separate company datasets based on a selected date.</p>
+                <p>For example, if your company has accounting transactions from April 2023 to March 2026, you can split
+                    the data to maintain separate records for different financial periods. This helps businesses
+                    organise their accounting information, manage historical transactions, and work with smaller
+                    datasets.</p>
+                <div class="info-callout"><strong>Release note</strong>
+                    <p>According to TallyHelp, TallyPrime Release 6.0 and later provides options to create a company
+                        containing data before the split date, data from the split date onwards, or two separate
+                        companies covering both periods.</p>
+                </div>
+            </section>
+
+            <section class="article-section" id="why-split">
+                <span class="section-kicker">02 / PURPOSE</span>
+                <h2>Why Should You Split Company Data in TallyPrime?</h2>
+                <p>Businesses may need to split company data for several reasons:</p>
+                <div class="benefit-grid">
+                    <div class="benefit-card"><span class="benefit-number">01</span>
+                        <h3>Manage large accounting data</h3>
+                        <p>When a company records thousands of transactions over several years, splitting data can make
+                            historical records easier to manage.</p>
+                    </div>
+                    <div class="benefit-card"><span class="benefit-number">02</span>
+                        <h3>Maintain separate financial-year records</h3>
+                        <p>Organise accounting information by financial year to simplify reporting and record
+                            management.</p>
+                    </div>
+                    <div class="benefit-card"><span class="benefit-number">03</span>
+                        <h3>Improve data organisation</h3>
+                        <p>Separate company datasets make it easier to identify transactions belonging to particular
+                            accounting periods.</p>
+                    </div>
+                    <div class="benefit-card"><span class="benefit-number">04</span>
+                        <h3>Simplify financial review</h3>
+                        <p>Review historical transactions and current-period records separately when preparing
+                            statements or internal checks.</p>
+                    </div>
+                    <div class="benefit-card"><span class="benefit-number">05</span>
+                        <h3>Manage historical records</h3>
+                        <p>Maintain older accounting records while continuing regular accounting activities in a
+                            separate company.</p>
+                    </div>
+                </div>
+                <p class="muted-note">Splitting company data does not automatically guarantee better software
+                    performance. The result depends on data volume, system configuration, and other factors.</p>
+            </section>
+
+            <section class="article-section" id="before-splitting">
+                <span class="section-kicker">03 / PREPARATION</span>
+                <h2>Things to Do Before Splitting Company Data in TallyPrime</h2>
+                <p>Prepare your accounting records before beginning the split. These checks help reduce errors and avoid
+                    complications afterwards.</p>
+                <div class="checklist-card">
+                    <div class="checklist-item"><span class="check-icon">✓</span>
+                        <div>
+                            <h3>Take a complete data backup</h3>
+                            <p>Create a backup of your company data and save it in a secure location, such as a local
+                                drive or TallyDrive. Verify that the backup is accessible before proceeding.</p>
+                        </div>
+                    </div>
+                    <div class="checklist-item"><span class="check-icon">✓</span>
+                        <div>
+                            <h3>Verify company data</h3>
+                            <p>Use the data verification feature to identify possible errors in the existing company
+                                data. Resolve the errors reported by TallyPrime before splitting.</p>
+                        </div>
+                    </div>
+                    <div class="checklist-item"><span class="check-icon">✓</span>
+                        <div>
+                            <h3>Check pending sales and purchase bills</h3>
+                            <p>Review outstanding sales and purchase bills. Ensure pending transactions are properly
+                                accounted for in the relevant party ledgers or bills-pending accounts.</p>
+                        </div>
+                    </div>
+                    <div class="checklist-item"><span class="check-icon">✓</span>
+                        <div>
+                            <h3>Review GST and other tax records</h3>
+                            <p>Check GST returns, reconciliations, and relevant tax-related ledgers. Complete necessary
+                                adjustments and resolve mismatches wherever applicable.</p>
+                        </div>
+                    </div>
+                    <div class="checklist-item"><span class="check-icon">✓</span>
+                        <div>
+                            <h3>Adjust foreign currency differences</h3>
+                            <p>If your business uses multiple currencies, ensure outstanding foreign exchange gains or
+                                losses are appropriately adjusted.</p>
+                        </div>
+                    </div>
+                    <div class="checklist-item"><span class="check-icon">✓</span>
+                        <div>
+                            <h3>Finalise the accounts</h3>
+                            <p>Review the Profit &amp; Loss Account, Balance Sheet, inventory records, and other
+                                relevant reports before splitting.</p>
+                        </div>
+                    </div>
+                </div>
+                <p>These precautions are recommended in the official TallyPrime data-splitting guidance.</p>
+            </section>
+
+            <section class="article-section" id="split-process">
+                <span class="section-kicker">04 / STEP-BY-STEP</span>
+                <h2>How to Split Company Data in TallyPrime</h2>
+                <p>Follow these steps to split your company data in TallyPrime Release 6.0 or later.</p>
+                <div class="version-path"><strong>Version covered in this walkthrough</strong><span>TallyPrime Release
+                        6.0 and later</span></div>
+
+                <div class="step-card" id="step-open-company">
+                    <div class="step-heading"><span class="step-number">1</span>
+                        <h3>Open the company in TallyPrime</h3>
+                    </div>
+                    <p>Launch TallyPrime and select the company whose accounting data you want to split. Ensure that you
+                        have the necessary administrative permissions to access the data-splitting feature.</p>
+                </div>
+
+                <div class="step-card" id="verify-before">
+                    <div class="step-heading"><span class="step-number">2</span>
+                        <h3>Verify company data</h3>
+                    </div>
+                    <ol>
+                        <li>Press <kbd>Alt</kbd> + <kbd>Y</kbd> (Data).</li>
+                        <li>Select <strong>Split</strong>.</li>
+                        <li>Choose <strong>Verify Data</strong>.</li>
+                        <li>Select the required company and press Enter.</li>
+                        <li>Review the verification results.</li>
+                        <li>Correct any errors reported by TallyPrime.</li>
+                    </ol>
+                    <p>Once verification is complete and the reported issues are resolved, proceed to the next step.</p>
+                </div>
+
+                <div class="step-card" id="open-split-data">
+                    <div class="step-heading"><span class="step-number">3</span>
+                        <h3>Open the Split Data option</h3>
+                    </div>
+                    <ol>
+                        <li>Press <kbd>Alt</kbd> + <kbd>Y</kbd> (Data).</li>
+                        <li>Select <strong>Split</strong>.</li>
+                        <li>Choose <strong>Split Data</strong>.</li>
+                        <li>Review the verification prompt and complete the required checks.</li>
+                    </ol>
+                    <p>TallyPrime will display the Split Company Data screen.</p>
+                </div>
+
+                <div class="step-card" id="select-split-date">
+                    <div class="step-heading"><span class="step-number">4</span>
+                        <h3>Select the company and split date</h3>
+                    </div>
+                    <p>Choose the company you want to split. In the <strong>Split from</strong> field, enter the date
+                        from which the new dataset should begin.</p>
+                    <div class="example-strip"><span class="example-label">Example split date</span><strong>1 April
+                            2026</strong>
+                        <p>If you want to separate records for the 2026–27 financial year, you might select 1 April 2026
+                            as the split date.</p>
+                    </div>
+                    <p>Always confirm that the selected date matches your accounting requirements.</p>
+                </div>
+
+                <div class="step-card" id="choose-split-option">
+                    <div class="step-heading"><span class="step-number">5</span>
+                        <h3>Choose the split option</h3>
+                    </div>
+                    <p>In TallyPrime Release 6.0 and later, you can choose from three options:</p>
+                    <div class="option-card">
+                        <h4>Option 1: From Split Date</h4>
+                        <p>Creates a new company containing transactions from the selected split date through the last
+                            entry date.</p>
+                        <p><strong>Example:</strong> If the split date is 1 April 2026, the new dataset contains
+                            transactions from 1 April 2026 onwards.</p>
+                    </div>
+                    <div class="option-card">
+                        <h4>Option 2: Before Split Date</h4>
+                        <p>Creates a new company containing transactions from the first date of entry up to the day
+                            before the selected split date.</p>
+                        <p><strong>Example:</strong> If the split date is 1 April 2026, the new dataset contains
+                            transactions up to 31 March 2026.</p>
+                    </div>
+                    <div class="option-card">
+                        <h4>Option 3: Into Two Companies</h4>
+                        <p>Creates two new companies: one containing transactions before the split date and another
+                            containing transactions from the split date onwards.</p>
+                        <p>This option is useful when you want separate datasets for both historical and current
+                            accounting periods.</p>
+                    </div>
+                </div>
+
+                <div class="step-card" id="confirm-split">
+                    <div class="step-heading"><span class="step-number">6</span>
+                        <h3>Confirm and complete the split</h3>
+                    </div>
+                    <p>After selecting the appropriate option, review the date and other details. Select
+                        <strong>Yes</strong> to accept and proceed with splitting the company data.</p>
+                    <p>Wait for TallyPrime to complete the process. Depending on the size of your company data and your
+                        computer's configuration, the process may take some time.</p>
+                </div>
+
+                <div class="step-card" id="review-new-companies">
+                    <div class="step-heading"><span class="step-number">7</span>
+                        <h3>Review the newly created companies</h3>
+                    </div>
+                    <p>After splitting, the resulting companies should appear in the company selection area. Open the
+                        relevant datasets and check that transactions have been separated according to the selected
+                        date.</p>
+                    <div class="warning-callout"><strong>Important</strong>
+                        <p>TallyPrime retains the original company data. However, verify the newly created companies and
+                            maintain your backup rather than relying only on the original dataset.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="article-section" id="split-example">
+                <span class="section-kicker">05 / PRACTICAL EXAMPLE</span>
+                <h2>Example of Splitting Company Data in TallyPrime</h2>
+                <p>Consider a company named ABC Traders that maintains accounting records from 1 April 2023 to 31 March
+                    2027. The business wants to maintain separate records for the 2026–27 financial year and selects 1
+                    April 2026 as the split date.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Split option</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>From Split Date</strong></td>
+                                <td>A new company containing records from 1 April 2026 onwards.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Before Split Date</strong></td>
+                                <td>A new company containing records up to 31 March 2026.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Into Two Companies</strong></td>
+                                <td>Two new companies, one for each side of the split date.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>The appropriate option depends on whether the business wants only the historical dataset, only the
+                    current-period dataset, or both.</p>
+            </section>
+
+            <section class="article-section" id="after-splitting">
+                <span class="section-kicker">06 / VERIFICATION</span>
+                <h2>What Should You Check After Splitting Company Data?</h2>
+                <p>Splitting company data is not the final step. Review the resulting datasets to ensure that the
+                    accounting information remains accurate.</p>
+                <ol class="numbered-checks">
+                    <li><strong>Verify ledger balances.</strong> Compare relevant opening balances with the closing
+                        balances of the preceding period.</li>
+                    <li><strong>Review the Balance Sheet and Profit &amp; Loss Account.</strong> Check for unexpected
+                        differences and confirm that the data belongs to the intended accounting period.</li>
+                    <li><strong>Check inventory values.</strong> Review the Stock Summary, stock quantities, and stock
+                        valuation. Investigate unexpected differences.</li>
+                    <li><strong>Verify outstanding receivables and payables.</strong> Review customer balances, supplier
+                        balances, and pending bills.</li>
+                    <li><strong>Review GST and other statutory reports.</strong> Confirm that required transactions and
+                        adjustments are reflected in the relevant company dataset.</li>
+                    <li><strong>Check voucher numbering.</strong> Review voucher numbering and other transaction
+                        settings before recording new entries.</li>
+                    <li><strong>Keep the backup safely.</strong> Retain the original backup until you have completed the
+                        checks and confirmed that the split data is suitable for your requirements.</li>
+                </ol>
+            </section>
+
+            <section class="article-section" id="common-problems">
+                <span class="section-kicker">07 / TROUBLESHOOTING</span>
+                <h2>Common Problems When Splitting Company Data in TallyPrime</h2>
+                <div class="trouble-list">
+                    <div class="trouble-item">
+                        <h3>The Split Data option is not visible</h3>
+                        <p><strong>Possible reason:</strong> The current user may not have administrative permissions.
+                        </p>
+                        <p><strong>What to do:</strong> Check the user role and permissions before proceeding.</p>
+                    </div>
+                    <div class="trouble-item">
+                        <h3>Data verification reports errors</h3>
+                        <p><strong>Possible reason:</strong> Existing company data contains issues reported by the
+                            verification process.</p>
+                        <p><strong>What to do:</strong> Resolve the reported data issues and run verification again
+                            before splitting.</p>
+                    </div>
+                    <div class="trouble-item">
+                        <h3>Splitting takes too long</h3>
+                        <p><strong>Possible reason:</strong> Large datasets, system resources, and transaction volume
+                            can affect processing time.</p>
+                        <p><strong>What to do:</strong> Check the progress indicator and allow the process to complete.
+                        </p>
+                    </div>
+                    <div class="trouble-item">
+                        <h3>Stock values do not match expectations</h3>
+                        <p><strong>Possible reason:</strong> Differences can occur in certain situations, including
+                            inventory valuation methods and transactions cleared across accounting periods.</p>
+                        <p><strong>What to do:</strong> Review the Stock Summary and investigate the transactions
+                            involved.</p>
+                    </div>
+                    <div class="trouble-item">
+                        <h3>GST or TDS reports show unexpected results</h3>
+                        <p><strong>Possible reason:</strong> Statutory transactions, payment entries, or reporting
+                            periods may need review.</p>
+                        <p><strong>What to do:</strong> Review relevant records and investigate whether adjustments are
+                            required.</p>
+                    </div>
+                </div>
+                <p>For additional troubleshooting, refer to the official <a
+                        href="https://help.tallysolutions.com/split-company-data-in-tallyprime-faq/" target="_blank"
+                        rel="noopener">TallyPrime Split Company Data FAQ</a>.</p>
+            </section>
+
+            <section class="article-section faq-section" id="faqs">
+                <span class="section-kicker">08 / FAQs</span>
+                <h2>Frequently Asked Questions About Splitting Company Data in TallyPrime</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>1. What is the purpose of splitting company data in TallyPrime?</summary>
+                        <p>Splitting company data helps businesses organise accounting records into separate datasets
+                            based on a selected date. It is useful for managing historical transactions, maintaining
+                            separate financial-year records, and handling large volumes of accounting data.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>2. Will I lose my original company data after splitting?</summary>
+                        <p>No. TallyPrime retains the original company data when you use the split feature.
+                            Nevertheless, take a backup before proceeding and verify the resulting datasets afterwards.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>3. Can I split company data for a new financial year?</summary>
+                        <p>Yes. You can select the first day of the new financial year as the split date when that
+                            matches your accounting requirements. For businesses following the Indian financial year,
+                            this is generally 1 April.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>4. Can I split company data from a date other than the beginning of a financial year?
+                        </summary>
+                        <p>Yes. TallyPrime Release 6.0 and later supports splitting based on a selected date, with
+                            options to create datasets before or from that date. Check the features available in your
+                            installed release.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>5. How long does it take to split company data?</summary>
+                        <p>The time depends on the size of the dataset, transaction volume, computer resources, and
+                            other factors. Larger company datasets may take longer to process.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>6. Do I need to verify company data before splitting?</summary>
+                        <p>Yes. TallyPrime recommends verifying company data and resolving the errors identified before
+                            proceeding. You should also back up your data and review outstanding accounting and
+                            tax-related items.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>7. Can I continue recording transactions after splitting?</summary>
+                        <p>Yes. The resulting companies can be used independently. Select the appropriate company before
+                            recording transactions, and verify its accounting period and settings first.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>8. Is splitting company data the same as creating a new company in TallyPrime?
+                        </summary>
+                        <p>No. Splitting creates new datasets from an existing company's records. Creating a new company
+                            separately involves setting up the company and configuring or importing the required
+                            accounting information.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="article-section conclusion-section" id="conclusion">
+                <span class="section-kicker">09 / CONCLUSION</span>
+                <h2>Conclusion</h2>
+                <p>Splitting company data in TallyPrime is a useful way to organise accounting records, separate
+                    financial periods, and manage large datasets. By taking a backup, verifying the existing data,
+                    selecting the correct split date, and reviewing the resulting companies, businesses can make the
+                    process more reliable.</p>
+                <p>Whether you are an accountant, business owner, or accounting student, understanding how to split
+                    company data is a practical TallyPrime skill.</p>
+                <div class="course-cta">
+                    <p class="cta-eyebrow">BUILD PRACTICAL ACCOUNTING SKILLS</p>
+                    <h3>Learn TallyPrime with RLT Edzaro</h3>
+                    <p>Explore practical Tally training and learn company creation, ledger management, voucher entries,
+                        GST, inventory, payroll, and other essential accounting functions.</p><a
+                        href="https://rltedzaro.com/" target="_blank" rel="noopener" class="cta-button">Visit RLT Edzaro
+                        <span aria-hidden="true">↗</span></a>
+                </div>
+            </section>
+
+            <section class="related-section" id="related-articles">
+                <h2>Related TallyPrime Guides</h2>
+                <div class="related-grid">
+                    <a class="related-card"
+                        routerLink="/how-to-backup-and-restore-company-data-in-tallyprime"><span>DATA
+                            MANAGEMENT</span><strong>How to Backup and Restore Company Data in
+                            TallyPrime</strong><em>Read guide ↗</em></a>
+                    <a class="related-card" routerLink="/generate-trial-balance-in-tallyprime"><span>FINANCIAL
+                            REPORTS</span><strong>How to Generate a Trial Balance in TallyPrime</strong><em>Read guide
+                            ↗</em></a>
+                    <a class="related-card"
+                        routerLink="/how-to-perform-bank-reconciliation-in-tallyprime"><span>BANKING</span><strong>How
+                            to Perform Bank Reconciliation in TallyPrime</strong><em>Read guide ↗</em></a>
+                    <a class="related-card"
+                        routerLink="/tallyprime-voucher-types-explained-with-examples"><span>VOUCHERS</span><strong>TallyPrime
+                            Voucher Types Explained</strong><em>Read guide ↗</em></a>
+                </div>
+            </section>
+            <div class="article-footer"><span>RLT EDZARO · TALLYPRIME LEARNING</span><button type="button"
+                    class="back-top" (click)="scrollToTop($event)">Back to top ↑</button></div>
+        </main>
+    </div>
+</article>

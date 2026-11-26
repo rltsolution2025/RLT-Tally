@@ -1,0 +1,852 @@
+<!-- =========================================================
+  RLT EDZARO | HOW TO CHECK GST REPORTS IN TALLYPRIME
+  Angular component template
+========================================================= -->
+<div class="gst-reports-blog-page" id="top">
+    <!-- HERO -->
+    <section class="article-hero" aria-labelledby="article-title">
+        <div class="container">
+            <div class="article-hero-content">
+                <button type="button" class="back-to-blog" (click)="goToBlogs()">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    Back to Blog
+                </button>
+
+                <div class="article-category">
+                    <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
+                    Tally &amp; Finance
+                </div>
+
+                <h1 id="article-title">How to Check <span>GST Reports</span> in TallyPrime</h1>
+                <p class="article-intro">
+                    Learn how to access GST reports, review GSTR-1 and GSTR-3B information, verify tax liabilities,
+                    examine input tax credit details, and investigate discrepancies before return preparation.
+                </p>
+
+                <div class="article-meta" aria-label="Article information">
+                    <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 12–15 min read</span>
+                    <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Beginner-friendly guide</span>
+                    <span><i class="fa-solid fa-chart-column" aria-hidden="true"></i> GST reports and
+                        reconciliation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLE BODY -->
+    <section class="article-section">
+        <div class="container article-layout">
+            <article class="article-content">
+                <!-- QUICK ANSWER -->
+                <section class="quick-answer" id="quick-answer">
+                    <div class="quick-answer-label"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick Answer
+                    </div>
+                    <h2>How do you check GST reports in TallyPrime?</h2>
+                    <p>
+                        Open the relevant company, go to the reports area or use the available Go To search facility,
+                        locate the GST report you need, select the reporting period, and review its transaction details,
+                        taxable values, tax amounts, classifications, and exceptions. Open the related vouchers to
+                        investigate discrepancies and reconcile the accounting information with relevant GST portal
+                        records before preparing or filing a return.
+                    </p>
+                    <div class="quick-answer-footer">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>Report names and navigation may vary by TallyPrime release and configuration. Reviewing a
+                            report does not itself complete GST compliance or file a return.</span>
+                    </div>
+                </section>
+
+                <!-- INTRODUCTION -->
+                <section class="article-block" id="introduction">
+                    <div class="section-number">01 / GETTING STARTED</div>
+                    <h2>How to Check GST Reports in TallyPrime</h2>
+                    <p>
+                        Checking GST reports in TallyPrime is an important part of maintaining accurate accounting
+                        records
+                        and managing Goods and Services Tax (GST) compliance. Businesses need to review sales,
+                        purchases,
+                        tax liabilities, input tax credit (ITC), and return-related information regularly to identify
+                        errors
+                        before filing GST returns.
+                    </p>
+                    <p>
+                        TallyPrime provides GST reports that help users review transaction details, examine tax
+                        calculations,
+                        identify potential mismatches, and prepare information for GST return filing.
+                    </p>
+                    <p>
+                        Whether you are an accounting student, a business owner, or an aspiring accountant, learning how
+                        to
+                        check GST reports in TallyPrime can help you develop practical accounting skills.
+                    </p>
+                    <p>
+                        This guide explains how to access GST reports, check sales and purchase transactions, review
+                        GSTR-1
+                        and GSTR-3B information, identify common errors, and verify GST records before filing returns.
+                    </p>
+                    <div class="quote-box">
+                        <span class="quote-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                        <strong>Use the right report for the task: sales and purchase registers help inspect source
+                            vouchers, return reports help review return-related figures, and reconciliation helps
+                            investigate differences.</strong>
+                    </div>
+                </section>
+
+                <!-- GST REPORT BASICS -->
+                <section class="article-block" id="what-are-gst-reports">
+                    <div class="section-number">02 / UNDERSTAND THE BASICS</div>
+                    <h2>What Are GST Reports in TallyPrime?</h2>
+                    <p>
+                        GST reports in TallyPrime are reports that help businesses review GST-related transactions and
+                        tax
+                        calculations recorded in their company data. Depending on the software version and
+                        configuration,
+                        these reports can provide information about:
+                    </p>
+                    <div class="concept-grid">
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-cart-shopping"
+                                    aria-hidden="true"></i></span><strong>Sales and outward supplies</strong>
+                            <p>Review sales vouchers and outward-supply information.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-boxes-stacked"
+                                    aria-hidden="true"></i></span><strong>Purchases and inward supplies</strong>
+                            <p>Examine purchase vouchers and supplier transactions.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-percent"
+                                    aria-hidden="true"></i></span><strong>GST amounts</strong>
+                            <p>Review CGST, SGST, IGST and other applicable tax amounts.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-receipt"
+                                    aria-hidden="true"></i></span><strong>Input tax credit</strong>
+                            <p>Inspect purchase-related tax details that may need ITC review.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-rotate"
+                                    aria-hidden="true"></i></span><strong>Reverse charge</strong>
+                            <p>Review Reverse Charge Mechanism (RCM) transactions where applicable.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-triangle-exclamation"
+                                    aria-hidden="true"></i></span><strong>Exceptions and liabilities</strong>
+                            <p>Identify tax liabilities and transactions requiring attention.</p>
+                        </div>
+                    </div>
+                    <p>
+                        These reports help accountants examine the accuracy of accounting records and prepare
+                        information
+                        required for GST compliance.
+                    </p>
+                    <div class="warning-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <p><strong>Important:</strong> TallyPrime reports are based on the data entered and configured
+                            in the company. Reviewing a report does not automatically guarantee that the business has
+                            met every GST compliance requirement.</p>
+                    </div>
+                </section>
+
+                <!-- WHY REPORTS MATTER -->
+                <section class="article-block" id="why-check-gst-reports">
+                    <div class="section-number">03 / WHY REPORTS MATTER</div>
+                    <h2>Why Should You Check GST Reports in TallyPrime?</h2>
+                    <p>Regular GST report verification helps businesses maintain reliable accounting records and reduces
+                        the risk of errors during return preparation.</p>
+                    <div class="steps-list">
+                        <div class="step-summary"><span><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
+                            <div><strong>Verify GST calculations</strong>
+                                <p>Identify incorrect tax rates, taxable values, and tax amounts.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-file-invoice"
+                                    aria-hidden="true"></i></span>
+                            <div><strong>Review sales and purchase transactions</strong>
+                                <p>Check whether sales and purchase vouchers use the correct GST classifications.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-hand-holding-dollar"
+                                    aria-hidden="true"></i></span>
+                            <div><strong>Monitor input tax credit</strong>
+                                <p>Review purchase-related tax information and identify amounts that require
+                                    reconciliation before claiming ITC.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-magnifying-glass-chart"
+                                    aria-hidden="true"></i></span>
+                            <div><strong>Identify errors before filing</strong>
+                                <p>Investigate missing GSTINs, incorrect classifications, incomplete vouchers, and other
+                                    discrepancies.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-arrows-rotate"
+                                    aria-hidden="true"></i></span>
+                            <div><strong>Support GST reconciliation</strong>
+                                <p>Compare accounting records with relevant GST portal information to identify
+                                    differences.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+                            <div><strong>Improve accounting accuracy</strong>
+                                <p>Maintain consistent records and support better financial reporting.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- OPEN GST REPORTS -->
+                <section class="article-block" id="open-gst-reports">
+                    <div class="section-number">04 / ACCESS REPORTS</div>
+                    <h2>How to Open GST Reports in TallyPrime</h2>
+                    <p>Follow these steps to access the GST reporting options. The exact menu labels can differ by
+                        TallyPrime release and configuration.</p>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-number">01</span>
+                            <div class="timeline-content">
+                                <h3>Open your company</h3>
+                                <p>Launch TallyPrime and select the company whose GST records you want to review. Verify
+                                    that you have selected the correct company and financial period.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">02</span>
+                            <div class="timeline-content">
+                                <h3>Open the Reports menu</h3>
+                                <p>Open the reports area in TallyPrime. Depending on your version, use the available
+                                    navigation options or the Go To search facility to locate GST-related reports.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">03</span>
+                            <div class="timeline-content">
+                                <h3>Search for GST reports</h3>
+                                <p>Use the report search or navigation options to locate the required GST report. Look
+                                    for reports related to GST returns, outward supplies, inward supplies, tax
+                                    liabilities, or other GST information.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">04</span>
+                            <div class="timeline-content">
+                                <h3>Select the required report</h3>
+                                <p>Choose the report that matches your purpose. For example, select a sales-related GST
+                                    report to review outward supplies or a purchase-related report to examine inward
+                                    supplies.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">05</span>
+                            <div class="timeline-content">
+                                <h3>Set the reporting period</h3>
+                                <p>Specify the relevant period, such as a month, quarter, or financial year, depending
+                                    on the report and your review requirements.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">06</span>
+                            <div class="timeline-content">
+                                <h3>Review the report</h3>
+                                <p>Check taxable values, GST amounts, transaction classifications, and any errors or
+                                    exceptions shown by the report.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-tip"><i class="fa-solid fa-circle-info"
+                            aria-hidden="true"></i><span><strong>Navigation note:</strong> Report names and menu
+                            locations may vary between TallyPrime releases. Confirm the exact path in the version used
+                            by your learners.</span></div>
+                </section>
+
+                <!-- IMPORTANT GST REPORTS -->
+                <section class="article-block" id="important-gst-reports">
+                    <div class="section-number">05 / REPORT TYPES</div>
+                    <h2>Important GST Reports in TallyPrime</h2>
+                    <p>The following reports are useful for reviewing GST-related accounting records. Their availability
+                        and displayed details depend on the product version and company configuration.</p>
+                    <div class="report-feature-list">
+                        <div class="report-feature">
+                            <div class="report-feature-icon"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i>
+                            </div>
+                            <div><span class="report-feature-label">OUTWARD SUPPLIES</span>
+                                <h3>GSTR-1 Report</h3>
+                                <p>GSTR-1 contains details of outward supplies that a registered taxpayer is required to
+                                    report under applicable GST rules. The relevant TallyPrime return report helps users
+                                    review sales information and prepare outward-supply data.</p>
+                                <ul>
+                                    <li>Sales invoice details and dates.</li>
+                                    <li>Taxable values, GST rates, and tax amounts.</li>
+                                    <li>Customer GSTINs for relevant registered-recipient transactions.</li>
+                                    <li>Credit notes, debit notes, missing transactions, and exceptions.</li>
+                                </ul><a routerLink="/how-to-record-gst-sales-entries-in-tallyprime">Learn how to record
+                                    GST sales entries <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <div class="report-feature">
+                            <div class="report-feature-icon"><i class="fa-solid fa-table-list" aria-hidden="true"></i>
+                            </div>
+                            <div><span class="report-feature-label">SUMMARY RETURN INFORMATION</span>
+                                <h3>GSTR-3B Report</h3>
+                                <p>GSTR-3B is a summary GST return used by eligible taxpayers to report relevant
+                                    supplies, input tax credit, and tax liabilities. TallyPrime can help users review
+                                    return-related information based on accounting data and available reporting
+                                    functionality.</p>
+                                <ul>
+                                    <li>Outward taxable supplies and associated tax liability.</li>
+                                    <li>Eligible input tax credit information.</li>
+                                    <li>Reverse charge liabilities where applicable.</li>
+                                    <li>Tax payable and differences in return-related totals.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="report-feature">
+                            <div class="report-feature-icon"><i class="fa-solid fa-file-circle-check"
+                                    aria-hidden="true"></i></div>
+                            <div><span class="report-feature-label">SALES REVIEW</span>
+                                <h3>Sales Register</h3>
+                                <p>The sales register helps users examine sales vouchers recorded during the selected
+                                    period.</p>
+                                <ul>
+                                    <li>Invoice numbers and dates.</li>
+                                    <li>Customer details and sales values.</li>
+                                    <li>GST classifications and tax amounts.</li>
+                                    <li>Credit notes and other adjustments.</li>
+                                </ul><a routerLink="/tallyprime-gst-invoice-format">See the TallyPrime GST invoice guide
+                                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <div class="report-feature">
+                            <div class="report-feature-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i>
+                            </div>
+                            <div><span class="report-feature-label">PURCHASE REVIEW</span>
+                                <h3>Purchase Register</h3>
+                                <p>The purchase register helps users review purchase vouchers and related supplier
+                                    transactions.</p>
+                                <ul>
+                                    <li>Supplier details and GSTINs where applicable.</li>
+                                    <li>Purchase invoice numbers, dates, and taxable values.</li>
+                                    <li>GST amounts and reverse charge classifications.</li>
+                                    <li>Transactions requiring ITC eligibility checks.</li>
+                                </ul><a routerLink="/how-to-record-gst-purchase-entries-in-tallyprime">Learn how to
+                                    record GST purchase entries <i class="fa-solid fa-arrow-right"
+                                        aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <div class="report-feature">
+                            <div class="report-feature-icon"><i class="fa-solid fa-hand-holding-circle-dollar"
+                                    aria-hidden="true"></i></div>
+                            <div><span class="report-feature-label">INPUT TAX CREDIT</span>
+                                <h3>Input Tax Credit-Related Reports</h3>
+                                <p>ITC-related reports help accountants examine tax amounts recorded on purchases and
+                                    other eligible transactions.</p>
+                                <ul>
+                                    <li>GST amounts recorded against purchase transactions.</li>
+                                    <li>Potentially eligible ITC and items requiring review.</li>
+                                    <li>Differences requiring reconciliation with GST portal data.</li>
+                                </ul>
+                                <p class="report-feature-note">A purchase register alone does not establish ITC
+                                    eligibility. Verify statutory conditions, restrictions, and supporting records
+                                    before claiming credit.</p>
+                            </div>
+                        </div>
+                        <div class="report-feature">
+                            <div class="report-feature-icon"><i class="fa-solid fa-scale-balanced"
+                                    aria-hidden="true"></i></div>
+                            <div><span class="report-feature-label">TAX LIABILITY</span>
+                                <h3>GST Tax Liability Reports</h3>
+                                <p>GST liability-related reports help users review tax amounts arising from recorded
+                                    transactions.</p>
+                                <ul>
+                                    <li>CGST, SGST, and IGST payable.</li>
+                                    <li>Reverse charge liabilities.</li>
+                                    <li>Tax adjustments and other relevant entries.</li>
+                                    <li>Differences between recorded liabilities and amounts settled.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="warning-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <p>Before claiming ITC or finalising a tax liability, verify the relevant statutory conditions,
+                            restrictions, supporting documents, and current GST portal information.</p>
+                    </div>
+                </section>
+
+                <!-- GSTR-1 -->
+                <section class="article-block" id="check-gstr-1">
+                    <div class="section-number">06 / OUTWARD SUPPLIES</div>
+                    <h2>How to Check GSTR-1 in TallyPrime</h2>
+                    <p>Use this practical workflow to review outward-supply information.</p>
+                    <ol class="action-list">
+                        <li>Open the relevant company in TallyPrime.</li>
+                        <li>Locate the GST return or GSTR-1 report through the available navigation options.</li>
+                        <li>Select the appropriate reporting period.</li>
+                        <li>Review the outward-supply figures and relevant transaction categories.</li>
+                        <li>Examine exceptions, incomplete information, or transactions requiring correction.</li>
+                        <li>Open the relevant vouchers to investigate discrepancies.</li>
+                        <li>Correct the source transactions where necessary.</li>
+                        <li>Refresh the report and review the updated figures.</li>
+                        <li>Use available export or return-preparation options if required.</li>
+                    </ol>
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">₹</span>
+                            <div><span class="example-kicker">EXAMPLE: CHECKING SALES GST</span>
+                                <h3>Review an illustrative intra-state sale</h3>
+                            </div>
+                        </div>
+                        <p>Suppose a business records a taxable sale of ₹50,000 at an illustrative GST rate of 18%. For
+                            this example, assume CGST and SGST apply equally.</p>
+                        <div class="table-responsive">
+                            <table class="article-table compact-table">
+                                <thead>
+                                    <tr>
+                                        <th>Particulars</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Taxable sales value</td>
+                                        <td>₹50,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CGST at 9%</td>
+                                        <td>₹4,500</td>
+                                    </tr>
+                                    <tr>
+                                        <td>SGST at 9%</td>
+                                        <td>₹4,500</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total invoice value</strong></td>
+                                        <td><strong>₹59,000</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>When reviewing the relevant sales and GSTR-1 information, verify that the transaction is
+                            recorded correctly and appears under the appropriate reporting classification.</p>
+                        <p class="example-note">The rate and intra-state treatment are illustrative. Actual tax
+                            treatment depends on applicable GST rules.</p>
+                    </div>
+                </section>
+
+                <!-- GSTR-3B -->
+                <section class="article-block" id="check-gstr-3b">
+                    <div class="section-number">07 / SUMMARY RETURN</div>
+                    <h2>How to Check GSTR-3B in TallyPrime</h2>
+                    <p>Use the following workflow to review summary return information.</p>
+                    <ol class="action-list">
+                        <li>Open the company in TallyPrime.</li>
+                        <li>Navigate to the available GST return reports.</li>
+                        <li>Select GSTR-3B or the relevant return-related report.</li>
+                        <li>Choose the reporting period.</li>
+                        <li>Review outward supplies and the associated tax liability.</li>
+                        <li>Examine input tax credit information.</li>
+                        <li>Review reverse charge liability and other applicable figures.</li>
+                        <li>Investigate differences or exceptions.</li>
+                        <li>Reconcile the figures with relevant accounting records and GST portal information.</li>
+                        <li>Finalise return preparation only after the required checks are complete.</li>
+                    </ol>
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">₹</span>
+                            <div><span class="example-kicker">EXAMPLE: CHECKING GST LIABILITY</span>
+                                <h3>Understand a simple difference</h3>
+                            </div>
+                        </div>
+                        <p>Suppose the business has an illustrative GST liability of ₹9,000 on taxable sales and ₹3,000
+                            of potentially eligible input tax credit.</p>
+                        <div class="calculation-panel"><span>Illustrative arithmetic</span><strong>₹9,000 − ₹3,000 =
+                                ₹6,000</strong></div>
+                        <p>This arithmetic is not necessarily the final amount payable. Actual liability depends on
+                            applicable GST rules, the nature and eligibility of ITC, reverse charge requirements, other
+                            adjustments, and available balances.</p>
+                        <p class="example-note">Use the relevant return details and statutory requirements to determine
+                            the correct amount.</p>
+                    </div>
+                </section>
+
+                <!-- FIND GST ERRORS -->
+                <section class="article-block" id="find-gst-errors">
+                    <div class="section-number">08 / INVESTIGATE DISCREPANCIES</div>
+                    <h2>How to Find GST Errors in TallyPrime</h2>
+                    <p>GST reports may identify transactions that require further review. Common issues include missing
+                        information, incorrect tax classifications, and differences between recorded transactions and
+                        return-related totals.</p>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-number">01</span>
+                            <div class="timeline-content">
+                                <h3>Review exceptions</h3>
+                                <p>Open the relevant GST report and identify errors, incomplete information, or
+                                    transactions flagged for attention.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">02</span>
+                            <div class="timeline-content">
+                                <h3>Open the related voucher</h3>
+                                <p>Drill down into the relevant transaction to inspect the original accounting entry.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">03</span>
+                            <div class="timeline-content">
+                                <h3>Check GST details</h3>
+                                <p>Verify the GSTIN, place of supply, tax rate, HSN or SAC classification, taxable
+                                    value, and other applicable details.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">04</span>
+                            <div class="timeline-content">
+                                <h3>Correct the source entry</h3>
+                                <p>If an error is confirmed, correct the original voucher or the relevant ledger or
+                                    stock-item configuration.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">05</span>
+                            <div class="timeline-content">
+                                <h3>Recheck the report</h3>
+                                <p>Refresh or reopen the report to confirm that the correction has been reflected
+                                    properly.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">06</span>
+                            <div class="timeline-content">
+                                <h3>Reconcile with external records</h3>
+                                <p>Compare the corrected accounting information with relevant GST portal records and
+                                    supporting documents.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Not every
+                            difference is necessarily an error. Some differences may arise from timing, classification,
+                            eligibility, or reporting adjustments and need investigation.</span></div>
+                </section>
+
+                <!-- COMMON PROBLEMS -->
+                <section class="article-block" id="common-gst-report-problems">
+                    <div class="section-number">09 / TROUBLESHOOTING</div>
+                    <h2>Common GST Report Problems and Their Solutions</h2>
+                    <div class="mistake-list">
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-calculator"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>1. GST report shows incorrect tax amounts</h3>
+                                <p><strong>Possible causes:</strong> Incorrect GST rates, wrong ledger or stock-item
+                                    classification, incorrect taxable value, or incomplete transaction details.</p>
+                                <p><strong>Solution:</strong> Review the original voucher, tax classification, and
+                                    relevant ledger settings. Correct the source data and verify the report again.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-file-circle-question"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>2. Sales invoices are missing from the GST report</h3>
+                                <p><strong>Possible causes:</strong> Incorrect voucher classification, wrong reporting
+                                    period, incomplete transaction details, or a voucher that has not been recorded as
+                                    expected.</p>
+                                <p><strong>Solution:</strong> Check the sales register, voucher date, voucher type, and
+                                    GST configuration.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-cart-flatbed"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>3. Purchase information does not match GST portal data</h3>
+                                <p><strong>Possible causes:</strong> Supplier reporting or timing differences, incorrect
+                                    supplier details, missing or duplicated entries, or transactions requiring ITC
+                                    eligibility review.</p>
+                                <p><strong>Solution:</strong> Reconcile purchase records against supplier invoices and
+                                    GST portal information. Do not assume every recorded purchase qualifies for ITC.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-chart-column"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>4. GSTR-1 and sales register totals differ</h3>
+                                <p><strong>Possible causes:</strong> Different transaction classifications, credit or
+                                    debit notes, incomplete vouchers, reporting-period differences, or adjustments.</p>
+                                <p><strong>Solution:</strong> Compare reports using the same period and investigate the
+                                    underlying transactions.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-scale-balanced"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>5. GST liability does not match the expected amount</h3>
+                                <p><strong>Possible causes:</strong> Incorrect tax calculations, unrecorded adjustments,
+                                    reverse charge transactions, duplicate liability entries, or differences in ITC
+                                    treatment.</p>
+                                <p><strong>Solution:</strong> Review tax liability reports, source vouchers, and
+                                    settlement records before making corrections.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BEST PRACTICES -->
+                <section class="article-block" id="best-practices">
+                    <div class="section-number">10 / ACCOUNTING CHECKLIST</div>
+                    <h2>Best Practices for GST Report Verification</h2>
+                    <p>Follow these practices to maintain reliable GST records.</p>
+                    <div class="practice-checklist">
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Review GST reports regularly
+                            instead of waiting until the filing deadline.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Select the correct reporting
+                            period.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Check sales and purchase
+                            vouchers for incomplete or incorrect information.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verify GSTINs and relevant
+                            tax classifications.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Review reverse charge
+                            transactions separately where necessary.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Reconcile accounting records
+                            with relevant GST portal information.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Investigate exceptions before
+                            correcting transactions.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Maintain supporting invoices
+                            and other documentation.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Confirm ITC eligibility
+                            before including amounts in a return.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Back up company data before
+                            making significant corrections.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verify final figures against
+                            current GST requirements before filing.</label>
+                    </div>
+                    <div class="success-note"><i class="fa-solid fa-check-circle" aria-hidden="true"></i><span>Regular
+                            report verification makes discrepancies easier to identify and investigate before return
+                            preparation.</span></div>
+                </section>
+
+                <!-- FAQ -->
+                <section class="article-block faq-section" id="faqs">
+                    <div class="section-number">11 / COMMON QUESTIONS</div>
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>1. How do I check GST reports in TallyPrime?</summary>
+                            <p>Open your company, navigate to the available GST reports, select the report you need,
+                                choose the relevant period, and review the transactions, tax amounts, and exceptions.
+                                The precise navigation depends on your TallyPrime version.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>2. Can I check GSTR-1 in TallyPrime?</summary>
+                            <p>Yes. TallyPrime provides GST return-related reporting and preparation functionality. You
+                                can review outward-supply information and investigate discrepancies before preparing the
+                                return.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>3. How do I check GSTR-3B in TallyPrime?</summary>
+                            <p>Open the relevant GST return report, select the reporting period, and review outward
+                                supplies, tax liabilities, ITC-related information, and other applicable figures.
+                                Reconcile the figures with relevant accounting records and GST portal data.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>4. How can I check GST payable in TallyPrime?</summary>
+                            <p>Review the relevant GST liability reports and transaction details. Verify tax
+                                classifications, amounts, adjustments, and applicable settlement information before
+                                determining the final liability.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>5. Can TallyPrime identify GST errors?</summary>
+                            <p>TallyPrime's GST reporting features can help identify exceptions and transactions
+                                requiring attention. The exact checks available depend on the version and configuration.
+                                Users must investigate the underlying transaction before correcting it.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>6. Why is my GST report different from the GST portal?</summary>
+                            <p>Differences may result from missing transactions, incorrect classifications, timing
+                                differences, supplier reporting, ITC eligibility, or other adjustments. Reconcile the
+                                relevant records to identify the actual reason.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>7. Can I export GST reports from TallyPrime?</summary>
+                            <p>Export options are available for supported reports, depending on the report and software
+                                version. Check the available export functions for the report you want to use.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>8. Should I check GST reports before filing returns?</summary>
+                            <p>Yes. Reviewing relevant reports and reconciling the figures before filing can help
+                                identify errors and reduce the risk of inaccurate reporting.</p>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- CONCLUSION -->
+                <section class="article-block final-thoughts" id="conclusion">
+                    <div class="section-number">12 / FINAL THOUGHTS</div>
+                    <h2>Check GST Reports Regularly in TallyPrime</h2>
+                    <p>Knowing how to check GST reports in TallyPrime is an important skill for anyone working in
+                        accounting, taxation, or business finance.</p>
+                    <p>By reviewing GSTR-1 information, GSTR-3B figures, sales and purchase registers, ITC-related
+                        information, and tax liabilities, accountants can identify discrepancies and maintain more
+                        accurate GST records.</p>
+                    <p>The key is to review reports regularly, investigate exceptions, correct confirmed errors, and
+                        reconcile final information with relevant GST portal records before filing returns.</p>
+                    <div class="skill-combination"><span>GST Reports</span><i class="fa-solid fa-plus"
+                            aria-hidden="true"></i><span>Reconciliation</span><i class="fa-solid fa-plus"
+                            aria-hidden="true"></i><span>Return Preparation</span></div>
+                </section>
+
+                <!-- RELATED ARTICLES -->
+                <section class="article-block related-articles-section" id="related-articles">
+                    <div class="section-number">13 / KEEP LEARNING</div>
+                    <h2>Related Articles to Build Your GST and TallyPrime Skills</h2>
+                    <p>Continue learning with these practical guides on GST configuration, vouchers, reconciliation, and
+                        accounting reports.</p>
+                    <div class="related-articles-grid">
+                        <a class="related-article-card" routerLink="/tallyprime-gst-invoice-format">
+                            <span class="related-article-icon"><i class="fa-solid fa-file-invoice"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">GST INVOICING</span>
+                            <h3>TallyPrime GST Invoice Format: Complete Guide</h3>
+                            <p>Understand GST invoice details and verify the information shown on sales invoices.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card"
+                            routerLink="/how-to-record-reverse-charge-entries-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-rotate"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">REVERSE CHARGE</span>
+                            <h3>How to Record Reverse Charge Entries in TallyPrime</h3>
+                            <p>Learn the accounting workflow for applicable reverse charge transactions.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/how-to-perform-bank-reconciliation-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-building-columns"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">RECONCILIATION</span>
+                            <h3>How to Perform Bank Reconciliation in TallyPrime</h3>
+                            <p>Compare accounting records with bank statement information and investigate differences.
+                            </p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/generate-trial-balance-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-scale-balanced"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">ACCOUNTING REPORTS</span>
+                            <h3>How to Generate a Trial Balance in TallyPrime</h3>
+                            <p>Learn how ledger balances are brought together for an accounting review.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/tallyprime-voucher-types-explained-with-examples">
+                            <span class="related-article-icon"><i class="fa-solid fa-receipt"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">VOUCHER GUIDE</span>
+                            <h3>TallyPrime Voucher Types Explained</h3>
+                            <p>Understand the vouchers used to record sales, purchases, receipts, payments, and
+                                adjustments.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- CTA -->
+                <section class="training-cta" id="rlt-edzaro-training">
+                    <div class="training-cta-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+                    <div class="training-cta-content">
+                        <span>Learn with RLT Edzaro</span>
+                        <h2>Build Your Practical GST and TallyPrime Skills</h2>
+                        <p>Explore Tally training to strengthen your understanding of GST reports, tax calculations,
+                            vouchers, reconciliation, and accounting workflows.</p>
+                        <a class="training-button" href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                            target="_blank" rel="noopener noreferrer">Explore Tally Training <i
+                                class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </section>
+
+                <div class="article-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <p><strong>Publishing and compliance note:</strong> TallyPrime menu names and GST reporting
+                        capabilities may vary by version. Verify the exact navigation in the version used by your
+                        training centre. Distinguish between reviewing return data in TallyPrime and filing a GST return
+                        through the applicable filing process. Review current GST requirements before filing.</p>
+                </div>
+                <button type="button" class="back-to-top" (click)="scrollToTop($event)"><i class="fa-solid fa-arrow-up"
+                        aria-hidden="true"></i> Back to top</button>
+            </article>
+
+            <!-- SIDEBAR -->
+            <aside class="article-sidebar" aria-label="Article navigation and related information">
+                <div class="sidebar-card">
+                    <div class="sidebar-heading">
+                        <div class="sidebar-heading-icon"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></div>
+                        <div><span>IN THIS ARTICLE</span>
+                            <h3>Contents</h3>
+                        </div>
+                    </div>
+                    <nav class="article-toc" aria-label="Table of contents">
+                        <a href="#introduction"
+                            (click)="scrollToSection($event, 'introduction')"><span>01</span><strong>Introduction</strong></a>
+                        <a href="#what-are-gst-reports"
+                            (click)="scrollToSection($event, 'what-are-gst-reports')"><span>02</span><strong>What Are
+                                GST Reports?</strong></a>
+                        <a href="#why-check-gst-reports"
+                            (click)="scrollToSection($event, 'why-check-gst-reports')"><span>03</span><strong>Why Check
+                                GST Reports?</strong></a>
+                        <a href="#open-gst-reports"
+                            (click)="scrollToSection($event, 'open-gst-reports')"><span>04</span><strong>Open GST
+                                Reports</strong></a>
+                        <a href="#important-gst-reports"
+                            (click)="scrollToSection($event, 'important-gst-reports')"><span>05</span><strong>Important
+                                GST Reports</strong></a>
+                        <a href="#check-gstr-1"
+                            (click)="scrollToSection($event, 'check-gstr-1')"><span>06</span><strong>Check
+                                GSTR-1</strong></a>
+                        <a href="#check-gstr-3b"
+                            (click)="scrollToSection($event, 'check-gstr-3b')"><span>07</span><strong>Check
+                                GSTR-3B</strong></a>
+                        <a href="#find-gst-errors"
+                            (click)="scrollToSection($event, 'find-gst-errors')"><span>08</span><strong>Find GST
+                                Errors</strong></a>
+                        <a href="#common-gst-report-problems"
+                            (click)="scrollToSection($event, 'common-gst-report-problems')"><span>09</span><strong>Common
+                                Report Problems</strong></a>
+                        <a href="#best-practices"
+                            (click)="scrollToSection($event, 'best-practices')"><span>10</span><strong>Best
+                                Practices</strong></a>
+                        <a href="#faqs"
+                            (click)="scrollToSection($event, 'faqs')"><span>11</span><strong>FAQs</strong></a>
+                        <a href="#conclusion"
+                            (click)="scrollToSection($event, 'conclusion')"><span>12</span><strong>Conclusion</strong></a>
+                        <a href="#related-articles"
+                            (click)="scrollToSection($event, 'related-articles')"><span>13</span><strong>Related
+                                Articles</strong></a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-card article-info-card">
+                    <span class="sidebar-label">ARTICLE DETAILS</span>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-regular fa-clock"
+                                aria-hidden="true"></i></span>
+                        <div><small>Reading time</small><strong>12–15 minutes</strong></div>
+                    </div>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-solid fa-user-graduate"
+                                aria-hidden="true"></i></span>
+                        <div><small>Level</small><strong>Beginner-friendly</strong></div>
+                    </div>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-solid fa-book-open"
+                                aria-hidden="true"></i></span>
+                        <div><small>Topic</small><strong>GST reports and return review</strong></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card sidebar-course">
+                    <div class="sidebar-course-icon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></div>
+                    <span class="course-label">TALLY ESSENTIAL</span>
+                    <h3>Build Skills With Tally Essential</h3>
+                    <p>Explore essential accounting and TallyPrime skills through structured learning and practical
+                        examples.</p>
+                    <div class="course-points">
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> GST reports</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> GST returns</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> Voucher entry</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> Reconciliation</div>
+                    </div>
+                    <a class="sidebar-button" href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                        target="_blank" rel="noopener noreferrer">Explore Tally Training <i
+                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="sidebar-card related-topics">
+                    <span class="sidebar-label">RELATED TOPICS</span>
+                    <div class="topic-tags">
+                        <span>TallyPrime</span><span>GST</span><span>GSTR-1</span><span>GSTR-3B</span><span>ITC</span><span>Reconciliation</span>
+                    </div>
+                </div>
+                <button type="button" class="sidebar-back" (click)="goToBlogs()"><i class="fa-solid fa-arrow-left"
+                        aria-hidden="true"></i> Back to all blogs</button>
+            </aside>
+        </div>
+    </section>
+</div>

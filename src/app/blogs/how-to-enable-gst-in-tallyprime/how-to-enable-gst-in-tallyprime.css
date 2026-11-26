@@ -1,0 +1,945 @@
+:host {
+    display: block;
+    color: #1b2430;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.gst-guide {
+    --gst-navy: #09121f;
+    --gst-blue: #182b43;
+    --gst-gold: #f5b841;
+    --gst-gold-dark: #d99a1d;
+    --gst-ink: #1b2430;
+    --gst-muted: #667085;
+    --gst-border: #e5e9ef;
+    --gst-soft: #f5f7fa;
+    width: 100%;
+    background: #f5f6f8;
+    color: var(--gst-ink);
+    line-height: 1.75;
+}
+
+.gst-guide * {
+    box-sizing: border-box;
+}
+
+.gst-guide a {
+    color: #174f91;
+    text-decoration: none;
+}
+
+.gst-guide a:hover {
+    color: #0b2a68;
+    text-decoration: underline;
+}
+
+.gst-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 76px 24px 70px;
+    color: #fff;
+    background: radial-gradient(circle at 86% 12%, rgba(245, 184, 65, .18), transparent 28%), linear-gradient(125deg, #09121f 0%, #14263e 58%, #213a59 100%);
+}
+
+.gst-hero::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: -120px;
+    bottom: -230px;
+    border: 1px solid rgba(245, 184, 65, .35);
+    border-radius: 50%;
+    box-shadow: 0 0 0 38px rgba(245, 184, 65, .035), 0 0 0 78px rgba(245, 184, 65, .025);
+}
+
+.gst-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.gst-eyebrow,
+.gst-section-label,
+.gst-toc-heading,
+.gst-cta-kicker {
+    margin: 0 0 13px;
+    color: var(--gst-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.gst-hero h1 {
+    max-width: 880px;
+    margin: 0;
+    color: #fff;
+    font-family: "Archivo Black", Inter, Arial, sans-serif;
+    font-size: clamp(32px, 4.5vw, 54px);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.14;
+}
+
+.gst-hero-description {
+    max-width: 760px;
+    margin: 23px 0 0;
+    color: #d8e0ea;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.gst-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.gst-hero-meta span {
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 30px;
+    color: #f5f7fb;
+    background: rgba(255, 255, 255, .07);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gst-page-shell {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 36px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 44px 24px 70px;
+    align-items: start;
+}
+
+.gst-sidebar {
+    position: sticky;
+    top: 24px;
+}
+
+.gst-toc-card {
+    overflow: hidden;
+    border: 1px solid var(--gst-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(16, 24, 40, .05);
+}
+
+.gst-toc-heading {
+    margin: 0;
+    padding: 19px 20px 14px;
+    color: #8b641c;
+    border-bottom: 1px solid var(--gst-border);
+}
+
+.gst-toc-links {
+    display: grid;
+    gap: 1px;
+    padding: 10px 12px 14px;
+}
+
+.gst-toc-links a {
+    display: block;
+    padding: 7px 9px;
+    border-radius: 6px;
+    color: #465366;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.gst-toc-links a:hover {
+    color: #09121f;
+    background: #fff7e7;
+    text-decoration: none;
+}
+
+.gst-sidebar-cta {
+    margin: 0 12px 14px;
+    padding: 16px;
+    border-radius: 10px;
+    color: #fff;
+    background: linear-gradient(145deg, #09121f, #203954);
+}
+
+.gst-sidebar-cta .gst-cta-kicker {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 9px;
+}
+
+.gst-sidebar-cta strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.gst-sidebar-cta a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #ffd477;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gst-article {
+    min-width: 0;
+    padding: 42px 48px;
+    border: 1px solid #e9edf2;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 36px rgba(16, 24, 40, .045);
+}
+
+.gst-section {
+    padding: 0 0 34px;
+    margin: 0 0 34px;
+    border-bottom: 1px solid #edf0f4;
+    scroll-margin-top: 24px;
+}
+
+.gst-section:last-of-type {
+    border-bottom: 0;
+}
+
+.gst-section h2,
+.gst-related-section h2 {
+    margin: 0 0 18px;
+    color: #101c2c;
+    font-size: clamp(23px, 2.6vw, 30px);
+    font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: 1.25;
+}
+
+.gst-section h3 {
+    margin: 0 0 8px;
+    color: #17263a;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.gst-section p {
+    margin: 0 0 15px;
+    color: #4a5565;
+    font-size: 15px;
+}
+
+.gst-section p:last-child {
+    margin-bottom: 0;
+}
+
+.gst-section strong {
+    color: #17263a;
+}
+
+.gst-section ul,
+.gst-section ol {
+    margin: 12px 0 16px;
+    padding-left: 23px;
+    color: #4a5565;
+}
+
+.gst-section li {
+    margin: 7px 0;
+    padding-left: 3px;
+    font-size: 14.5px;
+}
+
+.gst-section li::marker {
+    color: #d99a1d;
+    font-weight: 800;
+}
+
+.gst-note {
+    margin: 20px 0;
+    padding: 17px 20px;
+    border: 1px solid #f0d99d;
+    border-left: 4px solid var(--gst-gold);
+    border-radius: 9px;
+    background: #fffaf0;
+}
+
+.gst-note strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #74500d;
+    font-size: 14px;
+}
+
+.gst-note p {
+    margin: 0;
+    color: #655638;
+    font-size: 13.5px;
+}
+
+.gst-note-important {
+    border-color: #d9e5f3;
+    border-left-color: #2f6ca5;
+    background: #f4f8fd;
+}
+
+.gst-note-important strong {
+    color: #1d4f7c;
+}
+
+.gst-note-important p {
+    color: #455d76;
+}
+
+.gst-note-warning {
+    border-color: #f0d99d;
+    border-left-color: #d99a1d;
+    background: #fffaf0;
+}
+
+.gst-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.gst-feature-card {
+    min-height: 138px;
+    padding: 17px;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    background: linear-gradient(160deg, #fff, #f8fafc);
+}
+
+.gst-feature-number {
+    display: block;
+    margin-bottom: 9px;
+    color: #c58b1b;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.gst-feature-card strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #17263a;
+    font-size: 14px;
+}
+
+.gst-feature-card p {
+    margin: 0;
+    color: #687386;
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.gst-benefit-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.gst-benefit-item {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 14px;
+    padding: 15px 17px;
+    border: 1px solid #edf0f4;
+    border-radius: 9px;
+}
+
+.gst-benefit-item>span {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 9px;
+    color: #704b07;
+    background: #fff1ce;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.gst-benefit-item h3 {
+    margin: 0 0 3px;
+    font-size: 14px;
+}
+
+.gst-benefit-item p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.gst-check-list {
+    list-style: none;
+    padding: 0 !important;
+}
+
+.gst-check-list li {
+    position: relative;
+    padding-left: 28px;
+}
+
+.gst-check-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    display: grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    border-radius: 50%;
+    color: #694905;
+    background: #ffedc3;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.gst-step-card {
+    margin: 17px 0;
+    padding: 20px 22px;
+    border: 1px solid #e8edf3;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(16, 24, 40, .025);
+}
+
+.gst-step-heading {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    margin-bottom: 11px;
+}
+
+.gst-step-heading>span {
+    display: grid;
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+    place-items: center;
+    border-radius: 9px;
+    color: #5f4109;
+    background: #ffedc3;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.gst-step-heading h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.gst-step-card p {
+    font-size: 14px;
+}
+
+.gst-step-card ul {
+    margin-bottom: 0;
+}
+
+.gst-guide kbd {
+    padding: 3px 7px;
+    border: 1px solid #d7dce4;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    color: #223247;
+    background: #f4f6f8;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+}
+
+.gst-ledger-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin: 18px 0;
+}
+
+.gst-ledger-grid span {
+    padding: 12px 14px;
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+    color: #304158;
+    background: #f8fafc;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.gst-test-panel {
+    margin: 20px 0;
+    padding: 21px 23px;
+    border: 1px solid #dbe5f0;
+    border-radius: 11px;
+    background: #f6f9fd;
+}
+
+.gst-test-panel h3 {
+    margin-bottom: 12px;
+    color: #214c76;
+}
+
+.gst-table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid #e4e9ef;
+    border-radius: 10px;
+}
+
+.gst-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 420px;
+}
+
+.gst-table th {
+    padding: 13px 16px;
+    color: #fff;
+    background: #14263e;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.gst-table td {
+    padding: 13px 16px;
+    border-top: 1px solid #e9edf2;
+    color: #445064;
+    font-size: 14px;
+}
+
+.gst-table tbody tr:nth-child(even) {
+    background: #fafbfd;
+}
+
+.gst-table .gst-amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.gst-table-total td {
+    color: #17263a;
+    background: #fff6e2 !important;
+    font-weight: 800;
+}
+
+.gst-calculation-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin: 18px 0 22px;
+    padding: 20px;
+    border-radius: 10px;
+    color: #fff;
+    background: linear-gradient(120deg, #09121f, #203954);
+    text-align: center;
+}
+
+.gst-calculation-banner span {
+    color: #f7d78d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.gst-calculation-banner strong {
+    color: #fff;
+    font-size: 32px;
+    line-height: 1.35;
+}
+
+.gst-calculation-banner small {
+    color: #d7e0ea;
+    font-size: 12px;
+}
+
+.gst-numbered-list {
+    counter-reset: gst-list;
+    list-style: none;
+    padding: 0 !important;
+}
+
+.gst-numbered-list li {
+    position: relative;
+    min-height: 30px;
+    padding-left: 42px;
+    margin: 11px 0;
+}
+
+.gst-numbered-list li::before {
+    counter-increment: gst-list;
+    content: counter(gst-list);
+    position: absolute;
+    left: 0;
+    top: -1px;
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border-radius: 50%;
+    color: #624307;
+    background: #ffedc3;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.gst-problem-card {
+    margin: 13px 0;
+    padding: 18px 20px;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    background: #fbfcfd;
+}
+
+.gst-problem-card h3 {
+    margin-bottom: 9px;
+}
+
+.gst-problem-card p {
+    margin-bottom: 8px;
+    font-size: 13.8px;
+}
+
+.gst-problem-card p:last-child {
+    margin-bottom: 0;
+}
+
+.gst-faq-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.gst-faq-item {
+    overflow: hidden;
+    border: 1px solid #e5eaf0;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.gst-faq-item summary {
+    position: relative;
+    padding: 16px 46px 16px 18px;
+    color: #203148;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 750;
+    list-style: none;
+}
+
+.gst-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.gst-faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 17px;
+    top: 50%;
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    color: #694905;
+    background: #fff1ce;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.gst-faq-item[open] summary {
+    border-bottom: 1px solid #edf0f4;
+    background: #fffdf8;
+}
+
+.gst-faq-item[open] summary::after {
+    content: "−";
+}
+
+.gst-faq-answer {
+    padding: 14px 18px 16px;
+}
+
+.gst-faq-answer p {
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.gst-training-cta {
+    margin: 10px 0 36px;
+    padding: 30px;
+    border-radius: 13px;
+    color: #fff;
+    background: radial-gradient(circle at 90% 10%, rgba(245, 184, 65, .15), transparent 30%), linear-gradient(125deg, #09121f, #203954);
+}
+
+.gst-training-cta h2 {
+    max-width: 650px;
+    margin: 0 0 11px;
+    color: #fff;
+    font-size: 25px;
+    line-height: 1.25;
+}
+
+.gst-training-cta>p:not(.gst-section-label):not(.gst-cta-website) {
+    max-width: 660px;
+    margin: 0 0 20px;
+    color: #d6dfeb;
+    font-size: 14px;
+}
+
+.gst-primary-button {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    padding: 11px 17px;
+    border-radius: 7px;
+    color: #17263a !important;
+    background: #f5b841;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.gst-primary-button:hover {
+    color: #17263a;
+    background: #ffd477;
+    text-decoration: none !important;
+}
+
+.gst-cta-website {
+    margin: 14px 0 0;
+    color: #c8d3e0;
+    font-size: 11.5px;
+}
+
+.gst-cta-website a {
+    color: #ffd477;
+}
+
+.gst-related-section {
+    padding-top: 5px;
+    scroll-margin-top: 24px;
+}
+
+.gst-related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 19px;
+}
+
+.gst-related-card {
+    display: flex;
+    min-height: 150px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+    border: 1px solid #e6ebf1;
+    border-radius: 10px;
+    color: #1b2c42 !important;
+    background: #fff;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.gst-related-card:hover {
+    transform: translateY(-2px);
+    border-color: #e7c574;
+    box-shadow: 0 8px 22px rgba(16, 24, 40, .06);
+    text-decoration: none !important;
+}
+
+.gst-related-category {
+    margin-bottom: 9px;
+    color: #a57417;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.gst-related-card strong {
+    color: #203148;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.gst-related-read {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 14px;
+    color: #42638a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.gst-related-read b {
+    color: #bb8216;
+}
+
+.gst-back-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 27px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f4;
+}
+
+.gst-back-top a {
+    color: #52657c;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+@media (max-width: 1020px) {
+    .gst-page-shell {
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 22px;
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .gst-article {
+        padding: 34px 30px;
+    }
+
+    .gst-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .gst-hero {
+        padding: 55px 22px 48px;
+    }
+
+    .gst-hero-description {
+        font-size: 15px;
+    }
+
+    .gst-page-shell {
+        display: block;
+        padding: 22px 14px 45px;
+    }
+
+    .gst-sidebar {
+        position: static;
+        margin-bottom: 18px;
+    }
+
+    .gst-toc-card {
+        border-radius: 10px;
+    }
+
+    .gst-toc-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gst-sidebar-cta {
+        display: none;
+    }
+
+    .gst-article {
+        padding: 28px 22px;
+        border-radius: 11px;
+    }
+
+    .gst-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gst-ledger-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gst-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gst-training-cta {
+        padding: 24px 21px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gst-hero {
+        padding: 44px 18px 40px;
+    }
+
+    .gst-hero h1 {
+        font-size: 30px;
+    }
+
+    .gst-hero-meta {
+        gap: 7px;
+    }
+
+    .gst-hero-meta span {
+        font-size: 10px;
+    }
+
+    .gst-page-shell {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .gst-toc-links {
+        grid-template-columns: 1fr;
+        max-height: 260px;
+        overflow-y: auto;
+    }
+
+    .gst-article {
+        padding: 23px 17px;
+    }
+
+    .gst-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gst-feature-card {
+        min-height: auto;
+    }
+
+    .gst-ledger-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gst-step-card {
+        padding: 17px 15px;
+    }
+
+    .gst-step-heading {
+        align-items: flex-start;
+    }
+
+    .gst-table th,
+    .gst-table td {
+        padding: 11px 12px;
+        font-size: 12.5px;
+    }
+
+    .gst-training-cta h2 {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gst-guide *,
+    .gst-guide *::before,
+    .gst-guide *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

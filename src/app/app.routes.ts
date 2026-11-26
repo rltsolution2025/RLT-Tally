@@ -118,6 +118,33 @@ import { TallyprimeBankingFeaturesForAccountants } from './blogs/tallyprime-bank
 import { TrackReceivablesAndPaymentsThroughBankingReports } from './blogs/track-receivables-and-payments-through-banking-reports/track-receivables-and-payments-through-banking-reports';
 import { HowConnectedBankingWorksInTallyprime } from './blogs/how-connected-banking-works-in-tallyprime/how-connected-banking-works-in-tallyprime';
 import { TallyprimeBankReconciliationPracticalExample } from './blogs/tallyprime-bank-reconciliation-practical-example/tallyprime-bank-reconciliation-practical-example';
+import { HowToEnableGstInTallyprime } from './blogs/how-to-enable-gst-in-tallyprime/how-to-enable-gst-in-tallyprime';
+import { CreateGstLedgersInTallyprime } from './blogs/create-gst-ledgers-in-tallyprime/create-gst-ledgers-in-tallyprime';
+import { HowToRecordGstSalesEntriesInTallyprime } from './blogs/how-to-record-gst-sales-entries-in-tallyprime/how-to-record-gst-sales-entries-in-tallyprime';
+import { HowToRecordGstPurchaseEntriesInTallyprime } from './blogs/how-to-record-gst-purchase-entries-in-tallyprime/how-to-record-gst-purchase-entries-in-tallyprime';
+import { HowToCheckGstReportsInTallyprime } from './blogs/how-to-check-gst-reports-in-tallyprime/how-to-check-gst-reports-in-tallyprime';
+import { HowToCorrectGstErrorsInTallyprime } from './blogs/how-to-correct-gst-errors-in-tallyprime/how-to-correct-gst-errors-in-tallyprime';
+import { TallyprimeGstInvoiceFormat } from './blogs/tallyprime-gst-invoice-format/tallyprime-gst-invoice-format';
+import { HowToRecordReverseChargeEntriesInTallyprime } from './blogs/how-to-record-reverse-charge-entries-in-tallyprime/how-to-record-reverse-charge-entries-in-tallyprime';
+import { HowToHandleInputTaxCreditInTallyprime } from './blogs/how-to-handle-input-tax-credit-in-tallyprime/how-to-handle-input-tax-credit-in-tallyprime';
+import { TallyprimeGstPracticalQuestions } from './blogs/tallyprime-gst-practical-questions/tallyprime-gst-practical-questions';
+import { TallyprimeSkillsEmployersLookForInFreshers } from './blogs/tallyprime-skills-employers-look-for-in-freshers/tallyprime-skills-employers-look-for-in-freshers';
+import { WhatShouldAFresherKnowBeforeApplyingForATallyAccountantJob } from './blogs/what-should-a-fresher-know-before-applying-for-a-tally-accountant-job/what-should-a-fresher-know-before-applying-for-a-tally-accountant-job';
+import { TallyAccountantInterviewQuestionsAndAnswersForFreshers } from './blogs/tally-accountant-interview-questions-and-answers-for-freshers/tally-accountant-interview-questions-and-answers-for-freshers';
+import { AccountingSkillsToLearnAlongWithTallyprime } from './blogs/accounting-skills-to-learn-along-with-tallyprime/accounting-skills-to-learn-along-with-tallyprime';
+import { EssentialTallyprimeSkillsForAccountingCareers } from './blogs/essential-tallyprime-skills-for-accounting-careers/essential-tallyprime-skills-for-accounting-careers';
+import { WhatDoesATallyAccountantDoDaily } from './blogs/what-does-a-tally-accountant-do-daily/what-does-a-tally-accountant-do-daily';
+import { TallyOperatorVsAccountant } from './blogs/tally-operator-vs-accountant/tally-operator-vs-accountant';
+import { TallyAccountantVsAccountsExecutive } from './blogs/tally-accountant-vs-accounts-executive/tally-accountant-vs-accounts-executive';
+import { TallyAccountantInterviewPreparation } from './blogs/tally-accountant-interview-preparation/tally-accountant-interview-preparation';
+import { HowToCreateEmployeesAndPayHeadsInTallyprime } from './blogs/how-to-create-employees-and-pay-heads-in-tallyprime/how-to-create-employees-and-pay-heads-in-tallyprime';
+import { GeneratePayslipsInTallyprime } from './blogs/generate-payslips-in-tallyprime/generate-payslips-in-tallyprime';
+import { ImportExcelDataIntoTallyprime } from './blogs/import-excel-data-into-tallyprime/import-excel-data-into-tallyprime';
+import { HowToBackupAndRestoreCompanyDataInTallyprime } from './blogs/how-to-backup-and-restore-company-data-in-tallyprime/how-to-backup-and-restore-company-data-in-tallyprime';
+import { HowToSplitCompanyDataInTallyprime } from './blogs/how-to-split-company-data-in-tallyprime/how-to-split-company-data-in-tallyprime';
+import { HowToUseTallyprimeRemoteAccess } from './blogs/how-to-use-tallyprime-remote-access/how-to-use-tallyprime-remote-access';
+import { TallyprimeEditLogHowItWorks } from './blogs/tallyprime-edit-log-how-it-works/tallyprime-edit-log-how-it-works';
+import { TallyprimeDataSecurityBackupAccessControlEditLog } from './blogs/tallyprime-data-security-backup-access-control-edit-log/tallyprime-data-security-backup-access-control-edit-log';
 
 
 export const routes: Routes = [
@@ -250,8 +277,8 @@ export const routes: Routes = [
   { path: 'how-to-set-reorder-levels-in-tallyprime', component: HowToSetReorderLevelsInTallyprime },
   { path: 'how-to-track-stock-ageing-in-tallyprime', component: HowToTrackStockAgeingInTallyprime },
   { path: 'stock-transfer-between-godowns-in-tallyprime', component: StockTransferBetweenGodownsInTallyprime },
-  { path: 'how-to-calculate-stock-valuation-in-tallyprime', component: HowToCalculateStockValuationInTallyprime},
-  {path: 'bank-reconciliation-in-tallyprime', component: BankReconciliationInTallyprime},
+  { path: 'how-to-calculate-stock-valuation-in-tallyprime', component: HowToCalculateStockValuationInTallyprime },
+  { path: 'bank-reconciliation-in-tallyprime', component: BankReconciliationInTallyprime },
   { path: 'how-to-import-bank-statements-in-tallyprime', component: HowToImportBankStatementsInTallyprime },
   { path: 'bank-reconciliation-tallyprime-errors-solutions', component: BankReconciliationTallyprimeErrorsSolutions },
   { path: 'how-to-record-bank-transactions-in-tallyprime', component: HowToRecordBankTransactionsInTallyprime },
@@ -261,8 +288,33 @@ export const routes: Routes = [
   { path: 'track-receivables-and-payments-through-banking-reports', component: TrackReceivablesAndPaymentsThroughBankingReports },
   { path: 'how-connected-banking-works-in-tallyprime', component: HowConnectedBankingWorksInTallyprime },
   { path: 'tallyprime-bank-reconciliation-practical-example', component: TallyprimeBankReconciliationPracticalExample },
-
-
+  { path: 'how-to-enable-gst-in-tallyprime', component: HowToEnableGstInTallyprime },
+  { path: 'create-gst-ledgers-in-tallyprime', component: CreateGstLedgersInTallyprime },
+  { path: 'how-to-record-gst-sales-entries-in-tallyprime', component: HowToRecordGstSalesEntriesInTallyprime },
+  { path: 'how-to-record-gst-purchase-entries-in-tallyprime', component: HowToRecordGstPurchaseEntriesInTallyprime },
+  { path: 'how-to-check-gst-reports-in-tallyprime', component: HowToCheckGstReportsInTallyprime },
+  { path: 'how-to-correct-gst-errors-in-tallyprime', component: HowToCorrectGstErrorsInTallyprime },
+  { path: 'tallyprime-gst-invoice-format', component: TallyprimeGstInvoiceFormat },
+  { path: 'how-to-record-reverse-charge-entries-in-tallyprime', component: HowToRecordReverseChargeEntriesInTallyprime },
+  { path: 'how-to-handle-input-tax-credit-in-tallyprime', component: HowToHandleInputTaxCreditInTallyprime },
+  { path: 'tallyprime-gst-practical-questions', component: TallyprimeGstPracticalQuestions },
+  { path: 'tallyprime-skills-employers-look-for-in-freshers', component: TallyprimeSkillsEmployersLookForInFreshers },
+  { path: 'what-should-a-fresher-know-before-applying-for-a-tally-accountant-job', component: WhatShouldAFresherKnowBeforeApplyingForATallyAccountantJob },
+  { path: 'tally-accountant-interview-questions-and-answers-for-freshers', component: TallyAccountantInterviewQuestionsAndAnswersForFreshers },
+  { path: 'accounting-skills-to-learn-along-with-tallyprime', component: AccountingSkillsToLearnAlongWithTallyprime },
+  { path: 'essential-tallyprime-skills-for-accounting-careers', component: EssentialTallyprimeSkillsForAccountingCareers },
+  { path: 'what-does-a-tally-accountant-do-daily', component: WhatDoesATallyAccountantDoDaily },
+  { path: 'tally-operator-vs-accountant', component: TallyOperatorVsAccountant },
+  { path: 'tally-accountant-vs-accounts-executive', component: TallyAccountantVsAccountsExecutive },
+  { path: 'tally-accountant-interview-preparation', component: TallyAccountantInterviewPreparation },
+  { path: 'how-to-create-employees-and-pay-heads-in-tallyprime', component: HowToCreateEmployeesAndPayHeadsInTallyprime },
+  { path: 'generate-payslips-in-tallyprime', component: GeneratePayslipsInTallyprime },
+  { path: 'import-excel-data-into-tallyprime', component: ImportExcelDataIntoTallyprime },
+  { path: 'how-to-backup-and-restore-company-data-in-tallyprime', component: HowToBackupAndRestoreCompanyDataInTallyprime },
+  { path: 'how-to-split-company-data-in-tallyprime', component: HowToSplitCompanyDataInTallyprime },
+  { path: 'how-to-use-tallyprime-remote-access', component: HowToUseTallyprimeRemoteAccess },
+  { path: 'tallyprime-edit-log-how-it-works', component: TallyprimeEditLogHowItWorks },
+  { path: 'tallyprime-data-security-backup-access-control-edit-log', component: TallyprimeDataSecurityBackupAccessControlEditLog },
 
 
 

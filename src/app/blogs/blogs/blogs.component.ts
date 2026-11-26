@@ -675,6 +675,262 @@ export class BlogsComponent {
       readTime: '10 min read',
       url: '/tallyprime-bank-reconciliation-practical-example/',
     },
+    {
+      title: 'How to Enable GST in TallyPrime: Step-by-Step Guide for Beginners',
+      description:
+        'Learn how to enable GST in TallyPrime, configure company GST settings, enter GSTIN details, configure tax ledgers and stock items, and verify GST calculations with practical examples.',
+      image: 'blogs-image/How-to-Enable-GST-in-TallyPrime.png',
+      category: 'Tally & Finance',
+      date: 'November 18, 2026',
+      readTime: '10 min read',
+      url: '/how-to-enable-gst-in-tallyprime/',
+    },
+    {
+      title: 'How to Create GST Ledgers in TallyPrime: Step-by-Step Guide',
+      description:
+        'Learn how to create GST ledgers in TallyPrime, configure CGST, SGST, UTGST, IGST, and GST Cess ledgers, understand tax types, and record GST sales transactions with practical examples.',
+      image: 'blogs-image/How-to-Create-GST-Ledgers-in-TallyPrime.png',
+      category: 'Tally & Finance',
+      date: 'November 23, 2026',
+      readTime: '9 min read',
+      url: '/create-gst-ledgers-in-tallyprime/',
+    },
+    {
+      title: 'How to Record GST Sales Entries in TallyPrime: Step-by-Step Guide',
+      description:
+        'Learn how to record GST sales entries in TallyPrime, create GST sales invoices, calculate CGST, SGST and IGST, handle cash and credit sales, and verify GST reports with practical accounting examples.',
+      image: 'blogs-image/how-to-record-gst-sales-entries-in-tallyprime.png',
+      category: 'Tally & Finance',
+      date: 'November 23, 2026',
+      readTime: '10 min read',
+      url: '/how-to-record-gst-sales-entries-in-tallyprime/',
+    },
+    {
+      title: 'How to Record GST Purchase Entries in TallyPrime: Step-by-Step Guide',
+      description:
+        'Learn how to record GST purchase entries in TallyPrime, configure supplier and purchase ledgers, calculate CGST, SGST and IGST, understand input tax credit, and record local, interstate, and service purchases with practical examples.',
+      image: 'blogs-image/How-to-Record-GST-Purchase-Entries-in-TallyPrime.png',
+      category: 'Tally & Finance',
+      date: 'November 24, 2026',
+      readTime: '12 min read',
+      url: '/how-to-record-gst-purchase-entries-in-tallyprime/',
+    },
+    {
+      title: 'How to Check GST Reports in TallyPrime: Step-by-Step Guide',
+      description: 'Learn how to check GST reports in TallyPrime, review GSTR-1 and GSTR-3B details, verify tax liabilities and input tax credit, identify common errors, and reconcile GST transactions.',
+      image: 'blogs-image/how-to-check-gst-reports-in-tallyprime.png',
+      category: 'Tally & Finance',
+      date: 'November 24, 2026',
+      readTime: '10 min read',
+      url: '/how-to-check-gst-reports-in-tallyprime/'
+    },
+    {
+      title: 'How to Correct GST Errors in TallyPrime: Complete Step-by-Step Guide',
+      description: 'Learn how to correct GST errors in TallyPrime, fix incorrect GST rates, GSTIN details, HSN and SAC codes, tax calculations, duplicate entries, and GST report mismatches.',
+      image: 'blogs-image/how-to-correct-gst-errors-in-tallyprime.png',
+      category: 'Tally & Finance',
+      date: 'November 24, 2026',
+      readTime: '10 min read',
+      url: '/how-to-correct-gst-errors-in-tallyprime/'
+    },
+    {
+      title: 'TallyPrime GST Invoice Format: Complete Guide for Beginners',
+      description: 'Learn how to create a GST invoice in TallyPrime, understand mandatory invoice fields, configure GST details, customise invoice formats, and print tax invoices.',
+      image: 'blogs-image/tallyprime-gst-invoice-format.png',
+      category: 'Tally & Finance',
+      date: 'November 24, 2026',
+      readTime: '10 min read',
+      url: '/tallyprime-gst-invoice-format/'
+    },
+    {
+      title: 'How to Record Reverse Charge Entries in TallyPrime: Step-by-Step Guide',
+      description: 'Learn how to record Reverse Charge Mechanism (RCM) entries in TallyPrime with GST ledger setup, purchase vouchers, journal entries, tax payments, input tax credit, and practical examples.',
+      image: 'blogs-image/how-to-record-reverse-charge-entries-in-tallyprime.png',
+      category: 'Tally & Finance',
+      date: 'November 24, 2026',
+      readTime: '8 min read',
+      url: '/how-to-record-reverse-charge-entries-in-tallyprime/'
+    },
+    {
+      title: 'How to Handle Input Tax Credit in TallyPrime: Step-by-Step Guide',
+      description: 'Learn how to handle Input Tax Credit in TallyPrime, record GST purchase entries, check input tax, reconcile GSTR-2B, and avoid common ITC mistakes.',
+      image: 'blogs-image/how-to-handle-input-tax-credit-in-tallyprime.png',
+      category: 'Tally & Finance',
+      date: 'November 24, 2026',
+      readTime: '9 min read',
+      url: '/how-to-handle-input-tax-credit-in-tallyprime/'
+    },
+    {
+      title: 'TallyPrime GST Practical Questions for Accounting Students: With Answers and Examples',
+      description: 'Practise TallyPrime GST practical questions with answers, worked examples, GST calculations, sales and purchase entries, and accounting interview exercises.',
+      image: 'blogs-image/tallyprime-gst-practical-questions.png',
+      category: 'Tally & Finance',
+      date: 'November 24, 2026',
+      readTime: '12 min read',
+      url: '/tallyprime-gst-practical-questions/'
+    },
+    {
+      title: '10 TallyPrime Skills Employers Look for in Freshers',
+      description: 'Discover 10 TallyPrime skills employers look for in freshers, including voucher entry, GST, inventory management, bank reconciliation, Excel, and accounting reports.',
+      image: 'blogs-image/tallyprime-skills-employers-look-for-in-freshers.png',
+      category: 'Tally & Finance',
+      date: 'November 24, 2026',
+      readTime: '9 min read',
+      url: '/tallyprime-skills-employers-look-for-in-freshers/'
+    },
+    {
+      title: 'What Should a Fresher Know Before Applying for a Tally Accountant Job?',
+      description: 'Learn the essential TallyPrime, accounting, GST, Excel, and interview skills freshers need before applying for a Tally accountant job.',
+      image: 'blogs-image/what-should-a-fresher-know-before-applying-for-a-tally-accountant-job.png',
+      category: 'Tally & Finance',
+      date: 'November 24, 2026',
+      readTime: '11 min read',
+      url: '/what-should-a-fresher-know-before-applying-for-a-tally-accountant-job/'
+    },
+    {
+      title: 'Tally Accountant Interview Questions and Answers for Freshers',
+      description: 'Prepare for a Tally accountant interview with common questions and answers covering accounting fundamentals, TallyPrime, GST, inventory, banking, practical entries, and HR scenarios.',
+      image: 'blogs-image/tally-accountant-interview-questions-and-answers-for-freshers.png',
+      category: 'Tally & Finance',
+      date: 'November 24, 2026',
+      readTime: '12 min read',
+      url: '/tally-accountant-interview-questions-and-answers-for-freshers/'
+    },
+    {
+      title: 'Accounting Skills to Learn Along With TallyPrime: A Complete Guide for Beginners',
+      description: 'Discover the essential accounting skills to learn along with TallyPrime, including GST, bookkeeping, Excel, bank reconciliation, payroll, and financial reporting.',
+      image: 'blogs-image/accounting-skills-along-with-tallyprime.png',
+      category: 'Tally & Finance',
+      date: 'November 25, 2026',
+      readTime: '10 min read',
+      url: '/accounting-skills-to-learn-along-with-tallyprime/'
+    },
+    {
+      title: 'TallyPrime Skills That Can Help You Get an Accounting Job',
+      description: 'Discover 13 essential TallyPrime skills for accounting jobs, including GST, voucher entry, bank reconciliation, financial reports, inventory management, and Excel.',
+      image: 'blogs-image/tallyprime-skills-for-accounting-jobs.png',
+      category: 'Tally & Finance',
+      date: 'November 25, 2026',
+      readTime: '10 min read',
+      url: '/tallyprime-skills-for-accounting-jobs/'
+    },
+    {
+      title: 'TallyPrime Skills That Can Help You Get an Accounting Job',
+      description: 'Discover 13 essential TallyPrime skills for accounting jobs, including GST, voucher entry, bank reconciliation, financial reports, inventory management, and Excel.',
+      image: 'blogs-image/tallyprime-skills-for-accounting-jobs.png',
+      category: 'Tally & Finance',
+      date: 'November 25, 2026',
+      readTime: '10 min read',
+      url: '/essential-tallyprime-skills-for-accounting-careers/'
+    },
+    {
+      title: 'What Does a Tally Accountant Do on a Daily Basis?',
+      description: 'Discover what a Tally accountant does daily, including voucher entry, GST, bank reconciliation, invoices, financial reports, and essential job skills.',
+      image: 'blogs-image/what-does-a-tally-accountant-do-daily.png',
+      category: 'Tally & Finance',
+      date: 'November 25, 2026',
+      readTime: '8 min read',
+      url: '/what-does-a-tally-accountant-do-daily/'
+    },
+    {
+      title: 'Tally Operator vs Accountant: Roles and Responsibilities',
+      description: 'Understand the difference between a Tally Operator and an Accountant, including job roles, daily responsibilities, required skills, salary expectations, and career growth opportunities.',
+      image: 'blogs-image/tally-operator-vs-accountant-roles-and-responsibilities.png',
+      category: 'Tally & Finance',
+      date: 'November 25, 2026',
+      readTime: '9 min read',
+      url: '/tally-operator-vs-accountant/'
+    },
+    {
+      title: 'Tally Accountant vs Accounts Executive: What’s the Difference?',
+      description: 'Compare Tally Accountant and Accounts Executive roles, responsibilities, salary expectations, required skills, and career opportunities for freshers in India.',
+      image: 'blogs-image/tally-accountant-vs-accounts-executive.png',
+      category: 'Tally & Finance',
+      date: 'November 25, 2026',
+      readTime: '8 min read',
+      url: '/tally-accountant-vs-accounts-executive/'
+    },
+    {
+      title: 'How to Prepare for a Tally Accountant Interview: Questions, Answers & Tips',
+      description: 'Learn how to prepare for a Tally accountant interview with common questions, sample answers, practical tests, GST topics, and expert preparation tips.',
+      image: 'blogs-image/tally-accountant-interview-preparation.png',
+      category: 'Tally & Finance',
+      date: 'November 25, 2026',
+      readTime: '10 min read',
+      url: '/tally-accountant-interview-preparation/'
+    },
+    {
+      title: 'How to Create Employees and Pay Heads in TallyPrime',
+      description: 'Learn how to create employee masters and pay heads in TallyPrime, configure employee groups, set up salary components, define earnings and deductions, and create employee salary structures.',
+      image: 'blogs-image/how-to-create-employees-and-pay-heads-in-tallyprime.png',
+      category: 'Tally & Finance',
+      date: 'November 25, 2026',
+      readTime: '9 min read',
+      url: '/how-to-create-employees-and-pay-heads-in-tallyprime/'
+    },
+    {
+      title: 'How to Generate Payslips in TallyPrime: Step-by-Step Guide',
+      description: 'Learn how to generate payslips in TallyPrime step by step. Discover payroll setup, employee salary details, payslip printing, exporting, and troubleshooting.',
+      image: 'blogs-image/generate-payslips-in-tallyprime.png',
+      category: 'Tally & Finance',
+      date: 'November 25, 2026',
+      readTime: '9 min read',
+      url: '/generate-payslips-in-tallyprime/'
+    },
+    {
+      title: 'How to Import Excel Data into TallyPrime: Step-by-Step Guide',
+      description: 'Learn how to import Excel data into TallyPrime step by step. Discover Excel templates, mapping, ledger imports, voucher imports, and common errors.',
+      image: 'blogs-image/import-excel-data-into-tallyprime.png',
+      category: 'Tally & Finance',
+      date: 'November 25, 2026',
+      readTime: '12 min read',
+      url: '/import-excel-data-into-tallyprime/'
+    },
+    {
+      title: 'How to Backup and Restore Company Data in TallyPrime: Step-by-Step Guide',
+      description: 'Learn how to backup and restore company data in TallyPrime with step-by-step instructions, practical tips, and data security best practices.',
+      image: 'blogs-image/tallyprime-backup-restore-company-data.png',
+      category: 'Tally & Finance',
+      date: 'November 26, 2026',
+      readTime: '12 min read',
+      url: '/how-to-backup-and-restore-company-data-in-tallyprime/'
+    },
+    {
+      title: 'How to Split Company Data in TallyPrime: Step-by-Step Guide',
+      description: 'Learn how to split company data in TallyPrime step by step. Discover split options, data verification, backup tips, and post-split accounting checks.',
+      image: 'blogs-image/split-company-data-in-tallyprime.png',
+      category: 'Tally & Finance',
+      date: 'November 26, 2026',
+      readTime: '10 min read',
+      url: '/how-to-split-company-data-in-tallyprime/'
+    },
+    {
+      title: 'How to Use TallyPrime Remote Access: Step-by-Step Guide',
+      description: 'Learn how to use TallyPrime Remote Access with this step-by-step guide. Explore setup, user permissions, benefits, troubleshooting and security tips.',
+      image: 'blogs-image/tallyprime-remote-access-guide.png',
+      category: 'Tally & Finance',
+      date: 'November 26, 2026',
+      readTime: '9 min read',
+      url: '/how-to-use-tallyprime-remote-access/'
+    },
+    {
+      title: 'TallyPrime Edit Log: What Is It and How Does It Work?',
+      description: 'Learn what TallyPrime Edit Log is, how it tracks changes in accounting records, its key features, benefits, and how businesses can use it.',
+      image: 'blogs-image/tallyprime-edit-log-how-it-works.png',
+      category: 'Tally & Finance',
+      date: 'November 26, 2026',
+      readTime: '8 min read',
+      url: '/tallyprime-edit-log-how-it-works/'
+    },
+    {
+      title: 'TallyPrime Data Security: Backup, Access Control and Edit Log',
+      description: 'Learn how to secure TallyPrime data using backups, user access control, and Edit Log. Follow these practical tips to protect your accounting records.',
+      image: 'blogs-image/tallyprime-data-security-guzide.png',
+      category: 'Tally & Finance',
+      date: 'November 26, 2026',
+      readTime: '9 min read',
+      url: '/tallyprime-data-security-backup-access-control-edit-log/'
+    },
   ];
 
   // =========================================================

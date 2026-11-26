@@ -1,0 +1,977 @@
+<!-- =========================================================
+  RLT EDZARO | HOW TO RECORD GST SALES ENTRIES IN TALLYPRIME
+  Angular component template
+========================================================= -->
+<div class="ledger-blog-page" id="top">
+    <!-- HERO -->
+    <section class="article-hero" aria-labelledby="article-title">
+        <div class="container">
+            <div class="article-hero-content">
+                <button type="button" class="back-to-blog" (click)="goToBlogs()">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    Back to Blog
+                </button>
+
+                <div class="article-category">
+                    <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
+                    Tally &amp; Finance
+                </div>
+
+                <h1 id="article-title">How to Record <span>GST Sales Entries</span> in TallyPrime</h1>
+                <p class="article-intro">
+                    Learn how to record GST sales in TallyPrime, understand intra-state and inter-state tax treatment,
+                    calculate CGST, SGST and IGST, create sales invoices, and review practical accounting entries.
+                </p>
+
+                <div class="article-meta" aria-label="Article information">
+                    <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 12–15 min read</span>
+                    <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Beginner guide</span>
+                    <span><i class="fa-solid fa-receipt" aria-hidden="true"></i> GST sales accounting</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLE BODY -->
+    <section class="article-section">
+        <div class="container article-layout">
+            <article class="article-content">
+                <!-- QUICK ANSWER -->
+                <section class="quick-answer" id="quick-answer">
+                    <div class="quick-answer-label"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick Answer
+                    </div>
+                    <h2>How do you record a GST sales entry in TallyPrime?</h2>
+                    <p>
+                        Open the company, verify that GST is enabled, and check the customer, sales ledger, stock item
+                        or service
+                        configuration. Open <strong>Vouchers</strong>, select the <strong>Sales</strong> voucher using
+                        <strong>F8</strong>,
+                        enter the customer and sales details, verify the taxable value and applicable CGST/SGST or IGST
+                        calculation,
+                        review the invoice, and save the voucher.
+                    </p>
+                    <div class="quick-answer-footer">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        The correct GST treatment depends on the nature of supply, place of supply, classification and
+                        applicable GST rules. The examples below use illustrative rates only.
+                    </div>
+                </section>
+
+                <!-- 01 INTRODUCTION -->
+                <section class="article-block" id="introduction">
+                    <div class="section-number">01 / GETTING STARTED</div>
+                    <h2>How to Record GST Sales Entries in TallyPrime</h2>
+                    <p>
+                        Recording GST sales entries in TallyPrime is an essential skill for accounting students,
+                        business owners,
+                        and aspiring accountants. Businesses need to record sales transactions accurately, calculate the
+                        applicable
+                        Goods and Services Tax (GST), generate invoices, and maintain proper accounting records.
+                    </p>
+                    <p>
+                        TallyPrime simplifies sales accounting by helping users record transactions, calculate GST based
+                        on configured
+                        tax details, generate sales invoices, and review relevant GST reports.
+                    </p>
+                    <p>
+                        This guide explains how to record GST sales entries, understand the difference between CGST,
+                        SGST and IGST,
+                        explore practical examples, and avoid common accounting mistakes.
+                    </p>
+                    <div class="quote-box">
+                        <span class="quote-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                        <strong>A correct GST sales entry records the sales value and the applicable tax liability,
+                            while reflecting whether the customer has paid immediately or will pay later.</strong>
+                    </div>
+                </section>
+
+                <!-- 02 WHAT IS GST SALES -->
+                <section class="article-block" id="what-is-gst-sales-entry">
+                    <div class="section-number">02 / UNDERSTAND THE BASICS</div>
+                    <h2>What Is a GST Sales Entry in TallyPrime?</h2>
+                    <p>
+                        A GST sales entry records the sale of goods or services along with the applicable GST details.
+                        When a business
+                        makes a taxable sale, it generally records the sales value and the corresponding GST liability.
+                        The entry may
+                        also record the amount receivable from the customer, depending on whether the sale is made on
+                        credit or for
+                        immediate payment.
+                    </p>
+                    <div class="example-card">
+                        <div class="example-heading">
+                            <span class="example-number">₹</span>
+                            <div><span class="example-kicker">ILLUSTRATIVE CALCULATION</span>
+                                <h3>Sale of goods worth ₹10,000</h3>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="article-table compact-table">
+                                <thead>
+                                    <tr>
+                                        <th>Particulars</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Sales value</td>
+                                        <td>₹10,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>GST at 18%</td>
+                                        <td>₹1,800</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total invoice amount</strong></td>
+                                        <td><strong>₹11,800</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="example-note">The applicable GST may be divided into CGST and SGST for an eligible
+                            intra-state supply or charged as IGST for an eligible inter-state supply. The actual
+                            treatment depends on the transaction and applicable GST rules.</p>
+                    </div>
+                </section>
+
+                <!-- 03 IMPORTANCE -->
+                <section class="article-block" id="why-gst-sales">
+                    <div class="section-number">03 / WHY ACCURACY MATTERS</div>
+                    <h2>Why Is It Important to Record GST Sales Entries Correctly?</h2>
+                    <p>Correct GST sales accounting helps businesses maintain reliable financial records and manage tax
+                        compliance.</p>
+                    <div class="steps-list">
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Accurate sales and customer balances</strong>
+                                <p>Record the sales value and the amount receivable from customers correctly.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Correct GST calculation</strong>
+                                <p>Apply the relevant tax treatment and classification to the transaction.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Proper GST invoices</strong>
+                                <p>Prepare invoices containing the relevant sales and tax particulars.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Better reconciliation</strong>
+                                <p>Review accounting records against GST return information and related records.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Reliable reporting</strong>
+                                <p>Track taxable sales and tax liabilities while reducing avoidable reporting errors.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <p>For accounting students, learning GST sales entries in TallyPrime provides practical experience
+                        with sales vouchers, tax ledgers, invoice preparation, and accounting principles.</p>
+                </section>
+
+                <!-- 04 TYPES OF GST SALES -->
+                <section class="article-block" id="gst-sales-types">
+                    <div class="section-number">04 / SALES TRANSACTION TYPES</div>
+                    <h2>Types of GST Sales Entries in TallyPrime</h2>
+                    <p>Before recording a sales transaction, identify the type of supply and the appropriate GST
+                        treatment.</p>
+                    <div class="concept-grid">
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-map-location-dot"
+                                    aria-hidden="true"></i></span><strong>Intra-State Sales</strong>
+                            <p>For an eligible taxable intra-state supply, GST is generally divided into CGST and SGST,
+                                or CGST and UTGST where applicable.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-globe"
+                                    aria-hidden="true"></i></span><strong>Inter-State Sales</strong>
+                            <p>For an eligible taxable inter-state supply, IGST generally applies, subject to the
+                                relevant GST rules.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-money-bill-wave"
+                                    aria-hidden="true"></i></span><strong>Cash Sales</strong>
+                            <p>Records a sale where payment is received immediately through cash or another appropriate
+                                payment method.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-file-invoice"
+                                    aria-hidden="true"></i></span><strong>Credit Sales</strong>
+                            <p>Records a sale where the customer will pay later. The customer ledger generally reflects
+                                the amount receivable.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-rotate-left"
+                                    aria-hidden="true"></i></span><strong>Sales Returns</strong>
+                            <p>Records goods returned by a customer or another eligible sales adjustment through the
+                                appropriate credit note or sales-return workflow.</p>
+                        </div>
+                    </div>
+                    <div class="warning-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <p>The tax treatment is not determined by the customer name or address alone. Consider the
+                            supplier's location, place of supply, nature of supply, registration details and applicable
+                            GST rules.</p>
+                    </div>
+                </section>
+
+                <!-- 05 PREREQUISITES -->
+                <section class="article-block" id="prerequisites">
+                    <div class="section-number">05 / BEFORE YOU START</div>
+                    <h2>Prerequisites Before Recording GST Sales Entries in TallyPrime</h2>
+                    <p>Verify the following configuration before entering a GST sales transaction.</p>
+                    <div class="practice-checklist">
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> GST is enabled in the
+                            company, where applicable.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Company state and
+                            registration details are correct.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Customer ledger and GSTIN
+                            details are verified, where applicable.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Sales ledger has the relevant
+                            GST configuration.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Stock items or service
+                            ledgers have correct classifications.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Applicable HSN/SAC and GST
+                            rates have been checked.</label>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-number">01</span>
+                            <div class="timeline-content"><span class="timeline-label">COMPANY SETUP</span>
+                                <h3>Enable GST in Your Company</h3>
+                                <p>Open the relevant company, access its features or statutory and taxation settings,
+                                    enable GST where required, enter applicable registration details, and verify the
+                                    company's state and registration type.</p>
+                                <p>For more detail, read <a routerLink="/how-to-enable-gst-in-tallyprime">How to Enable
+                                        GST in TallyPrime</a>.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">02</span>
+                            <div class="timeline-content"><span class="timeline-label">PARTY MASTER</span>
+                                <h3>Create or Verify the Customer Ledger</h3>
+                                <p>Open ledger creation, enter the customer's name, and select <strong>Sundry
+                                        Debtors</strong> for a typical credit customer. Enter the relevant address,
+                                    state, GSTIN where applicable, registration type, and taxation details.</p>
+                                <p>For cash sales or other transaction types, the customer-ledger setup may differ.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">03</span>
+                            <div class="timeline-content"><span class="timeline-label">SALES ACCOUNT</span>
+                                <h3>Create or Verify the Sales Ledger</h3>
+                                <p>Create a ledger such as <strong>Local Sales</strong> or <strong>Interstate
+                                        Sales</strong>, select the appropriate sales group, and configure GST
+                                    applicability and tax classification according to the nature of the goods or
+                                    services supplied.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">04</span>
+                            <div class="timeline-content"><span class="timeline-label">ITEM OR SERVICE MASTER</span>
+                                <h3>Create Stock Items or Service Ledgers</h3>
+                                <p>For goods, verify the stock item description, unit of measurement, classification and
+                                    applicable GST details. For services, configure the appropriate service or
+                                    accounting ledger and relevant tax details. Check the applicable HSN or SAC
+                                    classification and GST rate.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span>GST setup at
+                            company level is only one part of the process. Review the customer, sales ledger, stock item
+                            or service details before recording the invoice. You can also read <a
+                                routerLink="/create-gst-ledgers-in-tallyprime">How to Create GST Ledgers in
+                                TallyPrime</a>.</span></div>
+                </section>
+
+                <!-- 06 SALES VOUCHER STEPS -->
+                <section class="article-block" id="record-gst-sales">
+                    <div class="section-number">06 / SALES VOUCHER WORKFLOW</div>
+                    <h2>How to Record GST Sales Entries in TallyPrime: Step-by-Step</h2>
+                    <p>Let us understand the process with an example of a business selling taxable goods worth ₹10,000
+                        to a customer. The example assumes an eligible intra-state supply subject to an illustrative GST
+                        rate of 18%.</p>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-number">01</span>
+                            <div class="timeline-content"><span class="timeline-label">OPEN VOUCHER</span>
+                                <h3>Open the Sales Voucher</h3>
+                                <ul>
+                                    <li>Open TallyPrime and select the required company.</li>
+                                    <li>Navigate to <strong>Vouchers</strong>.</li>
+                                    <li>Select the <strong>Sales</strong> voucher.</li>
+                                    <li>Choose the appropriate invoice entry mode.</li>
+                                </ul>
+                                <p>The shortcut key commonly used to select a Sales voucher is <strong>F8</strong>.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">02</span>
+                            <div class="timeline-content"><span class="timeline-label">PARTY DETAILS</span>
+                                <h3>Enter the Customer Details</h3>
+                                <p>Select the customer ledger and verify the customer's name, address, GSTIN where
+                                    applicable, and other relevant information. For a credit sale, select the customer
+                                    ledger under Sundry Debtors. For a cash sale, use the appropriate cash or payment
+                                    ledger based on the transaction and voucher configuration.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">03</span>
+                            <div class="timeline-content"><span class="timeline-label">SALES VALUE</span>
+                                <h3>Select the Sales Ledger or Stock Item</h3>
+                                <p>For an item-based invoice, select the stock item and enter the quantity and rate. For
+                                    an accounting invoice, select the relevant sales ledger and enter the taxable
+                                    amount. Check that the taxable value is correct before proceeding.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">04</span>
+                            <div class="timeline-content"><span class="timeline-label">TAX CALCULATION</span>
+                                <h3>Apply and Verify the Applicable GST</h3>
+                                <p>TallyPrime calculates GST based on the configured company, ledger, item and
+                                    transaction details. For the illustrative intra-state example, the tax breakdown is:
+                                </p>
+                                <div class="table-responsive">
+                                    <table class="article-table compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Particulars</th>
+                                                <th>Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Taxable sales value</td>
+                                                <td>₹10,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td>CGST at 9%</td>
+                                                <td>₹900</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SGST at 9%</td>
+                                                <td>₹900</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total GST</td>
+                                                <td>₹1,800</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Invoice total</strong></td>
+                                                <td><strong>₹11,800</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>Verify that the transaction is correctly classified as an intra-state supply before
+                                    accepting the CGST and SGST calculation. For an eligible inter-state supply at the
+                                    same illustrative total GST rate, IGST would generally be ₹1,800 instead.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">05</span>
+                            <div class="timeline-content"><span class="timeline-label">INVOICE REVIEW</span>
+                                <h3>Verify the Invoice Details</h3>
+                                <ul>
+                                    <li>Customer details and GSTIN, where applicable.</li>
+                                    <li>Invoice number and date.</li>
+                                    <li>Product or service description.</li>
+                                    <li>HSN or SAC details, where required.</li>
+                                    <li>Quantity, rate and taxable value.</li>
+                                    <li>Applicable GST rate and tax split.</li>
+                                    <li>Total invoice amount.</li>
+                                </ul>
+                                <p>Correct any errors before accepting the voucher.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">06</span>
+                            <div class="timeline-content"><span class="timeline-label">SAVE VOUCHER</span>
+                                <h3>Save the Sales Voucher</h3>
+                                <p>After verifying all details, save the voucher. TallyPrime records the transaction in
+                                    the company's books and updates the relevant sales and tax records according to the
+                                    configured accounting workflow.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">07</span>
+                            <div class="timeline-content"><span class="timeline-label">INVOICE OUTPUT</span>
+                                <h3>Print or Share the GST Invoice</h3>
+                                <p>Open the saved voucher and use the available invoice preview, printing or export
+                                    options. Review the final invoice before sharing it with the customer. Ensure the
+                                    relevant GST particulars appear correctly and the invoice total matches the saved
+                                    transaction.</p>
+                                <p>For invoice layout details, see <a
+                                        routerLink="/tallyprime-gst-invoice-format">TallyPrime GST Invoice Format:
+                                        Complete Guide</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>TallyPrime's
+                            tax calculation depends on the company, party, item or service, ledger and transaction
+                            details. Always review the tax analysis before saving the voucher. For more on voucher
+                            selection, read <a routerLink="/tallyprime-voucher-types-explained-with-examples">TallyPrime
+                                Voucher Types Explained</a>.</span></div>
+                </section>
+
+                <!-- 07 PRACTICAL ENTRIES -->
+                <section class="article-block" id="practical-gst-entries">
+                    <div class="section-number">07 / ACCOUNTING EXAMPLES</div>
+                    <h2>Practical Accounting Entries for GST Sales</h2>
+                    <p>Understanding the underlying accounting entry is important for anyone learning TallyPrime. The
+                        following entries are simplified illustrations of the accounting impact.</p>
+
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">01</span>
+                            <div><span class="example-kicker">CREDIT SALES</span>
+                                <h3>GST Credit Sales Entry</h3>
+                            </div>
+                        </div>
+                        <p><strong>Transaction:</strong> ABC Traders sells goods worth ₹10,000 to XYZ Enterprises on
+                            credit. Assume an eligible intra-state supply at an illustrative GST rate of 18%.</p>
+                        <div class="table-responsive">
+                            <table class="article-table">
+                                <thead>
+                                    <tr>
+                                        <th>Account</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>XYZ Enterprises A/c</td>
+                                        <td>₹11,800</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sales A/c</td>
+                                        <td>—</td>
+                                        <td>₹10,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Output CGST A/c</td>
+                                        <td>—</td>
+                                        <td>₹900</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Output SGST A/c</td>
+                                        <td>—</td>
+                                        <td>₹900</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total</strong></td>
+                                        <td><strong>₹11,800</strong></td>
+                                        <td><strong>₹11,800</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="entry-box"><span class="entry-title">WHY THESE ACCOUNTS ARE USED</span>
+                            <div class="entry-row"><span>Customer ledger</span><strong>Debited because the customer owes
+                                    ₹11,800.</strong></div>
+                            <div class="entry-row"><span>Sales account</span><strong>Credited by ₹10,000.</strong></div>
+                            <div class="entry-row"><span>Output CGST and SGST</span><strong>Credited by ₹900
+                                    each.</strong></div>
+                        </div>
+                        <p class="example-note">This is a simplified accounting illustration. TallyPrime may calculate
+                            and post tax through the configured GST voucher workflow rather than requiring users to
+                            select each tax ledger manually.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">02</span>
+                            <div><span class="example-kicker">CASH SALES</span>
+                                <h3>GST Cash Sales Entry</h3>
+                            </div>
+                        </div>
+                        <p><strong>Transaction:</strong> A business sells goods worth ₹5,000 and receives immediate
+                            payment. Assume an eligible intra-state supply at an illustrative GST rate of 18%.</p>
+                        <div class="table-responsive">
+                            <table class="article-table compact-table">
+                                <thead>
+                                    <tr>
+                                        <th>Particulars</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Sales value</td>
+                                        <td>₹5,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CGST at 9%</td>
+                                        <td>₹450</td>
+                                    </tr>
+                                    <tr>
+                                        <td>SGST at 9%</td>
+                                        <td>₹450</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total received</strong></td>
+                                        <td><strong>₹5,900</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="article-table">
+                                <thead>
+                                    <tr>
+                                        <th>Account</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cash A/c</td>
+                                        <td>₹5,900</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sales A/c</td>
+                                        <td>—</td>
+                                        <td>₹5,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Output CGST A/c</td>
+                                        <td>—</td>
+                                        <td>₹450</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Output SGST A/c</td>
+                                        <td>—</td>
+                                        <td>₹450</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total</strong></td>
+                                        <td><strong>₹5,900</strong></td>
+                                        <td><strong>₹5,900</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="example-note">Use the appropriate cash, bank or payment ledger based on how the
+                            customer actually pays.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">03</span>
+                            <div><span class="example-kicker">INTER-STATE SALES</span>
+                                <h3>GST Interstate Sales Entry</h3>
+                            </div>
+                        </div>
+                        <p><strong>Transaction:</strong> A business in Tamil Nadu sells taxable goods worth ₹20,000 to a
+                            customer in Karnataka. Assume the transaction qualifies as an inter-state supply at an
+                            illustrative IGST rate of 18%.</p>
+                        <div class="table-responsive">
+                            <table class="article-table compact-table">
+                                <thead>
+                                    <tr>
+                                        <th>Particulars</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Sales value</td>
+                                        <td>₹20,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>IGST at 18%</td>
+                                        <td>₹3,600</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Invoice total</strong></td>
+                                        <td><strong>₹23,600</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="article-table">
+                                <thead>
+                                    <tr>
+                                        <th>Account</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Customer A/c</td>
+                                        <td>₹23,600</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sales A/c</td>
+                                        <td>—</td>
+                                        <td>₹20,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Output IGST A/c</td>
+                                        <td>—</td>
+                                        <td>₹3,600</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total</strong></td>
+                                        <td><strong>₹23,600</strong></td>
+                                        <td><strong>₹23,600</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="warning-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <p>Confirm the applicable place-of-supply rules and tax classification before using this
+                                treatment for an actual transaction. Do not decide tax type based only on the customer's
+                                name or address.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 08 VERIFY REPORTS -->
+                <section class="article-block" id="check-gst-sales-entries">
+                    <div class="section-number">08 / CHECK YOUR ENTRIES</div>
+                    <h2>How to Check GST Sales Entries in TallyPrime</h2>
+                    <p>After recording sales, review the relevant reports to ensure that the transactions have been
+                        recorded correctly.</p>
+                    <div class="steps-list">
+                        <div class="step-summary"><span>01</span>
+                            <div><strong>Review the Sales Register</strong>
+                                <p>Check transactions for the relevant period. Verify invoice numbers, dates, customer
+                                    details and taxable values.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>02</span>
+                            <div><strong>Review GST Reports</strong>
+                                <p>Open the GST reports available in your TallyPrime version and verify taxable sales
+                                    values, tax amounts and transaction classifications.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>03</span>
+                            <div><strong>Check the Relevant Ledgers</strong>
+                                <p>Review the sales ledger and applicable output tax ledgers to confirm that entries are
+                                    recorded correctly.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>04</span>
+                            <div><strong>Reconcile GST Records</strong>
+                                <p>Compare accounting records with relevant GST return information and other required
+                                    records. Resolve discrepancies before filing the applicable GST return.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p>For an overall accounting balance review, see <a
+                            routerLink="/generate-trial-balance-in-tallyprime">How to Generate a Trial Balance in
+                            TallyPrime</a>.</p>
+                </section>
+
+                <!-- 09 COMMON MISTAKES -->
+                <section class="article-block" id="common-mistakes">
+                    <div class="section-number">09 / AVOID ERRORS</div>
+                    <h2>Common Mistakes to Avoid When Recording GST Sales Entries</h2>
+                    <div class="mistake-list">
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-percent"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>1. Selecting the Wrong GST Rate</h3>
+                                <p>An incorrect GST rate may result in an incorrect invoice total and tax liability.
+                                    <strong>Solution:</strong> Verify the classification and applicable rate for the
+                                    goods or services before recording the sale.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-map-location-dot"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>2. Applying CGST and SGST Instead of IGST</h3>
+                                <p>Selecting the wrong tax type can lead to incorrect GST accounting.
+                                    <strong>Solution:</strong> Verify the supplier's location, place of supply and
+                                    applicable GST rules before saving the transaction.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-user"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>3. Entering Incorrect Customer Details</h3>
+                                <p>Incorrect GSTIN or state information can affect invoice accuracy and tax
+                                    classification. <strong>Solution:</strong> Maintain accurate customer ledgers and
+                                    verify details before recording sales.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-copy"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>4. Recording GST Twice</h3>
+                                <p>Manually adding tax entries when TallyPrime has already calculated them may duplicate
+                                    the GST amount. <strong>Solution:</strong> Review the voucher and GST reports before
+                                    making manual adjustments.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-barcode"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>5. Using an Incorrect HSN or SAC Classification</h3>
+                                <p>Incorrect classification may affect the applicable rate and invoice particulars.
+                                    <strong>Solution:</strong> Verify the appropriate HSN or SAC details and current GST
+                                    requirements.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-file-circle-check"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>6. Forgetting to Verify the Invoice</h3>
+                                <p>An incorrect invoice may cause accounting or reconciliation issues.
+                                    <strong>Solution:</strong> Preview the invoice before printing or sharing it.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10 FAQS -->
+                <section class="article-block faq-section" id="faqs">
+                    <div class="section-number">10 / FREQUENTLY ASKED QUESTIONS</div>
+                    <h2>Frequently Asked Questions About GST Sales Entries in TallyPrime</h2>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>1. How do I record GST sales entries in TallyPrime?</summary>
+                            <p>Enable GST, configure the customer and sales ledgers, open a Sales voucher, enter the
+                                transaction details, verify the GST calculation, save the voucher, and review the
+                                relevant reports.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>2. What is the shortcut key for a sales voucher in TallyPrime?</summary>
+                            <p>F8 is commonly used to select the Sales voucher in TallyPrime. The available shortcut
+                                behaviour may depend on your current screen and software version.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>3. How do I calculate GST on sales in TallyPrime?</summary>
+                            <p>GST is calculated on the applicable taxable value using the relevant GST rate. For
+                                example, ₹10,000 at an illustrative rate of 18% results in ₹1,800 GST. TallyPrime can
+                                calculate the tax when the transaction and GST configuration are correct.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>4. What is the difference between CGST, SGST, and IGST?</summary>
+                            <p>CGST and SGST generally apply to eligible intra-state supplies, while IGST generally
+                                applies to eligible inter-state supplies. The correct treatment depends on the
+                                applicable GST and place-of-supply rules.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>5. How do I record credit sales with GST in TallyPrime?</summary>
+                            <p>Select the customer ledger, enter the sales value and applicable GST details, verify the
+                                invoice total, and save the Sales voucher. The customer account is generally debited for
+                                the total invoice value, while sales and applicable output GST are credited.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>6. How do I record cash sales with GST in TallyPrime?</summary>
+                            <p>Record the sales transaction through the appropriate Sales voucher workflow, using the
+                                relevant cash or payment ledger. Verify the taxable value, applicable GST, and total
+                                amount received before saving.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>7. Can TallyPrime automatically calculate GST on sales?</summary>
+                            <p>Yes. TallyPrime can calculate GST based on the configured company, ledger, item, and
+                                transaction details. Incorrect or incomplete configuration can lead to incorrect
+                                calculations.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>8. How can I check GST sales entries in TallyPrime?</summary>
+                            <p>Review the Sales Register, relevant GST reports, sales ledger, and output tax ledgers.
+                                Reconcile the records with the relevant GST return information before filing.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>9. Can beginners learn GST sales accounting in TallyPrime?</summary>
+                            <p>Yes. Beginners can practise sales vouchers, customer-ledger creation, GST calculations,
+                                invoice generation, and report verification in a properly configured practice company.
+                            </p>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- 11 CONCLUSION -->
+                <section class="article-block final-thoughts" id="conclusion">
+                    <div class="section-number">11 / FINAL THOUGHTS</div>
+                    <h2>Record GST Sales Entries Correctly in TallyPrime</h2>
+                    <p>Recording GST sales entries in TallyPrime is an important practical accounting skill. By
+                        configuring GST correctly, selecting the appropriate customer and sales ledgers, entering the
+                        sales details, verifying the applicable tax, and checking the relevant reports, users can
+                        maintain accurate sales records.</p>
+                    <p>For accounting students and aspiring accountants, practising intra-state sales, inter-state
+                        sales, cash sales and credit sales provides a strong foundation in GST accounting.</p>
+                    <div class="skill-combination"><span>GST Setup</span><i class="fa-solid fa-plus"
+                            aria-hidden="true"></i><span>Sales Voucher</span><i class="fa-solid fa-plus"
+                            aria-hidden="true"></i><span>Tax Calculation</span><i class="fa-solid fa-plus"
+                            aria-hidden="true"></i><span>GST Reports</span></div>
+                </section>
+
+                <!-- 12 RELATED ARTICLES -->
+                <section class="article-block related-articles-section" id="related-articles">
+                    <div class="section-number">12 / KEEP LEARNING</div>
+                    <h2>Related Articles to Build Your TallyPrime GST Skills</h2>
+                    <p>Continue learning with these practical guides on GST configuration, invoices, vouchers and
+                        accounting reports.</p>
+                    <div class="related-articles-grid">
+                        <a class="related-article-card" routerLink="/how-to-enable-gst-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-toggle-on"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">GST SETUP</span>
+                            <h3>How to Enable GST in TallyPrime</h3>
+                            <p>Configure company-level GST settings and enter the relevant registration details before
+                                recording GST transactions.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/create-gst-ledgers-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-book"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">GST LEDGERS</span>
+                            <h3>How to Create GST Ledgers in TallyPrime</h3>
+                            <p>Learn how to configure CGST, SGST, UTGST, IGST and other applicable GST tax ledgers.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/tallyprime-gst-invoice-format">
+                            <span class="related-article-icon"><i class="fa-solid fa-file-invoice"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">GST INVOICING</span>
+                            <h3>TallyPrime GST Invoice Format: Complete Guide</h3>
+                            <p>Review GST invoice details and understand the information displayed on a sales invoice.
+                            </p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/tallyprime-voucher-types-explained-with-examples">
+                            <span class="related-article-icon"><i class="fa-solid fa-receipt"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">VOUCHER GUIDE</span>
+                            <h3>TallyPrime Voucher Types Explained</h3>
+                            <p>Understand sales, purchase, payment, receipt and other voucher types used in accounting.
+                            </p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card"
+                            routerLink="/how-to-record-reverse-charge-entries-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-arrows-rotate"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">GST ACCOUNTING</span>
+                            <h3>How to Record Reverse Charge Entries in TallyPrime</h3>
+                            <p>Explore another important GST accounting workflow and related voucher entries.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/generate-trial-balance-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-scale-balanced"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">ACCOUNTING REPORTS</span>
+                            <h3>How to Generate a Trial Balance in TallyPrime</h3>
+                            <p>Review ledger balances and understand how accounting entries affect financial reports.
+                            </p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- CTA -->
+                <section class="training-cta" id="rlt-edzaro-training">
+                    <div class="training-cta-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+                    <div class="training-cta-content">
+                        <span>Learn with RLT Edzaro</span>
+                        <h2>Build Your Practical GST and TallyPrime Skills</h2>
+                        <p>Explore Tally training to strengthen your understanding of GST configuration, sales vouchers,
+                            invoicing, tax calculations and accounting reports.</p>
+                        <a class="training-button" href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                            target="_blank" rel="noopener noreferrer">Explore Tally Training <i
+                                class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </section>
+
+                <div class="article-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <p><strong>Accounting and GST note:</strong> The tax rates and entries in this article are
+                        illustrative. Verify the applicable GST rate, classification, place-of-supply treatment and
+                        transaction details before using entries in actual accounts. TallyPrime's tax calculation
+                        depends on correct company, party, ledger, item or service and voucher configuration.</p>
+                </div>
+                <button type="button" class="back-to-top" (click)="scrollToTop($event)"><i class="fa-solid fa-arrow-up"
+                        aria-hidden="true"></i> Back to top</button>
+            </article>
+
+            <!-- SIDEBAR -->
+            <aside class="article-sidebar" aria-label="Article navigation and related information">
+                <div class="sidebar-card">
+                    <div class="sidebar-heading">
+                        <div class="sidebar-heading-icon"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></div>
+                        <div><span>IN THIS ARTICLE</span>
+                            <h3>Contents</h3>
+                        </div>
+                    </div>
+                    <nav class="article-toc" aria-label="Table of contents">
+                        <a href="#introduction"
+                            (click)="scrollToSection($event, 'introduction')"><span>01</span><strong>Introduction</strong></a>
+                        <a href="#what-is-gst-sales-entry"
+                            (click)="scrollToSection($event, 'what-is-gst-sales-entry')"><span>02</span><strong>What Is
+                                a GST Sales Entry?</strong></a>
+                        <a href="#why-gst-sales"
+                            (click)="scrollToSection($event, 'why-gst-sales')"><span>03</span><strong>Why Accurate
+                                Entries Matter</strong></a>
+                        <a href="#gst-sales-types"
+                            (click)="scrollToSection($event, 'gst-sales-types')"><span>04</span><strong>Types of GST
+                                Sales</strong></a>
+                        <a href="#prerequisites"
+                            (click)="scrollToSection($event, 'prerequisites')"><span>05</span><strong>Prerequisites</strong></a>
+                        <a href="#record-gst-sales"
+                            (click)="scrollToSection($event, 'record-gst-sales')"><span>06</span><strong>Step-by-Step
+                                Sales Entry</strong></a>
+                        <a href="#practical-gst-entries"
+                            (click)="scrollToSection($event, 'practical-gst-entries')"><span>07</span><strong>Practical
+                                Accounting Entries</strong></a>
+                        <a href="#check-gst-sales-entries"
+                            (click)="scrollToSection($event, 'check-gst-sales-entries')"><span>08</span><strong>Check
+                                GST Sales Entries</strong></a>
+                        <a href="#common-mistakes"
+                            (click)="scrollToSection($event, 'common-mistakes')"><span>09</span><strong>Common
+                                Mistakes</strong></a>
+                        <a href="#faqs"
+                            (click)="scrollToSection($event, 'faqs')"><span>10</span><strong>FAQs</strong></a>
+                        <a href="#conclusion"
+                            (click)="scrollToSection($event, 'conclusion')"><span>11</span><strong>Conclusion</strong></a>
+                        <a href="#related-articles"
+                            (click)="scrollToSection($event, 'related-articles')"><span>12</span><strong>Related
+                                Articles</strong></a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-card article-info-card">
+                    <span class="sidebar-label">ARTICLE DETAILS</span>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-regular fa-clock"
+                                aria-hidden="true"></i></span>
+                        <div><small>Reading time</small><strong>12–15 minutes</strong></div>
+                    </div>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-solid fa-user-graduate"
+                                aria-hidden="true"></i></span>
+                        <div><small>Level</small><strong>Beginner-friendly</strong></div>
+                    </div>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-solid fa-book-open"
+                                aria-hidden="true"></i></span>
+                        <div><small>Topic</small><strong>GST sales accounting</strong></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card sidebar-course">
+                    <div class="sidebar-course-icon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></div>
+                    <span class="course-label">TALLY ESSENTIAL</span>
+                    <h3>Build Skills With Tally Essential</h3>
+                    <p>Explore essential accounting and TallyPrime skills through structured learning and practical
+                        examples.</p>
+                    <div class="course-points">
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> GST accounting</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> Sales invoicing</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> Voucher entry</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> GST reports</div>
+                    </div>
+                    <a class="sidebar-button" href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                        target="_blank" rel="noopener noreferrer">Explore Tally Training <i
+                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="sidebar-card related-topics">
+                    <span class="sidebar-label">RELATED TOPICS</span>
+                    <div class="topic-tags"><span>TallyPrime</span><span>GST</span><span>Sales
+                            Voucher</span><span>CGST</span><span>SGST</span><span>IGST</span><span>Invoices</span></div>
+                </div>
+                <button type="button" class="sidebar-back" (click)="goToBlogs()"><i class="fa-solid fa-arrow-left"
+                        aria-hidden="true"></i> Back to all blogs</button>
+            </aside>
+        </div>
+    </section>
+</div>
