@@ -925,7 +925,7 @@ export class BlogsComponent {
     {
       title: 'TallyPrime Data Security: Backup, Access Control and Edit Log',
       description: 'Learn how to secure TallyPrime data using backups, user access control, and Edit Log. Follow these practical tips to protect your accounting records.',
-      image: 'blogs-image/tallyprime-data-security-guzide.png',
+      image: 'blogs-image/tallyprime-data-security-guide.png',
       category: 'Tally & Finance',
       date: 'November 26, 2026',
       readTime: '9 min read',
