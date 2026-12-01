@@ -145,6 +145,8 @@ import { HowToSplitCompanyDataInTallyprime } from './blogs/how-to-split-company-
 import { HowToUseTallyprimeRemoteAccess } from './blogs/how-to-use-tallyprime-remote-access/how-to-use-tallyprime-remote-access';
 import { TallyprimeEditLogHowItWorks } from './blogs/tallyprime-edit-log-how-it-works/tallyprime-edit-log-how-it-works';
 import { TallyprimeDataSecurityBackupAccessControlEditLog } from './blogs/tallyprime-data-security-backup-access-control-edit-log/tallyprime-data-security-backup-access-control-edit-log';
+import { SamplePage } from './page/sample-page/sample-page';
+import { SamplePage2 } from './page/sample-page-2/sample-page-2';
 
 
 export const routes: Routes = [
@@ -206,7 +208,7 @@ export const routes: Routes = [
   { path: 'tally-course-in-cuddalore', component: TallyCuddaloreComponent },
   { path: 'tally-course-in-erode', component: TallyErodeComponent },
   { path: 'tally-course-in-namakkal', component: TallyNammakalComponent },
-  { path: 'tally-course-in-pondicherry', component: TallyPondyComponent },
+  { path: 'tally-course-in-puducherry', component: TallyPondyComponent },
   { path: 'tally-course-in-salem', component: TallySalemComponent },
   { path: 'tally-course-in-vellore', component: TallyVelloreComponent },
 
@@ -315,7 +317,7 @@ export const routes: Routes = [
   { path: 'how-to-use-tallyprime-remote-access', component: HowToUseTallyprimeRemoteAccess },
   { path: 'tallyprime-edit-log-how-it-works', component: TallyprimeEditLogHowItWorks },
   { path: 'tallyprime-data-security-backup-access-control-edit-log', component: TallyprimeDataSecurityBackupAccessControlEditLog },
-
+  
 
 
   //Emerging Technologies
@@ -329,7 +331,10 @@ export const routes: Routes = [
 
   //landing pages
   { path: 'tally-landing-page', component: TallyLandingPage },
+  { path: 'sample-page', component: SamplePage },
+  { path: 'sample-page-2', component: SamplePage2 },
 
+  
   //Interships
   { path: 'internship-for-college-students-in-chennai', component: PaidInternshipsComponent },
   { path: 'courses', component: OurCourses }

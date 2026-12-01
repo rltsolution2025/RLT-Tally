@@ -1,1 +1,442 @@
-<p>tally-erode works!</p>
+<main class="er-page" id="er-top">
+
+    <!-- HERO WITH ENQUIRY FORM -->
+    <section class="er-hero" aria-labelledby="er-hero-title">
+        <div class="er-hero-grid er-container">
+            <div class="er-hero-copy">
+                <p class="er-eyebrow"><span class="er-eyebrow-line"></span> RLT EDZARO / TALLY LEARNING</p>
+                <p class="er-hero-label">ACCOUNTING SOFTWARE SKILLS, BUILT STEP BY STEP</p>
+
+                <h1 id="er-hero-title">
+                    Make sense of accounts.
+                    <span>Get comfortable with TallyPrime.</span>
+                </h1>
+
+                <p class="er-hero-description">
+                    Explore Tally training in Erode with lessons that connect accounting concepts
+                    to everyday software tasks. Learn how transactions are recorded, accounts are
+                    organised and reports are read, with a focus on understanding each step.
+                </p>
+
+                <div class="er-hero-actions">
+                    <a href="#er-learning" class="er-button er-button-primary"
+                        (click)="scrollToSection('er-learning', $event)">
+                        Explore learning topics <span aria-hidden="true">↘</span>
+                    </a>
+                    <a href="#er-certificate" class="er-inline-link"
+                        (click)="scrollToSection('er-certificate', $event)">
+                        Certificate information <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="er-hero-summary">
+                    <div class="er-summary-item">
+                        <span class="er-summary-number">01</span>
+                        <span>Understand<br>accounting basics</span>
+                    </div>
+                    <div class="er-summary-item">
+                        <span class="er-summary-number">02</span>
+                        <span>Practise<br>TallyPrime entries</span>
+                    </div>
+                    <div class="er-summary-item">
+                        <span class="er-summary-number">03</span>
+                        <span>Review<br>business reports</span>
+                    </div>
+                </div>
+
+                <div class="er-hero-note">
+                    <span class="er-note-icon" aria-hidden="true">✓</span>
+                    <p>Choose a learning level that matches your current knowledge and goals.</p>
+                </div>
+            </div>
+
+            <aside class="er-form-panel" id="er-enquiry" aria-labelledby="er-form-title">
+                <div class="er-form-top">
+                    <div>
+                        <span class="er-form-index">COURSE ENQUIRY / 01</span>
+                        <h2 id="er-form-title">Let’s find a suitable course for you.</h2>
+                    </div>
+                    <span class="er-form-symbol" aria-hidden="true">＋</span>
+                </div>
+
+                <p class="er-form-description">
+                    Leave your details and let us know what you want to learn. The team can share
+                    the available course information and answer your questions.
+                </p>
+
+                <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" novalidate>
+                    <div class="er-field-grid">
+                        <div class="er-field">
+                            <label for="er-name">Your name <span>*</span></label>
+                            <input id="er-name" type="text" formControlName="name" placeholder="Enter your name"
+                                autocomplete="name">
+                            <small class="er-error" *ngIf="fieldHasError('name')">
+                                <span *ngIf="enquiryForm.get('name')?.hasError('required')">Please enter your
+                                    name.</span>
+                                <span *ngIf="enquiryForm.get('name')?.hasError('minlength')">Enter at least 2
+                                    characters.</span>
+                            </small>
+                        </div>
+
+                        <div class="er-field">
+                            <label for="er-phone">Mobile number <span>*</span></label>
+                            <input id="er-phone" type="tel" formControlName="phone" placeholder="10-digit number"
+                                inputmode="numeric" autocomplete="tel" maxlength="10">
+                            <small class="er-error" *ngIf="fieldHasError('phone')">
+                                Enter a valid 10-digit Indian mobile number.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="er-field">
+                        <label for="er-email">Email address <span class="er-optional">(optional)</span></label>
+                        <input id="er-email" type="email" formControlName="email" placeholder="you@example.com"
+                            autocomplete="email">
+                        <small class="er-error" *ngIf="fieldHasError('email')">
+                            Enter a valid email address.
+                        </small>
+                    </div>
+
+                    <div class="er-field">
+                        <label for="er-course">Course interest <span>*</span></label>
+                        <select id="er-course" formControlName="course">
+                            <option value="">Select a course</option>
+                            <option *ngFor="let course of enquiryCourses" [value]="course">{{ course }}</option>
+                        </select>
+                        <small class="er-error" *ngIf="fieldHasError('course')">
+                            Please select a course or choose “Not sure yet”.
+                        </small>
+                    </div>
+
+                    <div class="er-field">
+                        <label for="er-message">Your question <span class="er-optional">(optional)</span></label>
+                        <textarea id="er-message" rows="3" formControlName="message"
+                            placeholder="Ask about syllabus, fees, timings or certification"></textarea>
+                    </div>
+
+                    <button class="er-button er-submit-button" type="submit" [disabled]="isSubmitting">
+                        <span>{{ isSubmitting ? 'Submitting enquiry...' : 'Request course details' }}</span>
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                    <p class="er-form-status" *ngIf="formMessage" role="status" aria-live="polite"
+                        [class.er-form-status-error]="formHasError">
+                        {{ formMessage }}
+                    </p>
+                    <p class="er-form-footnote">Your details are used only to respond to this enquiry.</p>
+                </form>
+            </aside>
+        </div>
+
+        <div class="er-hero-strip">
+            <div class="er-container er-strip-inner">
+                <span>ACCOUNTING FUNDAMENTALS</span>
+                <i></i>
+                <span>TALLYPRIME PRACTICE</span>
+                <i></i>
+                <span>GST WORKFLOWS</span>
+                <i></i>
+                <span>REPORTS & INVENTORY</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- AEO DIRECT ANSWER -->
+    <section class="er-answer-section" id="er-overview">
+        <div class="er-container er-answer-layout">
+            <div class="er-answer-marker">
+                <span class="er-section-label">01 / THE BASICS</span>
+                <span class="er-marker-line"></span>
+            </div>
+            <div class="er-answer-content">
+                <h2>What do you learn in a Tally course?</h2>
+                <p>
+                    A Tally course introduces computerised accounting using TallyPrime. Learners can
+                    study company setup, ledgers, voucher entries, sales and purchase records,
+                    GST-related workflows, inventory and financial reports. At RLT Edzaro, the
+                    topics depend on the selected programme, so it is useful to review the syllabus
+                    before enrolling.
+                </p>
+                <a href="#er-learning" class="er-text-action" (click)="scrollToSection('er-learning', $event)">
+                    View the learning areas <span aria-hidden="true">↓</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNING TOPICS -->
+    <section class="er-learning-section" id="er-learning">
+        <div class="er-container">
+            <div class="er-section-heading">
+                <div>
+                    <span class="er-section-label">02 / WHAT YOU WILL PRACTISE</span>
+                    <h2>Understand the purpose behind every entry.</h2>
+                </div>
+                <p>
+                    The topics below introduce common parts of computerised accounting.
+                    Your selected course determines which areas are included and how deeply
+                    each one is covered.
+                </p>
+            </div>
+
+            <div class="er-learning-grid">
+                <article class="er-learning-card" *ngFor="let item of learningAreas; let i = index">
+                    <div class="er-card-meta">
+                        <span class="er-card-number">0{{ i + 1 }}</span>
+                        <span class="er-card-icon" aria-hidden="true">{{ item.icon }}</span>
+                    </div>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description }}</p>
+                    <span class="er-card-category">{{ item.category }}</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRACTICE PROCESS -->
+    <section class="er-process-section">
+        <div class="er-container er-process-layout">
+            <div class="er-process-intro">
+                <span class="er-section-label er-section-label-light">03 / HOW PRACTICE CONNECTS</span>
+                <h2>Learn a task. Try it. Check the result.</h2>
+                <p>
+                    A transaction is easier to understand when you can follow it through the books.
+                    Work through a sample, check the related account and see how the report changes.
+                </p>
+                <a href="#er-enquiry" class="er-button er-button-outline"
+                    (click)="scrollToSection('er-enquiry', $event)">
+                    Ask about course options <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="er-process-list">
+                <article class="er-process-row" *ngFor="let step of practiceProcess; let i = index">
+                    <span class="er-process-index">0{{ i + 1 }}</span>
+                    <div>
+                        <h3>{{ step.title }}</h3>
+                        <p>{{ step.description }}</p>
+                    </div>
+                    <span class="er-process-arrow" aria-hidden="true">↗</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO CAN LEARN -->
+    <section class="er-audience-section">
+        <div class="er-container">
+            <div class="er-audience-heading">
+                <span class="er-section-label">04 / WHO MAY BENEFIT</span>
+                <h2>Start from where you are.</h2>
+                <p>
+                    You do not need the same background as every other learner. Choose a starting
+                    level after considering what you already know and what you want to do next.
+                </p>
+            </div>
+
+            <div class="er-audience-grid">
+                <article class="er-audience-card" *ngFor="let audience of audiences">
+                    <span class="er-audience-number">{{ audience.number }}</span>
+                    <h3>{{ audience.title }}</h3>
+                    <p>{{ audience.description }}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSE PATHS -->
+    <section class="er-courses-section" id="er-courses">
+        <div class="er-container">
+            <div class="er-section-heading">
+                <div>
+                    <span class="er-section-label">05 / COURSE PATHS</span>
+                    <h2>Pick the level that fits your next step.</h2>
+                </div>
+                <p>
+                    If you are unsure where to begin, discuss your accounting background with the
+                    course team. Confirm the latest syllabus, duration, fees and batch details.
+                </p>
+            </div>
+
+            <div class="er-course-grid">
+                <article class="er-course-card" *ngFor="let course of coursePaths; let i = index">
+                    <div class="er-course-card-top">
+                        <span class="er-course-level">{{ course.level }}</span>
+                        <span class="er-course-number">0{{ i + 1 }}</span>
+                    </div>
+                    <h3>{{ course.title }}</h3>
+                    <p>{{ course.description }}</p>
+                    <ul>
+                        <li *ngFor="let point of course.points">{{ point }}</li>
+                    </ul>
+                    <a [routerLink]="course.route" class="er-course-link">
+                        Explore course <span aria-hidden="true">↗</span>
+                    </a>
+                </article>
+            </div>
+            <p class="er-small-note">
+                Course descriptions are intended as a guide. Please confirm the programme name
+                and current availability directly with RLT Edzaro.
+            </p>
+        </div>
+    </section>
+
+    <!-- CAREER APPLICATION -->
+    <section class="er-career-section">
+        <div class="er-container er-career-layout">
+            <div>
+                <span class="er-section-label">06 / WHERE SKILLS CAN BE APPLIED</span>
+                <h2>Connect software practice with accounts work.</h2>
+            </div>
+            <div class="er-career-content">
+                <p>
+                    TallyPrime knowledge can be relevant to tasks such as recording transactions,
+                    preparing bills, maintaining stock information and reviewing accounts.
+                    Actual job responsibilities vary by employer and may require additional
+                    accounting, spreadsheet and communication skills.
+                </p>
+                <div class="er-role-tags">
+                    <span *ngFor="let role of possibleRoles">{{ role }}</span>
+                </div>
+                <small>Course completion does not guarantee employment, placement or a particular salary.</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATE -->
+    <section class="er-certificate-section" id="er-certificate">
+        <div class="er-container er-certificate-layout">
+            <div class="er-certificate-copy">
+                <span class="er-section-label">07 / CERTIFICATE INFORMATION</span>
+                <p class="er-certificate-overline">RLT EDZARO × TALLY EDUCATION</p>
+                <h2>Know the certificate route for your programme.</h2>
+                <p>
+                    RLT Edzaro is an authorised partner of Tally Education. The certificate linked
+                    to a programme, its issuing organisation and the eligibility requirements may
+                    depend on the course selected. Before enrolling, ask the team to explain the
+                    certificate name, assessment process and completion criteria applicable to you.
+                </p>
+
+                <ul class="er-certificate-list">
+                    <li *ngFor="let detail of certificateDetails">
+                        <span aria-hidden="true">✓</span>
+                        <span>{{ detail }}</span>
+                    </li>
+                </ul>
+
+                <a href="#er-enquiry" class="er-button er-button-primary"
+                    (click)="scrollToSection('er-enquiry', $event)">
+                    Enquire about certification <span aria-hidden="true">↗</span>
+                </a>
+                <p class="er-certificate-caption">
+                    The displayed document is a partner-certificate reference image. It is not a
+                    learner completion certificate.
+                </p>
+            </div>
+
+            <div class="er-certificate-preview">
+                <div class="er-certificate-sheet">
+                    <div class="er-sheet-top">
+                        <span>RLT EDZARO</span>
+                        <span>PARTNER DOCUMENT</span>
+                    </div>
+                    <img *ngIf="showCertificateImage" [src]="certificateImage"
+                        alt="Tally Education authorised partner certificate reference for RLT Edzaro" loading="lazy"
+                        (error)="onCertificateImageError()">
+                    <div class="er-certificate-placeholder" *ngIf="!showCertificateImage">
+                        <span aria-hidden="true">✳</span>
+                        <strong>Certificate image not available</strong>
+                        <p>Update the certificate image path in the component TypeScript file.</p>
+                    </div>
+                    <div class="er-sheet-bottom">
+                        <span>REFERENCE IMAGE</span>
+                        <span>PROGRAMME DETAILS APPLY</span>
+                    </div>
+                </div>
+                <span class="er-certificate-backdrop" aria-hidden="true"></span>
+            </div>
+        </div>
+    </section>
+
+<!-- PRACTICAL ACCOUNTING SKILLS SECTION -->
+<section class="er-local-section">
+    <div class="er-container er-local-layout">
+
+        <div class="er-local-visual" aria-hidden="true">
+            <span class="er-local-index">LEARN / PRACTISE / MASTER</span>
+            <strong>TALLYPRIME</strong>
+            <span class="er-local-line"></span>
+            <small>FROM ENTRIES TO FINANCIAL REPORTS</small>
+        </div>
+
+        <div class="er-local-copy">
+            <span class="er-section-label">08 / BEYOND THE BASICS</span>
+
+            <h2>Understand how business accounts come together.</h2>
+
+            <p>
+                Every business transaction tells a story. A purchase affects
+                inventory and accounts payable. A sale creates records that
+                need to be tracked. A payment changes account balances.
+                Learning TallyPrime helps you understand how these activities
+                are recorded and organised through accounting software.
+            </p>
+
+            <p>
+                With a strong foundation in accounting concepts and regular
+                software practice, you can become more familiar with ledger
+                management, voucher entries, GST-related transactions and
+                financial reports. The focus is on understanding the complete
+                accounting process rather than simply following instructions.
+            </p>
+
+            <a href="#er-enquiry"
+                class="er-text-action"
+                (click)="scrollToSection('er-enquiry', $event)">
+                Explore Your Learning Options
+                <span aria-hidden="true">↗</span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+    <!-- FAQ -->
+    <section class="er-faq-section" id="er-faq">
+        <div class="er-container er-faq-layout">
+            <div class="er-faq-intro">
+                <span class="er-section-label">09 / QUESTIONS & ANSWERS</span>
+                <h2>Before you choose a Tally course.</h2>
+                <p>
+                    A few useful points to check when comparing Tally training options.
+                </p>
+                <a href="#er-enquiry" class="er-text-action" (click)="scrollToSection('er-enquiry', $event)">
+                    Ask another question <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="er-faq-list">
+                <details class="er-faq-item" *ngFor="let faq of faqs">
+                    <summary>
+                        <span>{{ faq.question }}</span>
+                        <span class="er-faq-icon" aria-hidden="true"></span>
+                    </summary>
+                    <p>{{ faq.answer }}</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <footer class="er-footer">
+        <div class="er-container er-footer-layout">
+            <div>
+                <span class="er-footer-label">ONE STEP AT A TIME</span>
+                <h2>Start with a conversation about your learning goals.</h2>
+            </div>
+            <a href="#er-enquiry" class="er-button er-button-highlight" (click)="scrollToSection('er-enquiry', $event)">
+                Back to enquiry form <span aria-hidden="true">↑</span>
+            </a>
+        </div>
+    </footer>
+</main>

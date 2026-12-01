@@ -1,0 +1,875 @@
+<div class="dm-page" #pageRoot>
+
+    <!-- NAVIGATION -->
+    <header class="dm-nav">
+        <a href="#top" class="dm-brand">
+            <span class="dm-brand-mark">R</span>
+            <span class="dm-brand-text">
+                <strong>RLT EDZARO</strong>
+                <small>DIGITAL LEARNING</small>
+            </span>
+        </a>
+
+        <nav class="dm-nav-links">
+            <a href="#dm-about">About</a>
+            <a href="#dm-skills">Skills</a>
+            <a href="#dm-projects">Projects</a>
+            <a href="#dm-curriculum">Curriculum</a>
+            <a href="#dm-careers">Careers</a>
+        </nav>
+
+        <button class="dm-nav-cta" (click)="openContact()">
+            Enquire Now <span>↗</span>
+        </button>
+    </header>
+
+    <!-- HERO -->
+    <section id="top" class="dm-hero">
+
+        <div class="dm-hero-background"></div>
+
+        <div class="dm-hero-grid">
+
+            <!-- HERO TEXT -->
+            <div class="dm-hero-content">
+
+                <div class="dm-eyebrow">
+                    <span class="dm-eyebrow-dot"></span>
+                    CAREER-FOCUSED DIGITAL MARKETING
+                </div>
+
+                <h1 class="dm-title">
+
+                    <span class="dm-title-line">
+                        Make brands
+                    </span>
+
+                    <span class="dm-title-line dm-title-accent">
+                        impossible
+                    </span>
+
+                    <span class="dm-title-line dm-title-outline">
+                        to ignore.
+                    </span>
+
+                </h1>
+
+                <p class="dm-hero-description">
+
+                    From search engines to social media and performance
+                    campaigns, learn how brands grow in the digital world
+                    through strategy, creativity and data.
+
+                </p>
+
+                <div class="dm-hero-actions">
+
+                    <button class="dm-button-primary" (click)="openContact()">
+
+                        Explore the Course
+
+                        <span>↗</span>
+
+                    </button>
+
+                    <a href="#dm-curriculum" class="dm-button-secondary">
+
+                        View Curriculum
+
+                        <span>↓</span>
+
+                    </a>
+
+                </div>
+
+                <div class="dm-hero-bottom-note">
+
+                    <div class="dm-hero-note-icon">✦</div>
+
+                    <div>
+                        <strong>Learn by doing.</strong>
+                        <span>Build skills through practical marketing activities.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- HERO VISUAL -->
+            <div class="dm-hero-visual">
+
+                <div class="dm-hero-visual-label">
+                    DIGITAL PERFORMANCE / 2026
+                </div>
+
+                <div class="dm-hero-graphic">
+
+                    <div class="dm-graphic-orbit dm-orbit-1"></div>
+                    <div class="dm-graphic-orbit dm-orbit-2"></div>
+
+                    <div class="dm-graphic-center">
+
+                        <span class="dm-graphic-center-small">
+                            DIGITAL
+                        </span>
+
+                        <strong>
+                            GROWTH
+                        </strong>
+
+                        <span class="dm-graphic-center-symbol">
+                            ↗
+                        </span>
+
+                    </div>
+
+                    <div class="dm-graphic-node dm-node-seo">
+                        <span>⌕</span>
+                        <small>SEO</small>
+                    </div>
+
+                    <div class="dm-graphic-node dm-node-ads">
+                        <span>◉</span>
+                        <small>ADS</small>
+                    </div>
+
+                    <div class="dm-graphic-node dm-node-social">
+                        <span>◎</span>
+                        <small>SOCIAL</small>
+                    </div>
+
+                    <div class="dm-graphic-node dm-node-data">
+                        <span>◈</span>
+                        <small>DATA</small>
+                    </div>
+
+                </div>
+
+                <!-- FLOATING PERFORMANCE CARD -->
+                <div class="dm-performance-card">
+
+                    <div class="dm-performance-header">
+
+                        <div>
+                            <span class="dm-small-label">
+                                PERFORMANCE SNAPSHOT
+                            </span>
+
+                            <h3>Campaign Overview</h3>
+                        </div>
+
+                        <span class="dm-performance-status">
+                            <i></i> LIVE
+                        </span>
+
+                    </div>
+
+                    <div class="dm-performance-metrics">
+
+                        <div>
+                            <span>Reach</span>
+                            <strong>248.6K</strong>
+                            <small>↗ Growth</small>
+                        </div>
+
+                        <div>
+                            <span>Conversions</span>
+                            <strong>12.8K</strong>
+                            <small>↗ Growth</small>
+                        </div>
+
+                    </div>
+
+                    <div class="dm-performance-chart">
+
+                        <div class="dm-chart-heading">
+
+                            <span>Campaign Growth</span>
+
+                            <span>6 MONTHS</span>
+
+                        </div>
+
+                        <svg viewBox="0 0 400 150" class="dm-chart" preserveAspectRatio="none">
+
+                            <defs>
+
+                                <linearGradient id="dm-chart-fill" x1="0" y1="0" x2="0" y2="1">
+
+                                    <stop offset="0%" stop-color="#d7f258" stop-opacity=".4" />
+
+                                    <stop offset="100%" stop-color="#d7f258" stop-opacity="0" />
+
+                                </linearGradient>
+
+                            </defs>
+
+                            <g class="dm-chart-grid">
+
+                                <line x1="0" y1="30" x2="400" y2="30" />
+                                <line x1="0" y1="70" x2="400" y2="70" />
+                                <line x1="0" y1="110" x2="400" y2="110" />
+
+                            </g>
+
+                            <path d="M0 125 C30 115,45 110,65 105
+                   S100 90,125 95
+                   S160 70,190 78
+                   S225 50,250 58
+                   S285 40,310 45
+                   S355 18,400 15
+                   L400 150 L0 150 Z" fill="url(#dm-chart-fill)" />
+
+                            <path class="dm-chart-line" d="M0 125 C30 115,45 110,65 105
+                   S100 90,125 95
+                   S160 70,190 78
+                   S225 50,250 58
+                   S285 40,310 45
+                   S355 18,400 15" fill="none" stroke="#d7f258" stroke-width="3" stroke-linecap="round" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="dm-performance-footer">
+
+                        <span>
+                            <i class="dm-footer-dot"></i>
+                            Organic
+                        </span>
+
+                        <span>
+                            <i class="dm-footer-dot dm-footer-dot-two"></i>
+                            Paid
+                        </span>
+
+                        <span>
+                            <i class="dm-footer-dot dm-footer-dot-three"></i>
+                            Social
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- HERO FOOTER -->
+        <div class="dm-hero-footer">
+
+            <span>STRATEGY</span>
+            <span>CREATIVITY</span>
+            <span>PERFORMANCE</span>
+            <span>ANALYTICS</span>
+
+            <a href="#dm-about">
+                SCROLL TO EXPLORE ↓
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="dm-marquee">
+
+        <div class="dm-marquee-track">
+
+            @for (item of marqueeItems; track $index) {
+
+            <span>{{ item }}</span>
+            <i>✦</i>
+
+            }
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="dm-about" class="dm-about section-padding">
+
+        <div class="dm-container">
+
+            <div class="dm-about-grid">
+
+                <div class="dm-about-heading reveal">
+
+                    <span class="dm-section-label">
+                        01 / THE PROGRAM
+                    </span>
+
+                    <h2>
+
+                        Marketing is not
+                        just about being seen.
+
+                        <span>
+                            It's about being remembered.
+                        </span>
+
+                    </h2>
+
+                </div>
+
+                <div class="dm-about-content reveal">
+
+                    <p>
+
+                        Digital marketing connects brands with the people
+                        who matter. Search engines, social platforms,
+                        advertising, content and analytics all work together
+                        to create meaningful digital experiences.
+
+                    </p>
+
+                    <p>
+
+                        Our Digital Marketing program focuses on practical
+                        skills, tools, techniques and strategies that help
+                        you understand how businesses reach audiences,
+                        generate leads and grow online.
+
+                    </p>
+
+                    <a href="#dm-skills" class="dm-text-link">
+
+                        Discover the skills
+
+                        <span>↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section id="dm-skills" class="dm-skills section-padding">
+
+        <div class="dm-container">
+
+            <div class="dm-section-heading reveal">
+
+                <span class="dm-section-label">
+                    02 / DIGITAL SKILLS
+                </span>
+
+                <h2>
+
+                    The tools behind
+
+                    <span>
+                        digital growth.
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Learn the platforms, skills and techniques
+                    that shape modern digital marketing.
+
+                </p>
+
+            </div>
+
+            <div class="dm-skills-grid">
+
+                @for (skill of skills; track skill.number) {
+
+                <article class="dm-skill-card reveal" [attr.data-skill]="skill.number">
+
+                    <div class="dm-skill-top">
+
+                        <span class="dm-skill-number">
+                            {{ skill.number }}
+                        </span>
+
+                        <span class="dm-skill-icon">
+                            {{ skill.icon }}
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        {{ skill.title }}
+                    </h3>
+
+                    <p>
+                        {{ skill.text }}
+                    </p>
+
+                    <div class="dm-skill-bottom">
+
+                        <span>
+                            {{ skill.tag }}
+                        </span>
+
+                        <span>↗</span>
+
+                    </div>
+
+                </article>
+
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRACTICAL PROJECTS -->
+    <section id="dm-projects" class="dm-projects section-padding">
+
+        <div class="dm-container">
+
+            <div class="dm-projects-grid">
+
+                <div class="dm-projects-content reveal">
+
+                    <span class="dm-section-label">
+                        03 / PRACTICAL EXPERIENCE
+                    </span>
+
+                    <h2>
+
+                        Don't just learn marketing.
+
+                        <span>
+                            Build it.
+                        </span>
+
+                    </h2>
+
+                    <p>
+
+                        Explore practical marketing activities and
+                        assignments that help you apply what you
+                        learn to real digital marketing scenarios.
+
+                    </p>
+
+                    <div class="dm-project-list">
+
+                        @for (project of projects; track project; let i = $index) {
+
+                        <div class="dm-project-list-item">
+
+                            <span>
+                                {{ (i + 1).toString().padStart(2, '0') }}
+                            </span>
+
+                            <strong>
+                                {{ project }}
+                            </strong>
+
+                            <i>↗</i>
+
+                        </div>
+
+                        }
+
+                    </div>
+
+                    <button class="dm-button-primary" (click)="openContact()">
+
+                        Learn through projects
+
+                        <span>↗</span>
+
+                    </button>
+
+                </div>
+
+                <!-- PROJECT VISUAL -->
+                <div class="dm-project-visual reveal">
+
+                    <div class="dm-project-visual-background"></div>
+
+                    <div class="dm-project-window">
+
+                        <div class="dm-project-window-top">
+
+                            <div class="dm-window-dots">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                            </div>
+
+                            <span>
+                                DIGITAL CAMPAIGN LAB
+                            </span>
+
+                        </div>
+
+                        <div class="dm-project-window-body">
+
+                            <span class="dm-project-window-label">
+                                CAMPAIGN SIMULATION
+                            </span>
+
+                            <h3>
+
+                                Think.
+
+                                <span>
+                                    Create.
+                                </span>
+
+                                <span>
+                                    Analyse.
+                                </span>
+
+                            </h3>
+
+                            <div class="dm-project-bars">
+
+                                <div class="dm-project-bar-item">
+
+                                    <span>
+                                        Organic Search
+                                    </span>
+
+                                    <div class="dm-project-bar">
+                                        <i style="width:85%"></i>
+                                    </div>
+
+                                    <strong>85%</strong>
+
+                                </div>
+
+                                <div class="dm-project-bar-item">
+
+                                    <span>
+                                        Social Media
+                                    </span>
+
+                                    <div class="dm-project-bar">
+                                        <i style="width:72%"></i>
+                                    </div>
+
+                                    <strong>72%</strong>
+
+                                </div>
+
+                                <div class="dm-project-bar-item">
+
+                                    <span>
+                                        Paid Campaigns
+                                    </span>
+
+                                    <div class="dm-project-bar">
+                                        <i style="width:65%"></i>
+                                    </div>
+
+                                    <strong>65%</strong>
+
+                                </div>
+
+                                <div class="dm-project-bar-item">
+
+                                    <span>
+                                        Content
+                                    </span>
+
+                                    <div class="dm-project-bar">
+                                        <i style="width:91%"></i>
+                                    </div>
+
+                                    <strong>91%</strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="dm-project-window-footer">
+
+                                <span>
+                                    <i></i>
+                                    LEARNING IN PROGRESS
+                                </span>
+
+                                <span>
+                                    RLT EDZARO
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dm-project-floating-note">
+
+                        <span>✦</span>
+
+                        <div>
+
+                            <strong>Hands-on learning</strong>
+
+                            <small>
+                                Practice beyond the classroom
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CURRICULUM -->
+    <section id="dm-curriculum" class="dm-curriculum section-padding">
+
+        <div class="dm-container">
+
+            <div class="dm-section-heading reveal">
+
+                <span class="dm-section-label">
+                    04 / COURSE CURRICULUM
+                </span>
+
+                <h2>
+
+                    From fundamentals
+
+                    <span>
+                        to execution.
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    A structured learning journey designed
+                    to take you through the core areas of digital marketing.
+
+                </p>
+
+            </div>
+
+            <div class="dm-curriculum-grid">
+
+                @for (module of curriculum; track module.number) {
+
+                <article class="dm-module-card reveal">
+
+                    <div class="dm-module-top">
+
+                        <span>
+                            {{ module.number }}
+                        </span>
+
+                        <span>
+                            ↗
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        {{ module.title }}
+                    </h3>
+
+                    <p>
+                        {{ module.text }}
+                    </p>
+
+                </article>
+
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CAREERS -->
+    <section id="dm-careers" class="dm-careers section-padding">
+
+        <div class="dm-container">
+
+            <div class="dm-careers-grid">
+
+                <div class="dm-careers-heading reveal">
+
+                    <span class="dm-section-label">
+                        05 / CAREER PATHS
+                    </span>
+
+                    <h2>
+
+                        Skills that open
+
+                        <span>
+                            new possibilities.
+                        </span>
+
+                    </h2>
+
+                    <p>
+
+                        Explore career opportunities across digital
+                        marketing, search, content, advertising and analytics.
+
+                    </p>
+
+                    <button class="dm-button-primary" (click)="openContact()">
+
+                        Start your journey
+
+                        <span>↗</span>
+
+                    </button>
+
+                </div>
+
+                <div class="dm-careers-list">
+
+                    @for (role of careerRoles; track role; let i = $index) {
+
+                    <div class="dm-career-item reveal">
+
+                        <span class="dm-career-number">
+                            {{ (i + 1).toString().padStart(2, '0') }}
+                        </span>
+
+                        <strong>
+                            {{ role }}
+                        </strong>
+
+                        <span class="dm-career-arrow">
+                            ↗
+                        </span>
+
+                    </div>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="dm-final-cta">
+
+        <div class="dm-cta-background"></div>
+
+        <div class="dm-container">
+
+            <div class="dm-final-cta-content reveal">
+
+                <span class="dm-section-label">
+                    06 / YOUR NEXT MOVE
+                </span>
+
+                <h2>
+
+                    Your digital future
+
+                    <span>
+                        starts here.
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Learn the skills. Build the experience.
+                    Start creating your place in the digital world.
+
+                </p>
+
+                <button class="dm-button-primary dm-final-button" (click)="openContact()">
+
+                    Enquire About the Course
+
+                    <span>↗</span>
+
+                </button>
+
+                <div class="dm-cta-bottom-text">
+
+                    RLT EDZARO
+
+                    <span>•</span>
+
+                    DIGITAL MARKETING TRAINING
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dm-footer">
+
+        <div class="dm-container dm-footer-content">
+
+            <div class="dm-footer-brand">
+
+                <span class="dm-brand-mark">R</span>
+
+                <div>
+                    <strong>RLT EDZARO</strong>
+                    <small>Digital Marketing Training</small>
+                </div>
+
+            </div>
+
+            <p>
+                Learn. Create. Analyse. Grow.
+            </p>
+
+            <a href="#top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+    <!-- CONTACT MODAL -->
+    @if (contactModalOpen) {
+
+    <div class="dm-modal-overlay" (click)="closeContact()">
+
+        <div class="dm-modal-container" role="dialog" aria-modal="true" aria-label="Course enquiry"
+            (click)="$event.stopPropagation()">
+
+            <button class="dm-modal-close" type="button" aria-label="Close enquiry form" (click)="closeContact()">
+
+                ×
+
+            </button>
+
+            <!-- YOUR EXISTING CONTACT COMPONENT -->
+            <app-contact [modalMode]="true"></app-contact>
+
+        </div>
+
+    </div>
+
+    }
+
+</div>

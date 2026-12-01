@@ -1,328 +1,689 @@
-<section class="modern-hero">
-  <div class="hero-blur blur-one"></div>
-  <div class="hero-blur blur-two"></div>
+<section class="tk-hero" id="tk-hero">
 
-  <div class="container">
-    <div class="row align-items-center g-5">
-      <!-- LEFT CONTENT -->
+  <!-- PARTICLE BACKGROUND -->
+  <canvas #particleCanvas class="tk-particle-canvas"></canvas>
 
-      <div class="col-lg-6">
-        <span class="hero-label"> 📍 RLT Edzaro | Kodambakkam Learning Center </span>
+  <div class="tk-glow-orb tk-orb-one"></div>
+  <div class="tk-glow-orb tk-orb-two"></div>
+  <div class="tk-hero-grid-overlay"></div>
 
-        <h1 class="hero-title">
-          Learn Modern Accounting Skills With Practical Tally Training in Kodambakkam
+  <div class="tk-container">
+
+    <div class="tk-hero-layout">
+
+      <!-- LEFT HERO CONTENT -->
+      <div class="tk-hero-content">
+
+        <span class="tk-hero-badge">
+          <span class="tk-badge-dot"></span>
+          TALLY TRAINING IN KODAMBAKKAM
+        </span>
+
+        <h1 class="tk-hero-title">
+          Master
+          <span class="tk-gradient-text">TallyPrime</span>
+          & Build Your
+          <span class="tk-title-highlight">Accounting Career.</span>
         </h1>
 
-        <p class="hero-text">
-          Build practical accounting knowledge through real-world learning experiences designed for
-          students, graduates, job seekers and professionals. Gain hands-on exposure in TallyPrime,
-          GST systems, inventory tracking, invoice management, business reporting and accounting
-          workflows used in modern organizations.
+        <p class="tk-hero-description">
+          Develop practical accounting skills with TallyPrime, GST,
+          inventory management, payroll and business reporting through
+          hands-on learning designed for today's business environment.
         </p>
 
-        <div class="hero-buttons">
-          <a routerLink="/contact" class="primary-btn"> Start Learning </a>
+        <div class="tk-hero-points">
 
-          <a [routerLink]="['/']" fragment="explore-alt-section" class="secondary-btn">
+          <div class="tk-hero-point">
+            <span class="tk-point-icon">
+              <i class="fa-solid fa-check"></i>
+            </span>
+            Practical Accounting Training
+          </div>
+
+          <div class="tk-hero-point">
+            <span class="tk-point-icon">
+              <i class="fa-solid fa-check"></i>
+            </span>
+            TallyPrime & GST
+          </div>
+
+          <div class="tk-hero-point">
+            <span class="tk-point-icon">
+              <i class="fa-solid fa-check"></i>
+            </span>
+            Business-Based Learning
+          </div>
+
+        </div>
+
+        <div class="tk-hero-buttons">
+
+          <button type="button" class="tk-primary-btn" (click)="scrollToForm()">
+
+            Enquire Now
+            <i class="fa-solid fa-arrow-right"></i>
+
+          </button>
+
+          <a routerLink="/courses"  class="tk-secondary-btn">
+
             Explore Programs
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
           </a>
+
         </div>
 
-        <div class="hero-metrics">
-          <div class="metric-box">
-            <h3>100%</h3>
-            <span>Practical Sessions</span>
+        <div class="tk-hero-stats">
+
+          <div class="tk-stat" *ngFor="let stat of stats">
+
+            <h3>
+              {{ stat.value }}{{ stat.suffix }}
+            </h3>
+
+            <p>
+              {{ stat.label }}
+            </p>
+
           </div>
 
-          <div class="metric-box">
-            <h3>Live</h3>
-            <span>Business Projects</span>
+        </div>
+
+        <div class="tk-scroll-indicator">
+
+          <span class="tk-scroll-line"></span>
+
+          <span>
+            Scroll to explore
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT SIDE ENQUIRY FORM -->
+      <div class="tk-hero-form-wrapper" id="tk-enquiry">
+
+        <div class="tk-hero-form">
+
+          <div class="tk-form-header">
+
+            <span class="tk-form-tag">
+              <i class="fa-solid fa-paper-plane"></i>
+              COURSE ENQUIRY
+            </span>
+
+            <h2>
+              Start Your Learning Journey
+            </h2>
+
+            <p>
+              Get course details and connect with our training team.
+            </p>
+
           </div>
+
+          <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" novalidate>
+
+            <!-- NAME -->
+            <div class="tk-form-group">
+
+              <label for="tk-name">
+                Full Name
+              </label>
+
+              <input id="tk-name" type="text" formControlName="name" placeholder="Enter your name" autocomplete="name">
+
+              <small class="tk-error" *ngIf="formControls['name'].touched && formControls['name'].invalid">
+
+                Please enter a valid name.
+
+              </small>
+
+            </div>
+
+            <!-- PHONE -->
+            <div class="tk-form-group">
+
+              <label for="tk-phone">
+                Mobile Number
+              </label>
+
+              <input id="tk-phone" type="tel" maxlength="10" formControlName="mobile"
+                placeholder="Enter 10-digit mobile number" autocomplete="tel">
+
+              <small class="tk-error" *ngIf="formControls['mobile'].touched && formControls['mobile'].invalid">
+
+                Enter a valid 10-digit mobile number.
+
+              </small>
+
+            </div>
+
+            <!-- EMAIL -->
+            <div class="tk-form-group">
+
+              <label for="tk-email">
+                Email Address
+              </label>
+
+              <input id="tk-email" type="email" formControlName="email" placeholder="Enter your email"
+                autocomplete="email">
+
+              <small class="tk-error" *ngIf="formControls['email'].touched && formControls['email'].invalid">
+
+                Please enter a valid email address.
+
+              </small>
+
+            </div>
+
+            <!-- COURSE -->
+            <div class="tk-form-group">
+
+              <label for="tk-course">
+                Course
+              </label>
+
+              <select id="tk-course" formControlName="course">
+
+                <option value="" disabled>
+                  Select a course
+                </option>
+
+                <option value="TallyPrime with GST">
+                  TallyPrime with GST
+                </option>
+
+                <option value="TallyPrime Essentials">
+                  TallyPrime Essentials
+                </option>
+
+                <option value="Advanced Accounting">
+                  Advanced Accounting
+                </option>
+
+                <option value="Payroll & Income Tax">
+                  Payroll & Income Tax
+                </option>
+
+                <option value="Inventory Management">
+                  Inventory Management
+                </option>
+
+                <option value="Master Accountant Using Tally">
+                  Master Accountant Using Tally
+                </option>
+
+              </select>
+
+              <small class="tk-error" *ngIf="formControls['course'].touched && formControls['course'].invalid">
+
+                Please select a course.
+
+              </small>
+
+            </div>
+
+            <!-- LEARNING MODE -->
+            <div class="tk-form-group">
+
+              <label for="tk-mode">
+                Preferred Learning Mode
+              </label>
+
+              <select id="tk-mode" formControlName="mode">
+
+                <option value="" disabled>
+                  Select learning mode
+                </option>
+
+                <option value="Classroom Training">
+                  Classroom Training
+                </option>
+
+                <option value="Online Training">
+                  Online Training
+                </option>
+
+              </select>
+
+              <small class="tk-error" *ngIf="formControls['mode'].touched && formControls['mode'].invalid">
+
+                Please select your preferred mode.
+
+              </small>
+
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="tk-form-group">
+
+              <label for="tk-message">
+                Message (Optional)
+              </label>
+
+              <textarea id="tk-message" formControlName="message" rows="3"
+                placeholder="Tell us what you would like to know..."></textarea>
+
+            </div>
+
+            <!-- ERROR -->
+            <div class="tk-form-alert tk-form-error-alert" *ngIf="formError">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ formError }}
+            </div>
+
+            <!-- SUCCESS -->
+            <div class="tk-form-alert tk-form-success-alert" *ngIf="formSuccess">
+              <i class="fa-solid fa-circle-check"></i>
+              {{ formSuccess }}
+            </div>
+
+            <!-- SUBMIT -->
+            <button type="submit" class="tk-form-submit" [disabled]="submitting">
+
+              <span *ngIf="!submitting">
+                Request Course Details
+                <i class="fa-solid fa-arrow-right"></i>
+              </span>
+
+              <span *ngIf="submitting">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Processing...
+              </span>
+
+            </button>
+
+            <p class="tk-form-note">
+
+              <i class="fa-solid fa-shield-halved"></i>
+
+              Your enquiry information is used to contact you regarding the course.
+
+            </p>
+
+          </form>
+
         </div>
+
+
+
       </div>
 
-      <!-- RIGHT IMAGE -->
-
-      <div class="col-lg-6">
-        <div class="image-card">
-          <img
-            src="SEO-IMAGES/Accounts-Image/Lab-3.jpeg"
-            alt="Tally Training in Kodambakkam"
-            class="hero-image"
-          />
-        </div>
-      </div>
     </div>
+
   </div>
+
 </section>
 
 <!-- WHY CHOOSE -->
+<section class="tk-section tk-why-section" id="tk-why">
 
-<section class="modern-section">
-  <div class="container">
-    <div class="section-header text-center">
-      <h2>Why Choose Accounting Training in Kodambakkam?</h2>
+  <div class="tk-container">
+
+    <div class="tk-section-heading">
+
+      <span class="tk-section-label">
+        WHY LEARN WITH US
+      </span>
+
+      <h2>
+        Learn Accounting Skills
+        <span class="tk-gradient-text">That Businesses Use</span>
+      </h2>
 
       <p>
-        Kodambakkam is surrounded by educational institutions, business centers and growing
-        commercial activities. Learning practical accounting tools helps students develop relevant
-        skills for business environments and modern workplace requirements.
+        Build practical accounting knowledge through hands-on training,
+        business scenarios and software-based learning.
       </p>
+
     </div>
 
-    <div class="row">
-      <div class="col-lg-4 mb-4">
-        <div class="feature-card">
+    <div class="tk-feature-grid">
+
+      <div class="tk-feature-card">
+
+        <div class="tk-feature-icon">
           <i class="fa-solid fa-chart-line"></i>
-
-          <h4>Business-Oriented Learning</h4>
-
-          <p>Understand accounting activities used in real organizations.</p>
         </div>
-      </div>
 
-      <div class="col-lg-4 mb-4">
-        <div class="feature-card">
-          <i class="fa-solid fa-computer"></i>
-
-          <h4>Interactive Practical Sessions</h4>
-
-          <p>Work with real workflows, projects and accounting systems.</p>
-        </div>
-      </div>
-
-      <div class="col-lg-4 mb-4">
-        <div class="feature-card">
-          <i class="fa-solid fa-award"></i>
-
-          <h4>Career Skill Development</h4>
-
-          <p>Build confidence and practical knowledge for professional growth.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LEARNING SECTION -->
-
-<section class="learning-section">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-6">
-        <img src="SEO-IMAGES/Mentorship/Mentor-3.jpeg" class="learning-image" />
-      </div>
-
-      <div class="col-lg-6">
-        <h2>Learning Beyond Traditional Methods</h2>
+        <h3>Business-Oriented Learning</h3>
 
         <p>
-          Modern accounting roles require more than theoretical knowledge. Students receive
-          practical exposure through interactive activities and implementation-based learning.
-          Learning modules include inventory systems, financial management, GST workflows, invoice
-          generation and business reporting.
+          Understand accounting activities and financial workflows
+          used in real business environments.
         </p>
 
-        <ul class="learning-list">
-          <li>Practical business activities</li>
-
-          <li>Accounting software implementation</li>
-
-          <li>Industry-relevant learning methods</li>
-
-          <li>Career-oriented guidance</li>
-        </ul>
       </div>
+
+      <div class="tk-feature-card">
+
+        <div class="tk-feature-icon">
+          <i class="fa-solid fa-computer"></i>
+        </div>
+
+        <h3>Interactive Practical Sessions</h3>
+
+        <p>
+          Work with accounting software, business transactions,
+          projects and practical exercises.
+        </p>
+
+      </div>
+
+      <div class="tk-feature-card">
+
+        <div class="tk-feature-icon">
+          <i class="fa-solid fa-award"></i>
+        </div>
+
+        <h3>Career Skill Development</h3>
+
+        <p>
+          Develop accounting knowledge and practical skills
+          for professional growth.
+        </p>
+
+      </div>
+
     </div>
+
   </div>
+
 </section>
 
-<!-- =========================
-LEARNING ROADMAP
-========================= -->
+<!-- LEARNING -->
+<section class="tk-section tk-learning-section">
 
-<section class="roadmap-section">
-  <div class="container">
-    <div class="section-header text-center">
-      <h2>Your Learning Roadmap</h2>
+  <div class="tk-container">
+
+    <div class="tk-learning-layout">
+
+      <div class="tk-learning-image-wrapper">
+
+        <img src="SEO-IMAGES/Mentorship/Mentor-3.jpeg" alt="Accounting training and mentorship in Kodambakkam"
+          class="tk-learning-image">
+
+        <div class="tk-image-overlay-card">
+
+          <i class="fa-solid fa-graduation-cap"></i>
+
+          <div>
+            <strong>Practical Learning</strong>
+            <span>Skill-based training</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="tk-learning-content">
+
+        <span class="tk-section-label">
+          LEARNING EXPERIENCE
+        </span>
+
+        <h2>
+          Learning Beyond
+          <span class="tk-gradient-text">Traditional Methods</span>
+        </h2>
+
+        <p>
+          Modern accounting roles require more than theoretical knowledge.
+          Students receive practical exposure through interactive
+          activities and implementation-based learning.
+        </p>
+
+        <ul class="tk-learning-list">
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            Practical business activities
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            Accounting software implementation
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            Industry-relevant learning methods
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            Career-oriented guidance
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ROADMAP -->
+<section class="tk-section tk-roadmap-section">
+
+  <div class="tk-container">
+
+    <div class="tk-section-heading">
+
+      <span class="tk-section-label">
+        YOUR LEARNING PATH
+      </span>
+
+      <h2>
+        Your Accounting
+        <span class="tk-gradient-text">Learning Roadmap</span>
+      </h2>
 
       <p>
-        A structured pathway designed to help students move from beginner-level understanding toward
-        practical accounting knowledge.
+        A structured pathway designed to help learners progress
+        from accounting fundamentals to practical implementation.
       </p>
+
     </div>
 
-    <div class="roadmap-container">
-      <div class="roadmap-card">
-        <div class="road-number">01</div>
+    <div class="tk-roadmap-grid">
 
-        <h4>Accounting Fundamentals</h4>
+      <div class="tk-roadmap-card" *ngFor="let item of roadmap">
 
-        <p>Learn accounting principles, journals, ledgers and business transactions.</p>
-      </div>
-
-      <div class="roadmap-card">
-        <div class="road-number">02</div>
-
-        <h4>TallyPrime Practical Sessions</h4>
-
-        <p>Understand company creation, vouchers and inventory systems.</p>
-      </div>
-
-      <div class="roadmap-card">
-        <div class="road-number">03</div>
-
-        <h4>GST & Business Workflows</h4>
-
-        <p>Gain exposure to taxation, GST concepts and reporting systems.</p>
-      </div>
-
-      <div class="roadmap-card">
-        <div class="road-number">04</div>
-
-        <h4>Professional Development</h4>
-
-        <p>Improve communication, practical thinking and career readiness.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- =========================
-TOOLS SECTION
-========================= -->
-
-<section class="tools-section">
-  <div class="container">
-    <div class="section-header text-center">
-      <span class="section-tag"> Professional Learning </span>
-
-      <h2>Skills & Technologies Covered</h2>
-
-      <p>Learn practical business tools and modern accounting workflows.</p>
-    </div>
-
-    <div class="tools-wrapper">
-      <div class="tool-card">
-        <div class="tool-icon">
-          <i class="fa-solid fa-calculator"></i>
+        <div class="tk-road-number">
+          {{ item.number }}
         </div>
 
-        <h5>TallyPrime</h5>
-
-        <p>Manage business accounting and financial activities.</p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-icon">
-          <i class="fa-solid fa-file-invoice"></i>
-        </div>
-
-        <h5>GST Workflow</h5>
-
-        <p>Learn GST systems and taxation processes.</p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-icon">
-          <i class="fa-solid fa-chart-pie"></i>
-        </div>
-
-        <h5>Financial Reports</h5>
-
-        <p>Generate and understand reporting systems.</p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-icon">
-          <i class="fa-solid fa-wallet"></i>
-        </div>
-
-        <h5>Payroll System</h5>
-
-        <p>Handle employee payment workflows.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =========================
-CAREER SECTION
-========================= -->
-
-<section class="career-section">
-  <div class="container">
-    <div class="career-container">
-      <div class="career-left">
-        <span class="section-tag"> Career Opportunities </span>
-
-        <h2>Future Opportunities After Learning</h2>
+        <h3>
+          {{ item.title }}
+        </h3>
 
         <p>
-          Practical accounting knowledge can help learners build confidence and improve
-          opportunities in finance and business environments.
+          {{ item.text }}
         </p>
 
-        <a routerLink="/contact" class="career-btn"> Explore Learning </a>
       </div>
 
-      <div class="career-right">
-        <div class="career-item">
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TOOLS -->
+<section class="tk-section tk-tools-section">
+
+  <div class="tk-container">
+
+    <div class="tk-section-heading">
+
+      <span class="tk-section-label">
+        PROFESSIONAL LEARNING
+      </span>
+
+      <h2>
+        Skills & Technologies
+        <span class="tk-gradient-text">Covered</span>
+      </h2>
+
+      <p>
+        Learn practical business tools and modern accounting workflows.
+      </p>
+
+    </div>
+
+    <div class="tk-tools-grid">
+
+      <div class="tk-tool-card" *ngFor="let tool of tools">
+
+        <div class="tk-tool-icon">
+          <i [class]="tool.icon"></i>
+        </div>
+
+        <h3>
+          {{ tool.title }}
+        </h3>
+
+        <p>
+          {{ tool.text }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CAREER -->
+<section class="tk-section tk-career-section">
+
+  <div class="tk-container">
+
+    <div class="tk-career-container">
+
+      <div class="tk-career-content">
+
+        <span class="tk-section-label">
+          CAREER OPPORTUNITIES
+        </span>
+
+        <h2>
+          Explore Your
+          <span class="tk-gradient-text">Career Possibilities</span>
+        </h2>
+
+        <p>
+          Practical accounting knowledge can help learners
+          develop skills for finance, accounts and business-related roles.
+        </p>
+
+        <button class="tk-primary-btn" type="button" (click)="scrollToForm()">
+
+          Enquire About Courses
+          <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+      </div>
+
+      <div class="tk-career-list">
+
+        <div class="tk-career-item" *ngFor="let role of careerRoles">
+
           <i class="fa-solid fa-briefcase"></i>
 
-          <span>Junior Accountant</span>
+          <span>
+            {{ role }}
+          </span>
+
         </div>
 
-        <div class="career-item">
-          <i class="fa-solid fa-chart-line"></i>
-
-          <span>Accounts Executive</span>
-        </div>
-
-        <div class="career-item">
-          <i class="fa-solid fa-file-circle-check"></i>
-
-          <span>GST Assistant</span>
-        </div>
-
-        <div class="career-item">
-          <i class="fa-solid fa-building"></i>
-
-          <span>Finance Associate</span>
-        </div>
       </div>
+
     </div>
+
   </div>
+
 </section>
 
-<section class="faq-section">
-  <h2>Frequently Asked Questions</h2>
+<!-- FAQ -->
+<section class="tk-section tk-faq-section">
 
-  <h4>Which is the best Tally training institute in Kodambakkam?</h4>
+  <div class="tk-container">
 
-  <p>
-    Students generally look for practical training, real business examples and GST workflow
-    exposure.
-  </p>
+    <div class="tk-section-heading">
 
-  <h4>Can beginners learn TallyPrime?</h4>
+      <span class="tk-section-label">
+        FAQ
+      </span>
 
-  <p>
-    Yes. Learning usually starts from accounting basics before moving into practical implementation.
-  </p>
+      <h2>
+        Frequently Asked
+        <span class="tk-gradient-text">Questions</span>
+      </h2>
 
-  <h4>Does Tally training help with jobs?</h4>
+    </div>
 
-  <p>Practical accounting knowledge can support career development and business-related roles.</p>
+    <div class="tk-faq-list">
+
+      <div class="tk-faq-item" *ngFor="let faq of faqs">
+
+        <h3>
+          {{ faq.question }}
+        </h3>
+
+        <p>
+          {{ faq.answer }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
 
 <!-- CTA -->
+<section class="tk-cta-section">
 
-<section class="cta-section">
-  <div class="container text-center">
-    <h2>Ready To Start Your Learning Journey?</h2>
+  <div class="tk-cta-glow"></div>
 
-    <p>Develop practical skills and build stronger career opportunities.</p>
+  <div class="tk-container">
 
-    <a routerLink="/register" class="primary-btn"> Register Today </a>
+    <div class="tk-cta-content">
+
+      <span class="tk-section-label">
+        START LEARNING
+      </span>
+
+      <h2>
+        Ready to Build Your
+        <span class="tk-gradient-text">Accounting Career?</span>
+      </h2>
+
+      <p>
+        Connect with our team and learn more about
+        practical TallyPrime and accounting training.
+      </p>
+
+      <button type="button" class="tk-primary-btn" (click)="scrollToForm()">
+
+        Request Course Details
+        <i class="fa-solid fa-arrow-right"></i>
+
+      </button>
+
+    </div>
+
   </div>
+
 </section>

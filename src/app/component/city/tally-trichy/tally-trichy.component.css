@@ -1,0 +1,1070 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:host {
+    display: block;
+    color: #172033;
+    font-family: Inter, Arial, sans-serif;
+    overflow: hidden
+}
+
+* {
+    box-sizing: border-box
+}
+
+.tm-trichy-container {
+    width: min(1200px, 92%);
+    margin: auto
+}
+
+.tm-trichy-section {
+    padding: 92px 0
+}
+
+.tm-trichy-dark-section {
+    background: #0e1e3f;
+    color: #fff
+}
+
+.tm-trichy-eyebrow {
+    display: inline-block;
+    color: #abc4ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    margin-bottom: 17px
+}
+
+.tm-trichy-eyebrow-dark {
+    color: #3554a0
+}
+
+.tm-trichy-section-heading {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 48px
+}
+
+.tm-trichy-section-heading h2,
+.tm-trichy-section h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.16;
+    letter-spacing: -1.4px;
+    margin: 0 0 18px;
+    font-weight: 850
+}
+
+.tm-trichy-section-heading p {
+    line-height: 1.8;
+    color: #c1cce2;
+    margin: 0
+}
+
+.tm-trichy-section-heading-dark p {
+    color: #626b7b
+}
+
+.tm-trichy-btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 15px 22px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s, background .25s
+}
+
+.tm-trichy-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .15)
+}
+
+.tm-trichy-btn-lime {
+    background: #d7f258;
+    color: #0e1e3f
+}
+
+.tm-trichy-btn-blue {
+    background: #0b2a68;
+    color: #fff
+}
+
+.tm-trichy-btn-outline {
+    border: 1px solid rgba(255, 255, 255, .5);
+    color: #fff;
+    background: rgba(255, 255, 255, .04)
+}
+
+.tm-trichy-hero {
+    position: relative;
+    isolation: isolate;
+    background: #0b2a68;
+    color: #fff;
+    padding: 90px 0 70px;
+    min-height: 740px;
+    overflow: hidden
+}
+
+.tm-trichy-hero canvas,
+.tm-trichy-hero .tm-trichy-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none
+}
+
+.tm-trichy-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(circle at 78% 10%, rgba(91, 128, 210, .26), transparent 30%), linear-gradient(120deg, #0b2a68 0%, #102e68 58%, #0e1e3f 100%)
+}
+
+.tm-trichy-hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .72fr;
+    gap: 70px;
+    align-items: center
+}
+
+.tm-trichy-hero-copy {
+    max-width: 720px
+}
+
+.tm-trichy-hero h1 {
+    font-size: clamp(42px, 5.4vw, 70px);
+    line-height: 1.05;
+    letter-spacing: -2.7px;
+    font-weight: 900;
+    margin: 0 0 24px
+}
+
+.tm-trichy-hero h1 span {
+    color: #d7f258
+}
+
+.tm-trichy-hero-copy>p {
+    max-width: 670px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #d9e4ff
+}
+
+.tm-trichy-hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 30px 0
+}
+
+.tm-trichy-hero-points {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    color: #d6e1fa;
+    font-size: 13px
+}
+
+.tm-trichy-hero-points i {
+    font-style: normal;
+    color: #d7f258;
+    margin-right: 5px
+}
+
+.tm-trichy-hero-statbar {
+    display: flex;
+    gap: 0;
+    margin-top: 48px;
+    border-top: 1px solid rgba(255, 255, 255, .18);
+    max-width: 600px
+}
+
+.tm-trichy-hero-statbar>div {
+    padding: 22px 25px 0 0;
+    margin-right: 25px;
+    border-right: 1px solid rgba(255, 255, 255, .15)
+}
+
+.tm-trichy-hero-statbar>div:last-child {
+    border: 0
+}
+
+.tm-trichy-hero-statbar strong,
+.tm-trichy-hero-statbar span {
+    display: block
+}
+
+.tm-trichy-hero-statbar strong {
+    font-size: 16px;
+    color: #d7f258
+}
+
+.tm-trichy-hero-statbar span {
+    font-size: 11px;
+    color: #bdc8df;
+    margin-top: 5px
+}
+
+.tm-trichy-form-wrap {
+    background: #fff;
+    color: #172033;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 28px 75px rgba(0, 0, 0, .25);
+    border: 1px solid rgba(255, 255, 255, .4)
+}
+
+.tm-trichy-form-kicker {
+    color: #3554a0;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px
+}
+
+.tm-trichy-form-heading h2 {
+    font-size: 29px;
+    line-height: 1.2;
+    margin: 12px 0
+}
+
+.tm-trichy-form-heading p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #687286;
+    margin-bottom: 24px
+}
+
+.tm-trichy-form {
+    display: grid;
+    gap: 14px
+}
+
+.tm-trichy-form label {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 750
+}
+
+.tm-trichy-form input,
+.tm-trichy-form select,
+.tm-trichy-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce2ec;
+    border-radius: 9px;
+    background: #f9fafc;
+    font: inherit;
+    font-size: 13px;
+    color: #172033;
+    transition: border .2s, box-shadow .2s
+}
+
+.tm-trichy-form input:focus,
+.tm-trichy-form select:focus,
+.tm-trichy-form textarea:focus {
+    outline: 0;
+    border-color: #3554a0;
+    box-shadow: 0 0 0 3px rgba(53, 84, 160, .12)
+}
+
+.tm-trichy-submit {
+    width: 100%
+}
+
+.tm-trichy-form small {
+    font-size: 10px;
+    color: #747d8e;
+    line-height: 1.5
+}
+
+.tm-trichy-form-error {
+    font-size: 13px;
+    color: #b42318;
+    margin: 0
+}
+
+.tm-trichy-form-success {
+    font-size: 13px;
+    color: #167847;
+    margin: 0
+}
+
+.tm-trichy-intro {
+    background: #fff
+}
+
+.tm-trichy-intro-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 80px;
+    align-items: center
+}
+
+.tm-trichy-intro-heading h2 {
+    font-size: clamp(32px, 4vw, 48px)
+}
+
+.tm-trichy-heading-rule {
+    width: 70px;
+    height: 5px;
+    background: #d7f258;
+    border-radius: 5px
+}
+
+.tm-trichy-intro-copy p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #596477;
+    margin: 0 0 16px
+}
+
+.tm-trichy-module-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px
+}
+
+.tm-trichy-module-card {
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025));
+    padding: 25px;
+    transition: transform .25s, border .25s
+}
+
+.tm-trichy-module-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(215, 242, 88, .5)
+}
+
+.tm-trichy-module-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #d7f258;
+    font-weight: 800
+}
+
+.tm-trichy-module-top b {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(215, 242, 88, .12);
+    display: grid;
+    place-items: center;
+    font-size: 20px
+}
+
+.tm-trichy-module-card h3 {
+    font-size: 18px;
+    margin: 22px 0 10px
+}
+
+.tm-trichy-module-card p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #bdc8df;
+    margin: 0
+}
+
+.tm-trichy-practice-grid,
+.tm-trichy-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center
+}
+
+.tm-trichy-workflow-card {
+    max-width: 500px;
+    margin: auto;
+    background: linear-gradient(145deg, #0b2a68, #0e1e3f);
+    color: #fff;
+    padding: 32px;
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(11, 42, 104, .2);
+    position: relative;
+    overflow: hidden
+}
+
+.tm-trichy-workflow-card:before {
+    content: '';
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: rgba(171, 196, 255, .12);
+    right: -85px;
+    top: -90px
+}
+
+.tm-trichy-workflow-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #abc4ff;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 900;
+    margin-bottom: 20px
+}
+
+.tm-trichy-live-dot {
+    width: 9px;
+    height: 9px;
+    background: #d7f258;
+    border-radius: 50%;
+    box-shadow: 0 0 14px #d7f258
+}
+
+.tm-trichy-workflow-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .12)
+}
+
+.tm-trichy-workflow-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(171, 196, 255, .14);
+    color: #d7f258;
+    font-size: 12px;
+    font-weight: 800
+}
+
+.tm-trichy-workflow-item div {
+    flex: 1
+}
+
+.tm-trichy-workflow-item strong,
+.tm-trichy-workflow-item small {
+    display: block
+}
+
+.tm-trichy-workflow-item strong {
+    font-size: 14px
+}
+
+.tm-trichy-workflow-item small {
+    font-size: 11px;
+    color: #abc4ff;
+    margin-top: 5px
+}
+
+.tm-trichy-workflow-item>b {
+    color: #d7f258
+}
+
+.tm-trichy-workflow-footer {
+    padding-top: 20px;
+    font-size: 12px;
+    color: #abc4ff
+}
+
+.tm-trichy-workflow-footer span {
+    color: #d7f258;
+    padding: 0 6px
+}
+
+.tm-trichy-practice-copy h2 {
+    margin-bottom: 18px
+}
+
+.tm-trichy-practice-copy>p {
+    line-height: 1.85;
+    color: #5e687a
+}
+
+.tm-trichy-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+    display: grid;
+    gap: 13px
+}
+
+.tm-trichy-check-list li {
+    line-height: 1.6;
+    color: #374256
+}
+
+.tm-trichy-check-list li:before {
+    content: '✓';
+    color: #3554a0;
+    font-weight: 900;
+    margin-right: 12px
+}
+
+.tm-trichy-course-section {
+    background: #f5f7fb
+}
+
+.tm-trichy-course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px
+}
+
+.tm-trichy-course-card {
+    background: #fff;
+    border: 1px solid #e4e9f2;
+    border-radius: 18px;
+    padding: 28px;
+    transition: transform .25s, box-shadow .25s;
+    display: flex;
+    flex-direction: column
+}
+
+.tm-trichy-course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px rgba(11, 42, 104, .11)
+}
+
+.tm-trichy-course-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+}
+
+.tm-trichy-course-number {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: #0b2a68;
+    color: #d7f258;
+    border-radius: 13px;
+    font-size: 12px;
+    font-weight: 900
+}
+
+.tm-trichy-course-tag {
+    background: #edf2ff;
+    color: #3554a0;
+    border-radius: 30px;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 800
+}
+
+.tm-trichy-course-card h3 {
+    font-size: 22px;
+    margin: 22px 0 12px
+}
+
+.tm-trichy-course-card p {
+    font-size: 14px;
+    color: #667085;
+    line-height: 1.8;
+    flex: 1;
+    margin: 0 0 22px
+}
+
+.tm-trichy-course-card a {
+    color: #0b2a68;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 850
+}
+
+.tm-trichy-course-card a span {
+    margin-left: 6px
+}
+
+.tm-trichy-benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px
+}
+
+.tm-trichy-benefit-card {
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid #e4e9f2;
+    background: #fff
+}
+
+.tm-trichy-benefit-card>span {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #0b2a68;
+    color: #d7f258;
+    font-weight: 900
+}
+
+.tm-trichy-benefit-card h3 {
+    font-size: 18px;
+    margin: 20px 0 10px
+}
+
+.tm-trichy-benefit-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #626b7b;
+    margin: 0
+}
+
+.tm-trichy-roadmap-section {
+    background: #f7f8fc
+}
+
+.tm-trichy-roadmap {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 75px;
+    align-items: start
+}
+
+.tm-trichy-roadmap-copy>p {
+    line-height: 1.85;
+    color: #626b7b;
+    margin-bottom: 25px
+}
+
+.tm-trichy-roadmap-steps {
+    display: grid;
+    gap: 23px
+}
+
+.tm-trichy-roadmap-steps article {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 23px;
+    border: 1px solid #e3e8f0;
+    background: #fff;
+    border-radius: 16px
+}
+
+.tm-trichy-roadmap-steps article>span {
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #0b2a68;
+    color: #d7f258;
+    font-weight: 900;
+    font-size: 12px
+}
+
+.tm-trichy-roadmap-steps h3 {
+    margin: 2px 0 8px;
+    font-size: 18px
+}
+
+.tm-trichy-roadmap-steps p {
+    margin: 0;
+    color: #626b7b;
+    line-height: 1.75;
+    font-size: 14px
+}
+
+.tm-trichy-career-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 65px;
+    align-items: center
+}
+
+.tm-trichy-career-grid>div:first-child p {
+    line-height: 1.8;
+    color: #bdc8df
+}
+
+.tm-trichy-career-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px
+}
+
+.tm-trichy-career-list>div {
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: rgba(255, 255, 255, .03)
+}
+
+.tm-trichy-career-list span {
+    color: #d7f258;
+    font-weight: 900
+}
+
+.tm-trichy-career-list strong {
+    font-size: 13px
+}
+
+.tm-trichy-certificate-section {
+    background: #fff
+}
+
+.tm-trichy-certificate-copy>p {
+    line-height: 1.85;
+    color: #626b7b;
+    margin-bottom: 25px
+}
+
+.tm-trichy-certificate-visual {
+    max-width: 550px;
+    margin: auto
+}
+
+.tm-trichy-certificate-card {
+    background: #fff;
+    border: 8px solid #0b2a68;
+    outline: 2px solid #d7f258;
+    outline-offset: -15px;
+    padding: 30px;
+    color: #0b2a68;
+    box-shadow: 0 25px 50px rgba(11, 42, 104, .14)
+}
+
+.tm-trichy-cert-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 900;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #abc4ff;
+    padding-bottom: 12px
+}
+
+.tm-trichy-cert-top span:last-child {
+    color: #b3c62e;
+    font-size: 24px
+}
+
+.tm-trichy-cert-inner {
+    text-align: center;
+    padding: 35px 12px
+}
+
+.tm-trichy-cert-label {
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: 800
+}
+
+.tm-trichy-cert-inner h3 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    margin: 12px 0
+}
+
+.tm-trichy-cert-line {
+    width: 80px;
+    height: 3px;
+    background: #d7f258;
+    margin: 20px auto
+}
+
+.tm-trichy-cert-inner p {
+    font-size: 14px;
+    letter-spacing: 1px
+}
+
+.tm-trichy-cert-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    text-align: left;
+    margin-top: 35px
+}
+
+.tm-trichy-cert-bottom span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px
+}
+
+.tm-trichy-cert-bottom strong {
+    display: block;
+    margin-top: 6px
+}
+
+.tm-trichy-cert-seal {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #d7f258;
+    font-size: 22px;
+    font-weight: 900
+}
+
+.tm-trichy-cert-note {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.7;
+    margin-top: 15px;
+    text-align: center
+}
+
+.tm-trichy-support-section {
+    background: #f5f7fb
+}
+
+.tm-trichy-support-inner {
+    text-align: center;
+    max-width: 850px
+}
+
+.tm-trichy-support-inner>p {
+    line-height: 1.8;
+    color: #626b7b
+}
+
+.tm-trichy-support-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px
+}
+
+.tm-trichy-support-pills span {
+    padding: 12px 18px;
+    border-radius: 40px;
+    background: #e9efff;
+    color: #0b2a68;
+    font-weight: 750;
+    font-size: 13px
+}
+
+.tm-trichy-faq-list {
+    max-width: 900px;
+    margin: auto;
+    border-top: 1px solid #e1e6ef
+}
+
+.tm-trichy-faq-list article {
+    border-bottom: 1px solid #e1e6ef
+}
+
+.tm-trichy-faq-list button {
+    width: 100%;
+    border: 0;
+    background: none;
+    padding: 22px 5px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    font: inherit;
+    font-weight: 800;
+    color: #172033;
+    cursor: pointer
+}
+
+.tm-trichy-faq-list button b {
+    color: #3554a0;
+    font-size: 24px
+}
+
+.tm-trichy-faq-answer p {
+    color: #626b7b;
+    line-height: 1.85;
+    padding: 0 5px 22px;
+    margin: 0
+}
+
+.tm-trichy-faq-open button {
+    color: #0b2a68
+}
+
+.tm-trichy-final-cta {
+    background: radial-gradient(circle at 80% 0, rgba(171, 196, 255, .17), transparent 35%), #0b2a68;
+    color: #fff;
+    text-align: center;
+    padding: 85px 0
+}
+
+.tm-trichy-final-cta h2 {
+    max-width: 800px;
+    margin: 0 auto 18px;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2
+}
+
+.tm-trichy-final-cta p {
+    max-width: 680px;
+    margin: 0 auto 30px;
+    color: #cbd7f2;
+    line-height: 1.85
+}
+
+@media(max-width:1000px) {
+
+    .tm-trichy-hero-grid,
+    .tm-trichy-intro-grid,
+    .tm-trichy-practice-grid,
+    .tm-trichy-split,
+    .tm-trichy-roadmap,
+    .tm-trichy-career-grid {
+        grid-template-columns: 1fr;
+        gap: 45px
+    }
+
+    .tm-trichy-module-grid,
+    .tm-trichy-benefit-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .tm-trichy-hero-grid {
+        gap: 50px
+    }
+
+    .tm-trichy-hero-copy {
+        max-width: 850px
+    }
+
+    .tm-trichy-form-wrap {
+        max-width: 680px
+    }
+
+    .tm-trichy-course-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .tm-trichy-roadmap-copy {
+        max-width: 800px
+    }
+}
+
+@media(max-width:650px) {
+    .tm-trichy-section {
+        padding: 62px 0
+    }
+
+    .tm-trichy-hero {
+        padding: 65px 0 55px
+    }
+
+    .tm-trichy-hero h1 {
+        font-size: 43px;
+        letter-spacing: -1.6px
+    }
+
+    .tm-trichy-hero-copy>p {
+        font-size: 16px
+    }
+
+    .tm-trichy-hero-actions {
+        flex-direction: column;
+        align-items: stretch
+    }
+
+    .tm-trichy-hero-statbar {
+        gap: 0;
+        margin-top: 32px
+    }
+
+    .tm-trichy-hero-statbar>div {
+        padding-right: 13px;
+        margin-right: 13px
+    }
+
+    .tm-trichy-hero-statbar strong {
+        font-size: 13px
+    }
+
+    .tm-trichy-hero-statbar span {
+        font-size: 10px
+    }
+
+    .tm-trichy-form-wrap {
+        padding: 23px
+    }
+
+    .tm-trichy-module-grid,
+    .tm-trichy-benefit-grid,
+    .tm-trichy-course-grid,
+    .tm-trichy-career-list {
+        grid-template-columns: 1fr
+    }
+
+    .tm-trichy-module-card,
+    .tm-trichy-benefit-card,
+    .tm-trichy-course-card {
+        padding: 23px
+    }
+
+    .tm-trichy-workflow-card {
+        padding: 24px
+    }
+
+    .tm-trichy-roadmap-steps article {
+        padding: 18px
+    }
+
+    .tm-trichy-certificate-card {
+        padding: 20px
+    }
+
+    .tm-trichy-cert-inner {
+        padding: 28px 5px
+    }
+
+    .tm-trichy-cert-inner h3 {
+        font-size: 34px
+    }
+
+    .tm-trichy-final-cta {
+        padding: 60px 0
+    }
+
+    .tm-trichy-section-heading {
+        margin-bottom: 35px
+    }
+
+    .tm-trichy-section-heading h2,
+    .tm-trichy-section h2 {
+        letter-spacing: -.8px
+    }
+}
+
+.tm-certificate-visual {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.tm-certificate-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(11, 42, 104, 0.15);
+}
+
+.tm-certificate-note {
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+}

@@ -1,1 +1,407 @@
-<p>tally-cuddalore works!</p>
+<main class="cud-page" id="tc-top">
+    <!-- HERO: enquiry form is intentionally placed here -->
+    <section class="cud-hero" aria-labelledby="cud-title">
+        <div class="cud-hero-shape cud-shape-one" aria-hidden="true"></div>
+        <div class="cud-hero-shape cud-shape-two" aria-hidden="true"></div>
+
+        <div class="cud-container cud-hero-grid">
+            <div class="cud-hero-content">
+                <p class="cud-eyebrow"><span class="cud-eyebrow-line"></span> RLT EDZARO · CUDDALORE</p>
+                <p class="cud-kicker">ACCOUNTING SKILLS FOR THE WAY BUSINESSES WORK</p>
+                <h1 id="cud-title">Learn TallyPrime. Understand accounts. <em>Build confidence.</em></h1>
+                <p class="cud-hero-description">
+                    Looking for a Tally training institute in Cuddalore? Start with the fundamentals of
+                    computerised accounting and work through practical examples in TallyPrime, GST,
+                    inventory and business reports.
+                </p>
+
+                <div class="cud-hero-actions">
+                    <a href="#tc-curriculum" class="cud-btn cud-btn-dark"
+                        (click)="scrollToSection('tc-curriculum', $event)">
+                        Explore the course <span aria-hidden="true">↘</span>
+                    </a>
+                    <a href="#tc-certificate" class="cud-underlink" (click)="scrollToSection('tc-certificate', $event)">
+                        Certificate details <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="cud-hero-facts">
+                    <div>
+                        <strong>01</strong>
+                        <span>Accounting basics</span>
+                    </div>
+                    <div>
+                        <strong>02</strong>
+                        <span>TallyPrime practice</span>
+                    </div>
+                    <div>
+                        <strong>03</strong>
+                        <span>Reports and review</span>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="cud-form-card" id="tc-enquiry" aria-labelledby="cud-form-title">
+                <div class="cud-form-card-head">
+                    <div>
+                        <p class="cud-form-overline">START WITH A CONVERSATION</p>
+                        <h2 id="cud-form-title">Find the right Tally course for you.</h2>
+                    </div>
+                    <span class="cud-form-mark" aria-hidden="true">✳</span>
+                </div>
+                <p class="cud-form-intro">
+                    Share your details and tell us what you want to learn. Our team can explain the
+                    available course options and next steps.
+                </p>
+
+                <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" novalidate>
+                    <div class="cud-field-row">
+                        <div class="cud-field">
+                            <label for="cud-name">Full name <span>*</span></label>
+                            <input id="cud-name" type="text" formControlName="name" placeholder="Your name"
+                                autocomplete="name" />
+                            <small class="cud-error" *ngIf="fieldHasError('name')">
+                                <span *ngIf="enquiryForm.get('name')?.hasError('required')">Please enter your
+                                    name.</span>
+                                <span *ngIf="enquiryForm.get('name')?.hasError('minlength')">Enter at least 2
+                                    characters.</span>
+                            </small>
+                        </div>
+
+                        <div class="cud-field">
+                            <label for="cud-phone">Mobile number <span>*</span></label>
+                            <input id="cud-phone" type="tel" formControlName="phone" placeholder="10-digit number"
+                                inputmode="numeric" autocomplete="tel" maxlength="10" />
+                            <small class="cud-error" *ngIf="fieldHasError('phone')">
+                                Enter a valid 10-digit Indian mobile number.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="cud-field">
+                        <label for="cud-email">Email address <span class="cud-optional">(optional)</span></label>
+                        <input id="cud-email" type="email" formControlName="email" placeholder="name@example.com"
+                            autocomplete="email" />
+                        <small class="cud-error" *ngIf="fieldHasError('email')">
+                            Enter a valid email address.
+                        </small>
+                    </div>
+
+                    <div class="cud-field">
+                        <label for="cud-course">Course interest <span>*</span></label>
+                        <select id="cud-course" formControlName="course">
+                            <option value="">Choose a course</option>
+                            <option *ngFor="let course of enquiryCourses" [value]="course">{{ course }}</option>
+                        </select>
+                        <small class="cud-error" *ngIf="fieldHasError('course')">
+                            Please choose a course or select “Not sure yet”.
+                        </small>
+                    </div>
+
+                    <div class="cud-field">
+                        <label for="cud-message">What would you like to know? <span
+                                class="cud-optional">(optional)</span></label>
+                        <textarea id="cud-message" rows="3" formControlName="message"
+                            placeholder="For example: syllabus, fees, batch timings or certificate"></textarea>
+                    </div>
+
+                    <button class="cud-btn cud-btn-submit" type="submit" [disabled]="isSubmitting">
+                        <span>{{ isSubmitting ? 'Sending your enquiry...' : 'Request course information' }}</span>
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                    <p class="cud-form-status" *ngIf="formMessage" role="status" aria-live="polite"
+                        [class.cud-status-error]="formHasError">
+                        {{ formMessage }}
+                    </p>
+                    <p class="cud-form-footnote">Your information will be used to respond to this enquiry.</p>
+                </form>
+            </aside>
+        </div>
+
+        <div class="cud-hero-bottom">
+            <div class="cud-container cud-bottom-inner">
+                <span>LEARN THE PROCESS</span>
+                <span class="cud-bottom-rule"></span>
+                <span>PRACTISE ENTRIES</span>
+                <span class="cud-bottom-rule"></span>
+                <span>READ THE REPORTS</span>
+                <span class="cud-bottom-rule"></span>
+                <span>GROW YOUR SKILLS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIRECT ANSWER FOR SEARCH AND AI SUMMARIES -->
+    <section class="cud-intro-section" id="tc-overview">
+        <div class="cud-container cud-intro-grid">
+            <div class="cud-intro-label">
+                <span class="cud-section-index">01 / THE OVERVIEW</span>
+                <span class="cud-orange-dash"></span>
+            </div>
+            <div class="cud-intro-main">
+                <h2>What is covered in Tally training in Cuddalore?</h2>
+                <p>
+                    Tally training teaches learners how to maintain business accounts using accounting
+                    software. At RLT Edzaro, the learning topics can include company creation, ledger
+                    management, voucher entries, sales and purchase records, GST-related workflows,
+                    inventory and financial reports. The modules covered depend on the programme selected.
+                </p>
+                <a href="#tc-curriculum" class="cud-inline-link" (click)="scrollToSection('tc-curriculum', $event)">
+                    See the learning topics <span aria-hidden="true">↓</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURRICULUM -->
+    <section class="cud-curriculum-section" id="tc-curriculum">
+        <div class="cud-container">
+            <div class="cud-section-heading">
+                <div>
+                    <span class="cud-section-index">02 / THE SYLLABUS</span>
+                    <h2>Understand the work behind each entry.</h2>
+                </div>
+                <p>
+                    The aim is to connect the accounting concept with the action inside TallyPrime.
+                    Start with the basics, practise a transaction and learn how to check the result.
+                </p>
+            </div>
+
+            <div class="cud-curriculum-grid">
+                <article class="cud-module-card" *ngFor="let module of modules; let i = index">
+                    <div class="cud-module-top">
+                        <span class="cud-module-number">0{{ i + 1 }}</span>
+                        <span class="cud-module-icon" aria-hidden="true">{{ module.icon }}</span>
+                    </div>
+                    <h3>{{ module.title }}</h3>
+                    <p>{{ module.description }}</p>
+                    <span class="cud-module-tag">{{ module.tag }}</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNING APPROACH -->
+    <section class="cud-practice-section">
+        <div class="cud-container cud-practice-layout">
+            <div class="cud-practice-copy">
+                <span class="cud-section-index">03 / THE LEARNING METHOD</span>
+                <h2>From a blank company file to a checked report.</h2>
+                <p>
+                    Software knowledge becomes useful when you can follow a task from beginning to end.
+                    A structured practice routine helps you see how one entry affects the next step.
+                </p>
+                <a href="#tc-enquiry" class="cud-btn cud-btn-outline" (click)="scrollToSection('tc-enquiry', $event)">
+                    Ask about the training <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="cud-practice-list">
+                <article class="cud-practice-item" *ngFor="let stage of practiceStages; let i = index">
+                    <span class="cud-stage-number">0{{ i + 1 }}</span>
+                    <div>
+                        <h3>{{ stage.title }}</h3>
+                        <p>{{ stage.description }}</p>
+                    </div>
+                    <span class="cud-stage-arrow" aria-hidden="true">↗</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNER TYPES -->
+    <section class="cud-learners-section">
+        <div class="cud-container">
+            <div class="cud-learners-heading">
+                <span class="cud-section-index">04 / WHO IT MAY SUIT</span>
+                <h2>There is more than one reason to learn Tally.</h2>
+                <p>
+                    The right starting point depends on your current knowledge and the kind of work
+                    you want to understand.
+                </p>
+            </div>
+            <div class="cud-learner-grid">
+                <article *ngFor="let learner of learnerProfiles" class="cud-learner-card">
+                    <span class="cud-learner-symbol" aria-hidden="true">{{ learner.symbol }}</span>
+                    <h3>{{ learner.title }}</h3>
+                    <p>{{ learner.description }}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSE PATHWAYS -->
+    <section class="cud-pathways-section" id="tc-pathways">
+        <div class="cud-container">
+            <div class="cud-section-heading cud-pathways-heading">
+                <div>
+                    <span class="cud-section-index">05 / COURSE OPTIONS</span>
+                    <h2>Choose a starting point that makes sense.</h2>
+                </div>
+                <p>
+                    You can discuss your current accounting knowledge with the team before selecting
+                    a course. Confirm the latest syllabus, duration and fee before enrolling.
+                </p>
+            </div>
+
+            <div class="cud-pathway-grid">
+                <article class="cud-pathway-card" *ngFor="let item of coursePaths; let i = index">
+                    <span class="cud-pathway-label">{{ item.label }}</span>
+                    <div class="cud-pathway-count">0{{ i + 1 }}</div>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description }}</p>
+                    <ul>
+                        <li *ngFor="let point of item.points">{{ point }}</li>
+                    </ul>
+                    <a [routerLink]="item.route" class="cud-pathway-link">
+                        Course details <span aria-hidden="true">↗</span>
+                    </a>
+                </article>
+            </div>
+            <p class="cud-disclaimer">
+                Course names and modules shown here are learning pathways. Confirm the exact programme
+                name and current availability with RLT Edzaro.
+            </p>
+        </div>
+    </section>
+
+    <!-- CAREER CONTEXT -->
+    <section class="cud-career-section">
+        <div class="cud-container cud-career-layout">
+            <div>
+                <span class="cud-section-index">06 / SKILLS IN CONTEXT</span>
+                <h2>Where can accounting software skills be useful?</h2>
+            </div>
+            <div class="cud-career-copy">
+                <p>
+                    Tally and accounting knowledge may support work involving day-to-day entries,
+                    billing, stock records and basic accounts administration. Employers may look for
+                    additional skills and experience depending on the role.
+                </p>
+                <div class="cud-role-list">
+                    <span *ngFor="let role of careerRoles">{{ role }}</span>
+                </div>
+                <small>Training is a learning step, not a guarantee of employment or a particular salary.</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATE -->
+    <section class="cud-certificate-section" id="tc-certificate">
+        <div class="cud-container cud-certificate-grid">
+            <div class="cud-certificate-copy">
+                <span class="cud-section-index">07 / CERTIFICATE DETAILS</span>
+                <p class="cud-certificate-label">RLT EDZARO · TALLY EDUCATION</p>
+                <h2>Know what your course certificate represents.</h2>
+                <p>
+                    RLT Edzaro is an authorised partner of Tally Education. Certificate availability,
+                    the issuing organisation and eligibility requirements can differ by programme.
+                    Before joining, ask the team which certificate is linked to your selected course
+                    and whether an assessment or other completion criteria apply.
+                </p>
+                <ul class="cud-certificate-checklist">
+                    <li *ngFor="let detail of certificateNotes">
+                        <span aria-hidden="true">✓</span>{{ detail }}
+                    </li>
+                </ul>
+                <a href="#tc-enquiry" class="cud-inline-link" (click)="scrollToSection('tc-enquiry', $event)">
+                    Ask about the certificate <span aria-hidden="true">↗</span>
+                </a>
+                <p class="cud-certificate-note">
+                    The image is provided as a document preview. It should not be treated as proof
+                    that a learner has completed a course or is eligible for a certificate.
+                </p>
+            </div>
+
+            <div class="cud-certificate-display">
+                <div class="cud-certificate-paper">
+                    <div class="cud-paper-top">
+                        <span>RLT EDZARO</span>
+                        <span>PARTNER DOCUMENT</span>
+                    </div>
+                    <img *ngIf="showCertificateImage" [src]="certificateImage"
+                        alt="Tally Education authorised partner certificate for RLT Edzaro" loading="lazy"
+                        (error)="onCertificateImageError()" />
+                    <div class="cud-certificate-fallback" *ngIf="!showCertificateImage">
+                        <span aria-hidden="true">✳</span>
+                        <strong>Certificate image not found</strong>
+                        <p>Update the image path in the TypeScript file to match your certificate image in the public
+                            assets folder.</p>
+                    </div>
+                    <div class="cud-paper-bottom">
+                        <span>DOCUMENT PREVIEW</span>
+                        <span>CHECK COURSE ELIGIBILITY</span>
+                    </div>
+                </div>
+                <span class="cud-paper-shadow" aria-hidden="true"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNING JOURNEY SECTION -->
+    <section class="cud-local-section">
+        <div class="cud-container cud-local-grid">
+
+            <div class="cud-local-stamp" aria-hidden="true">
+                <span>LEARN BY DOING</span>
+                <strong>ACCOUNTING</strong>
+                <i></i>
+                <small>CONCEPTS · PRACTICE · REPORTS</small>
+            </div>
+
+            <div class="cud-local-copy">
+                <span class="cud-section-index">08 / YOUR LEARNING JOURNEY</span>
+
+                <h2>Turn accounting knowledge into practical software skills.</h2>
+
+                <p>
+                    Learning TallyPrime is about more than knowing where to find
+                    different features. It is about understanding how business
+                    transactions are recorded, how accounts are organised and
+                    how financial reports help explain business activity.
+                </p>
+
+                <p>
+                    Before choosing a training programme, take a closer look at
+                    its syllabus, practical exercises, software coverage and
+                    learning support. A clear learning path can help you build
+                    confidence with each accounting task, from creating ledgers
+                    to reviewing reports.
+                </p>
+
+                <a href="#tc-enquiry" class="cud-btn cud-btn-dark" (click)="scrollToSection('tc-enquiry', $event)">
+                    Discuss Your Learning Goals
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="cud-faq-section" id="tc-faq">
+        <div class="cud-container cud-faq-grid">
+            <div class="cud-faq-intro">
+                <span class="cud-section-index">09 / QUICK ANSWERS</span>
+                <h2>Questions learners often ask.</h2>
+                <p>Check these details while comparing a Tally course in Cuddalore.</p>
+                <a href="#tc-enquiry" class="cud-inline-link" (click)="scrollToSection('tc-enquiry', $event)">
+                    Have another question? <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="cud-faq-list">
+                <details class="cud-faq-item" *ngFor="let faq of faqs">
+                    <summary>
+                        <span>{{ faq.question }}</span>
+                        <span class="cud-faq-plus" aria-hidden="true"></span>
+                    </summary>
+                    <p>{{ faq.answer }}</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+
+</main>

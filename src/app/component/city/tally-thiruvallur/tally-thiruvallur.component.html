@@ -1,1 +1,457 @@
-<p>tally-thiruvallur works!</p>
+<main class="tt-page">
+    <!-- HERO -->
+    <section class="tt-hero">
+        <div class="tt-hero-orbit tt-orbit-one"></div>
+        <div class="tt-hero-orbit tt-orbit-two"></div>
+
+        <div class="tt-container tt-hero-grid">
+            <div class="tt-hero-copy">
+                <p class="tt-kicker"><span class="tt-kicker-dot"></span> TALLY & ACCOUNTING SOFTWARE LEARNING</p>
+                <h1>Make sense of business accounts. <span>Learn TallyPrime step by step.</span></h1>
+                <p class="tt-hero-description">
+                    Looking for a Tally training institute in Thiruvallur? Explore accounting fundamentals,
+                    TallyPrime operations, GST-related entries, inventory records and financial reports
+                    through a structured course pathway at RLT Edzaro.
+                </p>
+
+                <div class="tt-hero-actions">
+                    <button type="button" class="tt-button tt-button-lime" (click)="scrollToEnquiry()">Talk to a course
+                        advisor <span>↗</span></button>
+                    <a class="tt-text-link" routerLink="/courses">See course options <span>↓</span></a>
+                </div>
+
+                <div class="tt-hero-meta">
+                    <div class="tt-meta-mark">01</div>
+                    <p><strong>Start with the work, not just the software.</strong><br>Understand why transactions are
+                        recorded and how reports use that information.</p>
+                </div>
+            </div>
+
+            <aside class="tt-enquiry-panel" id="tt-enquiry">
+                <div class="tt-panel-topline"><span>COURSE ENQUIRY</span><span class="tt-panel-index">RLT / TALLY</span>
+                </div>
+                <h2>Find a course that fits your next step.</h2>
+                <p class="tt-panel-intro">Tell us what you want to learn. Our team can share relevant course and batch
+                    information.</p>
+
+                <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" novalidate>
+                    <div class="tt-field">
+                        <label for="tt-name">Your name</label>
+                        <input id="tt-name" type="text" formControlName="name" autocomplete="name"
+                            placeholder="Enter your full name">
+                        <small class="tt-field-error" *ngIf="showFieldError('name')">Please enter your name (at least 2
+                            characters).</small>
+                    </div>
+
+                    <div class="tt-form-row">
+                        <div class="tt-field">
+                            <label for="tt-phone">Mobile number</label>
+                            <input id="tt-phone" type="tel" formControlName="phone" inputmode="numeric" maxlength="10"
+                                autocomplete="tel" placeholder="10-digit number">
+                            <small class="tt-field-error" *ngIf="showFieldError('phone')">Enter a valid 10-digit mobile
+                                number.</small>
+                        </div>
+                        <div class="tt-field">
+                            <label for="tt-email">Email address</label>
+                            <input id="tt-email" type="email" formControlName="email" autocomplete="email"
+                                placeholder="you@example.com">
+                            <small class="tt-field-error" *ngIf="showFieldError('email')">Enter a valid email
+                                address.</small>
+                        </div>
+                    </div>
+
+                    <div class="tt-field">
+                        <label for="tt-course">Course you are interested in</label>
+                        <select id="tt-course" formControlName="course">
+                            <option value="">Choose a course</option>
+                            <option *ngFor="let course of courses" [value]="course.title">{{ course.title }}</option>
+                            <option value="Need course guidance">I need course guidance</option>
+                        </select>
+                        <small class="tt-field-error" *ngIf="showFieldError('course')">Please select a course or course
+                            guidance.</small>
+                    </div>
+
+                    <div class="tt-field">
+                        <label for="tt-message">What would you like to know? <span>(optional)</span></label>
+                        <textarea id="tt-message" rows="3" formControlName="message"
+                            placeholder="For example: beginner course, GST topics, batch details..."></textarea>
+                    </div>
+
+                    <p class="tt-form-error" *ngIf="formError" role="alert">{{ formError }}</p>
+                    <p class="tt-form-success" *ngIf="formMessage" role="status">{{ formMessage }}</p>
+
+                    <button class="tt-button tt-button-lime tt-submit" type="submit" [disabled]="isSubmitting">
+                        {{ isSubmitting ? 'Sending enquiry...' : 'Submit enquiry' }} <span>↗</span>
+                    </button>
+                    <p class="tt-privacy-note">Your details are used to respond to this course enquiry.</p>
+                </form>
+            </aside>
+        </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="tt-trust-strip" aria-label="RLT Edzaro learning credentials and course focus">
+        <div class="tt-container tt-trust-grid">
+            <div class="tt-trust-item tt-trust-partner">
+                <span class="tt-trust-icon">✓</span>
+                <div><strong>Authorised Tally Education Partner</strong><small>RLT Edzaro</small></div>
+            </div>
+            <div class="tt-trust-item">
+                <span class="tt-trust-icon">⌘</span>
+                <div><strong>TallyPrime learning</strong><small>Software-based topics</small></div>
+            </div>
+            <div class="tt-trust-item">
+                <span class="tt-trust-icon">₹</span>
+                <div><strong>Accounting and GST</strong><small>Business-related workflows</small></div>
+            </div>
+            <div class="tt-trust-item">
+                <span class="tt-trust-icon">↗</span>
+                <div><strong>Course guidance</strong><small>Choose a suitable level</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCAL INTRO -->
+    <section class="tt-section tt-intro-section">
+        <div class="tt-container tt-intro-layout">
+            <div class="tt-section-label-block">
+                <p class="tt-eyebrow">01 / THE LEARNING CONTEXT</p>
+                <h2>Accounting knowledge is useful when you know how to apply it.</h2>
+                <div class="tt-short-rule"></div>
+            </div>
+            <div class="tt-intro-copy">
+                <p>Every business has to keep track of money coming in, payments going out, purchases, sales and
+                    outstanding balances. Accounting software brings these records into an organised system, but
+                    understanding the accounting behind each entry matters just as much as knowing where to click.</p>
+                <p>Our Tally course information for learners in Thiruvallur focuses on the connection between accounting
+                    concepts and software tasks. You can explore the starting level that matches your background,
+                    whether you are new to accounts or already familiar with bookkeeping.</p>
+                <p class="tt-intro-note"><strong>What this page helps you do:</strong> compare course pathways,
+                    understand the topics covered and send an enquiry before making a decision.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO IS IT FOR -->
+    <section class="tt-section tt-audience-section">
+        <div class="tt-container">
+            <div class="tt-section-heading tt-heading-split">
+                <div>
+                    <p class="tt-eyebrow">02 / WHO CAN START</p>
+                    <h2>Different starting points. A clearer way to learn.</h2>
+                </div>
+                <p>Tally and accounting software learning can be relevant to people with different goals. The right
+                    course depends on what you already know and what you want to practise.</p>
+            </div>
+
+            <div class="tt-audience-grid">
+                <article class="tt-audience-card" *ngFor="let audience of audiences; let i = index">
+                    <span class="tt-audience-number">0{{ i + 1 }}</span>
+                    <h3>{{ audience.title }}</h3>
+                    <p>{{ audience.description }}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPIC CURRICULUM -->
+    <section class="tt-section tt-topics-section">
+        <div class="tt-container">
+            <div class="tt-section-heading tt-heading-centered">
+                <p class="tt-eyebrow">03 / WHAT YOU CAN STUDY</p>
+                <h2>Follow the information through the accounting cycle.</h2>
+                <p>These learning areas show how everyday entries connect with business records and financial reports.
+                    The exact syllabus depends on the course selected.</p>
+            </div>
+
+            <div class="tt-topic-list">
+                <article class="tt-topic-row" *ngFor="let topic of topics">
+                    <div class="tt-topic-code">{{ topic.number }}</div>
+                    <div class="tt-topic-main">
+                        <h3>{{ topic.title }}</h3>
+                        <p>{{ topic.description }}</p>
+                    </div>
+                    <div class="tt-topic-tag">{{ topic.category }}</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRACTICAL SCENARIO -->
+    <section class="tt-section tt-scenario-section">
+        <div class="tt-container tt-scenario-layout">
+            <div class="tt-scenario-visual">
+                <div class="tt-paper-card">
+                    <div class="tt-paper-head"><span>ILLUSTRATIVE BUSINESS EXERCISE</span><b>01—04</b></div>
+                    <div class="tt-paper-title">A transaction<br><em>becomes a report.</em></div>
+                    <div class="tt-paper-flow">
+                        <div class="tt-paper-flow-item"><span>01</span>
+                            <div><b>Business event</b><small>A sale, purchase or payment</small></div>
+                        </div>
+                        <div class="tt-paper-flow-line"></div>
+                        <div class="tt-paper-flow-item"><span>02</span>
+                            <div><b>Accounting entry</b><small>Select the relevant voucher</small></div>
+                        </div>
+                        <div class="tt-paper-flow-line"></div>
+                        <div class="tt-paper-flow-item"><span>03</span>
+                            <div><b>Organised record</b><small>Ledger and related details</small></div>
+                        </div>
+                        <div class="tt-paper-flow-line"></div>
+                        <div class="tt-paper-flow-item"><span>04</span>
+                            <div><b>Report review</b><small>Check the recorded result</small></div>
+                        </div>
+                    </div>
+                    <p class="tt-paper-footnote">A sample learning sequence, not a live accounting record.</p>
+                </div>
+            </div>
+
+            <div class="tt-scenario-copy">
+                <p class="tt-eyebrow">04 / LEARN BY CONNECTING THE STEPS</p>
+                <h2>Do more than memorise voucher names.</h2>
+                <p>Imagine a small business purchasing goods from a supplier and later selling them to a customer. A
+                    learner needs to understand which accounts are affected, how the transaction is entered and where
+                    the information appears in the reports.</p>
+                <p>Exercises built around this kind of sequence can make software lessons easier to understand. They
+                    also give learners a way to practise checking entries instead of treating every screen as a separate
+                    task.</p>
+                <ul class="tt-check-list">
+                    <li>Identify the business event</li>
+                    <li>Choose the relevant accounting entry</li>
+                    <li>Review ledger and inventory details</li>
+                    <li>Check the impact in the reports</li>
+                </ul>
+                <button type="button" class="tt-button tt-button-navy" (click)="scrollToEnquiry()">Ask about practical
+                    topics <span>↗</span></button>
+            </div>
+        </div>
+    </section>
+    <section class="tm-trichy-section tm-trichy-certificate-section">
+        <div class="tm-trichy-container tm-trichy-split tm-certificate-layout">
+
+            <!-- LEFT CONTENT -->
+            <div class="tm-trichy-certificate-copy">
+
+                <span class="tm-trichy-eyebrow tm-trichy-eyebrow-dark">
+                    LEARNING RECOGNITION
+                </span>
+
+                <h2>
+                    Make your accounting skills part of your professional journey
+                </h2>
+
+                <p>
+                    Completing a Tally course is an opportunity to bring together
+                    the accounting concepts and software skills you have developed.
+                    Explore the certificate information associated with your
+                    selected training programme at RLT Edzaro.
+                </p>
+
+                <p>
+                    Before enrolling, understand the course completion process,
+                    assessment requirements and certificate issuing authority.
+                    Our team can guide you through the relevant details.
+                </p>
+
+                <div class="tm-certificate-highlights">
+
+                    <div class="tm-certificate-highlight">
+                        <span class="tm-certificate-check">✓</span>
+                        <div>
+                            <strong>Course completion details</strong>
+                            <small>Understand the applicable completion requirements.</small>
+                        </div>
+                    </div>
+
+                    <div class="tm-certificate-highlight">
+                        <span class="tm-certificate-check">✓</span>
+                        <div>
+                            <strong>Assessment information</strong>
+                            <small>Know the assessment process for your selected programme.</small>
+                        </div>
+                    </div>
+
+                    <div class="tm-certificate-highlight">
+                        <span class="tm-certificate-check">✓</span>
+                        <div>
+                            <strong>Certificate guidance</strong>
+                            <small>Clarify the issuing authority and certificate eligibility.</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="button" class="tm-trichy-btn tm-trichy-btn-blue tm-certificate-btn"
+                   >
+
+                    Enquire about certification
+                    <span>↗</span>
+
+                </button>
+
+            </div>
+
+            <!-- RIGHT CERTIFICATE IMAGE -->
+            <div class="tm-certificate-visual">
+
+                <div class="tm-certificate-image-card">
+
+                    <div class="tm-certificate-image-header">
+                        <span>RLT EDZARO</span>
+                        <span class="tm-certificate-status">
+                            <i></i> CERTIFICATE PREVIEW
+                        </span>
+                    </div>
+
+                    <div class="tm-certificate-image-wrap">
+
+                        <img src="Cert/tally-authorised-certificate.jpg"
+                            alt="Tally course certificate displayed by RLT Edzaro" class="tm-certificate-image"
+                            loading="lazy" decoding="async" />
+
+                    </div>
+
+                    <div class="tm-certificate-image-footer">
+                        <span>ACCOUNTING & TALLY TRAINING</span>
+                        <span>COURSE RECOGNITION</span>
+                    </div>
+
+                </div>
+
+                <p class="tm-certificate-note">
+                    Certificate eligibility, assessment and issuance are
+                    subject to the requirements of the applicable programme.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- COURSE PATHWAYS -->
+    <section class="tt-section tt-course-section" id="tt-course-list">
+        <div class="tt-container">
+            <div class="tt-section-heading tt-heading-split">
+                <div>
+                    <p class="tt-eyebrow">05 / COURSE PATHWAYS</p>
+                    <h2>Compare the Tally course options.</h2>
+                </div>
+                <p>Choose a starting point based on your current knowledge. Open an individual course page for more
+                    information, or use the enquiry form if you are unsure which one to select.</p>
+            </div>
+
+            <div class="tt-course-grid">
+                <article class="tt-course-card" *ngFor="let course of courses; let i = index">
+                    <div class="tt-course-card-head"><span>COURSE / 0{{ i + 1 }}</span><b>{{ course.level }}</b></div>
+                    <h3>{{ course.title }}</h3>
+                    <p>{{ course.description }}</p>
+                    <div class="tt-course-includes"><span *ngFor="let item of course.highlights">{{ item }}</span></div>
+                    <a [routerLink]="course.route" class="tt-course-link">View course details <span>↗</span></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW TO CHOOSE -->
+    <section class="tt-section tt-choice-section">
+        <div class="tt-container tt-choice-layout">
+            <div class="tt-choice-heading">
+                <p class="tt-eyebrow">06 / SELECTING A COURSE</p>
+                <h2>Not sure where to begin?</h2>
+                <p>Use these questions to make your enquiry more specific. You do not need to know every course name
+                    before speaking with the team.</p>
+            </div>
+            <div class="tt-choice-steps">
+                <article *ngFor="let item of choiceSteps"><span>{{ item.number }}</span>
+                    <div>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.description }}</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKPLACE APPLICATION -->
+    <section class="tt-section tt-career-section">
+        <div class="tt-container">
+            <div class="tt-career-intro">
+                <p class="tt-eyebrow">07 / WHERE THE SKILLS MAY BE USED</p>
+                <h2>Accounting software knowledge can support a range of office tasks.</h2>
+                <p>These are examples of roles where accounting and record-keeping skills may be relevant. A course does
+                    not guarantee employment; employers may also expect education, experience and wider workplace
+                    skills.</p>
+            </div>
+            <div class="tt-role-grid">
+                <article *ngFor="let role of roles"><span>{{ role.code }}</span>
+                    <h3>{{ role.title }}</h3>
+                    <p>{{ role.description }}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST / TRANSPARENCY -->
+    <section class="tt-section tt-trust-section">
+        <div class="tt-container tt-trust-panel">
+            <div class="tt-trust-copy">
+                <p class="tt-eyebrow">08 / KNOW WHO YOU ARE LEARNING WITH</p>
+                <h2>Course information you can check before you enrol.</h2>
+                <p>RLT Edzaro is an authorised Tally Education Partner. Before choosing a programme, ask for the current
+                    syllabus, course duration, fee details, batch availability and the applicable certificate or
+                    assessment requirements.</p>
+                <p>We recommend confirming the details for your selected course directly with the institute so you can
+                    make a decision with clear information.</p><button type="button" class="tt-button tt-button-lime"
+                    (click)="scrollToEnquiry()">Request course details <span>↗</span></button>
+            </div>
+            <div class="tt-trust-checks">
+                <div><span>01</span>
+                    <div><strong>Partner status</strong><small>Authorised Tally Education Partner</small></div>
+                </div>
+                <div><span>02</span>
+                    <div><strong>Course clarity</strong><small>Ask for the syllabus and learning coverage</small></div>
+                </div>
+                <div><span>03</span>
+                    <div><strong>Fee transparency</strong><small>Confirm current fees and any applicable charges</small>
+                    </div>
+                </div>
+                <div><span>04</span>
+                    <div><strong>Completion details</strong><small>Check assessment and certificate conditions</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="tt-section tt-faq-section">
+        <div class="tt-container tt-faq-layout">
+            <div class="tt-faq-heading">
+                <p class="tt-eyebrow">09 / COMMON QUESTIONS</p>
+                <h2>Questions about Tally training in Thiruvallur.</h2>
+                <p>Review these answers before sending your course enquiry.</p>
+                <div class="tt-faq-help"><strong>Still deciding?</strong><button type="button"
+                        (click)="scrollToEnquiry()">Ask for course guidance ↗</button></div>
+            </div>
+            <div class="tt-faq-list">
+                <article *ngFor="let faq of faqs; let i = index" [class.tt-faq-open]="activeFaq === i"><button
+                        type="button" (click)="toggleFaq(i)" [attr.aria-expanded]="activeFaq === i"><span>{{
+                            faq.question }}</span><b>{{ activeFaq === i ? '−' : '+' }}</b></button>
+                    <div class="tt-faq-answer" *ngIf="activeFaq === i">
+                        <p>{{ faq.answer }}</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="tt-final-cta">
+        <div class="tt-container">
+            <p class="tt-eyebrow">YOUR NEXT STEP</p>
+            <h2>Find the Tally learning path that makes sense for you.</h2>
+            <p>Share your learning goal with RLT Edzaro and ask about course content, schedules and enrolment
+                information for learners in Thiruvallur.</p><button type="button" class="tt-button tt-button-lime"
+                (click)="scrollToEnquiry()">Send a course enquiry <span>↗</span></button>
+        </div>
+    </section>
+</main>

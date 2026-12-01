@@ -1,1 +1,260 @@
-<p>tally-trichy works!</p>
+<section class="tm-trichy-hero" id="tm-trichy-particles">
+    <div class="tm-trichy-hero-overlay"></div>
+    <div class="tm-trichy-container tm-trichy-hero-grid">
+        <div class="tm-trichy-hero-copy">
+            <span class="tm-trichy-eyebrow">ACCOUNTING SOFTWARE TRAINING · TIRUCHIRAPPALLI</span>
+            <h1>Build your accounting skills with <span>Tally training in Trichy</span></h1>
+            <p>Explore TallyPrime, accounting fundamentals, GST workflows, inventory and business reporting through a
+                structured learning path designed around practical tasks.</p>
+            <div class="tm-trichy-hero-actions">
+                <button type="button" class="tm-trichy-btn tm-trichy-btn-lime" (click)="scrollToForm()">Enquire about
+                    courses <span>↗</span></button>
+                <a href="#tm-trichy-courses" class="tm-trichy-btn tm-trichy-btn-outline">Explore courses</a>
+            </div>
+            <div class="tm-trichy-hero-points">
+                <span><i>✓</i> Software-oriented learning</span><span><i>✓</i> Accounting practice</span><span><i>✓</i>
+                    Course guidance</span>
+            </div>
+            <div class="tm-trichy-hero-statbar">
+                <div><strong>Accounting</strong><span>Fundamentals</span></div>
+                <div><strong>TallyPrime</strong><span>Software skills</span></div>
+                <div><strong>GST</strong><span>Workflows</span></div>
+            </div>
+        </div>
+        <div class="tm-trichy-form-wrap" id="tm-trichy-enquiry">
+            <div class="tm-trichy-form-heading">
+                <span class="tm-trichy-form-kicker">GET COURSE INFORMATION</span>
+                <h2>Start your enquiry</h2>
+                <p>Share your details to learn about course options and training information.</p>
+            </div>
+            <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" class="tm-trichy-form">
+                <label>Full name<input formControlName="name" type="text" autocomplete="name"
+                        placeholder="Enter your name"></label>
+                <label>Mobile number<input formControlName="phone" type="tel" maxlength="10" autocomplete="tel"
+                        placeholder="10-digit mobile number"></label>
+                <label>Email address<input formControlName="email" type="email" autocomplete="email"
+                        placeholder="Enter your email"></label>
+                <label>Course interested in<select formControlName="course">
+                        <option value="">Select a course</option>
+                        <option>Tally Essential</option>
+                        <option>TallyPrime</option>
+                        <option>Tally Professional</option>
+                        <option>GST Simulation</option>
+                        <option>Master Accountant</option>
+                        <option>Payroll & Income Tax</option>
+                        <option>Other</option>
+                    </select></label>
+                <label>Message (optional)<textarea formControlName="message" rows="2"
+                        placeholder="Tell us what you would like to learn"></textarea></label>
+                <p class="tm-trichy-form-error" *ngIf="formError">{{formError}}</p>
+                <p class="tm-trichy-form-success" *ngIf="formMessage">{{formMessage}}</p>
+                <button class="tm-trichy-btn tm-trichy-btn-lime tm-trichy-submit" type="submit"
+                    [disabled]="isSubmitting">{{isSubmitting ? 'Submitting...' : 'Submit enquiry'}}
+                    <span>↗</span></button>
+                <small>By submitting, you agree to be contacted regarding your enquiry.</small>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-section tm-trichy-intro">
+    <div class="tm-trichy-container tm-trichy-intro-grid">
+        <div class="tm-trichy-intro-heading">
+            <span class="tm-trichy-eyebrow tm-trichy-eyebrow-dark">LEARN WITH A PURPOSE</span>
+            <h2>Accounting software skills for today's business workflows</h2>
+            <div class="tm-trichy-heading-rule"></div>
+        </div>
+        <div class="tm-trichy-intro-copy">
+            <p>Accounting teams use software to organise transactions, maintain records, manage stock information and
+                review reports. Understanding how these processes connect can help learners build a useful foundation
+                for accounts and administrative work.</p>
+            <p>RLT Edzaro's Tally learning options in Trichy help learners explore accounting concepts and software
+                workflows. Course selection can be based on prior knowledge, preferred topics and career objectives.</p>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-section tm-trichy-dark-section tm-trichy-modules">
+    <div class="tm-trichy-container">
+        <div class="tm-trichy-section-heading">
+            <span class="tm-trichy-eyebrow">LEARNING CONTENT</span>
+            <h2>Explore the topics covered in accounting software training</h2>
+            <p>Build familiarity with the areas that connect software operation with practical accounting tasks.</p>
+        </div>
+        <div class="tm-trichy-module-grid">
+            <article class="tm-trichy-module-card" *ngFor="let module of learningModules">
+                <div class="tm-trichy-module-top"><span>{{module.number}}</span><b>{{module.icon}}</b></div>
+                <h3>{{module.title}}</h3>
+                <p>{{module.details}}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-section tm-trichy-practice">
+    <div class="tm-trichy-container tm-trichy-practice-grid">
+        <div class="tm-trichy-practice-visual">
+            <div class="tm-trichy-workflow-card">
+                <div class="tm-trichy-workflow-header"><span>ACCOUNTING WORKFLOW</span><span
+                        class="tm-trichy-live-dot"></span></div>
+                <div class="tm-trichy-workflow-item"><span class="tm-trichy-workflow-icon">01</span>
+                    <div><strong>Record transactions</strong><small>Vouchers & entries</small></div><b>→</b>
+                </div>
+                <div class="tm-trichy-workflow-item"><span class="tm-trichy-workflow-icon">02</span>
+                    <div><strong>Organise records</strong><small>Ledgers & stock</small></div><b>→</b>
+                </div>
+                <div class="tm-trichy-workflow-item"><span class="tm-trichy-workflow-icon">03</span>
+                    <div><strong>Review information</strong><small>GST & reports</small></div><b>→</b>
+                </div>
+                <div class="tm-trichy-workflow-footer">Learn <span>•</span> Practise <span>•</span> Review</div>
+            </div>
+        </div>
+        <div class="tm-trichy-practice-copy">
+            <span class="tm-trichy-eyebrow tm-trichy-eyebrow-dark">PRACTICAL LEARNING</span>
+            <h2>Connect lessons with everyday business tasks</h2>
+            <p>Software practice can make accounting concepts easier to relate to business operations. Work through
+                common processes, understand the purpose of each entry and explore how records are reflected in reports.
+            </p>
+            <ul class="tm-trichy-check-list">
+                <li>Practice with common voucher types</li>
+                <li>Understand ledger organisation</li>
+                <li>Explore inventory and GST-related workflows</li>
+                <li>Review accounting reports</li>
+                <li>Connect transactions to business scenarios</li>
+            </ul>
+            <button class="tm-trichy-btn tm-trichy-btn-blue" (click)="scrollToForm()">Ask about practical training
+                ↗</button>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-section tm-trichy-course-section" id="tm-trichy-courses">
+    <div class="tm-trichy-container">
+        <div class="tm-trichy-section-heading tm-trichy-section-heading-dark">
+            <span class="tm-trichy-eyebrow tm-trichy-eyebrow-dark">COURSE OPTIONS</span>
+            <h2>Find a Tally course in Trichy to match your goals</h2>
+            <p>Explore beginner, core and advanced learning options. Course scope may vary by programme.</p>
+        </div>
+        <div class="tm-trichy-course-grid">
+            <article class="tm-trichy-course-card" *ngFor="let course of courses">
+                <div class="tm-trichy-course-card-top"><span class="tm-trichy-course-number">{{course.icon}}</span><span
+                        class="tm-trichy-course-tag">{{course.tag}}</span></div>
+                <h3>{{course.title}}</h3>
+                <p>{{course.description}}</p>
+                <a [routerLink]="course.route">View course details <span>↗</span></a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-section tm-trichy-benefits-section">
+    <div class="tm-trichy-container">
+        <div class="tm-trichy-section-heading tm-trichy-section-heading-dark">
+            <span class="tm-trichy-eyebrow tm-trichy-eyebrow-dark">WHY BUILD THESE SKILLS?</span>
+            <h2>Learning support built around your next step</h2>
+            <p>Explore the learning experience and practical areas that can help you develop accounting software
+                familiarity.</p>
+        </div>
+        <div class="tm-trichy-benefit-grid">
+            <article class="tm-trichy-benefit-card" *ngFor="let benefit of benefits"><span>{{benefit.icon}}</span>
+                <h3>{{benefit.title}}</h3>
+                <p>{{benefit.text}}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-section tm-trichy-roadmap-section">
+    <div class="tm-trichy-container tm-trichy-roadmap">
+        <div class="tm-trichy-roadmap-copy">
+            <span class="tm-trichy-eyebrow tm-trichy-eyebrow-dark">LEARNING ROADMAP</span>
+            <h2>A step-by-step learning progression</h2>
+            <p>Move from foundational concepts to practice and report review. The sequence shown is a general learning
+                outline.</p>
+            <button class="tm-trichy-btn tm-trichy-btn-blue" (click)="scrollToForm()">Discuss course levels ↗</button>
+        </div>
+        <div class="tm-trichy-roadmap-steps">
+            <article *ngFor="let step of roadmap"><span>{{step.number}}</span>
+                <div>
+                    <h3>{{step.title}}</h3>
+                    <p>{{step.text}}</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-section tm-trichy-dark-section tm-trichy-career-section">
+    <div class="tm-trichy-container tm-trichy-career-grid">
+        <div><span class="tm-trichy-eyebrow">CAREER APPLICATIONS</span>
+            <h2>Explore roles where accounting software skills may be useful</h2>
+            <p>Accounting software knowledge can complement basic accounting, documentation, communication and office
+                skills. These are examples of job roles to explore, not employment guarantees.</p>
+        </div>
+        <div class="tm-trichy-career-list">
+            <div *ngFor="let career of careers"><span>↗</span><strong>{{career}}</strong></div>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-section tm-trichy-certificate-section">
+    <div class="tm-trichy-container tm-trichy-split">
+        <div class="tm-trichy-certificate-copy"><span class="tm-trichy-eyebrow tm-trichy-eyebrow-dark">COURSE
+                COMPLETION</span>
+            <h2>Understand your course and certificate requirements</h2>
+            <p>Ask about course completion criteria, assessment expectations and applicable certificate details.
+                Requirements and issuance depend on the selected course and certification programme.</p>
+            <button class="tm-trichy-btn tm-trichy-btn-blue" (click)="scrollToForm()">Enquire about certification
+                ↗</button>
+        </div>
+        <div class="tm-certificate-visual">
+            <img src="Cert/tally-authorised-certificate.jpg" alt="Tally course completion certificate from RLT Edzaro"
+                class="tm-certificate-image" loading="lazy" />
+
+            <p class="tm-certificate-note">
+                <strong>Certificate eligibility and issuance</strong> depend on the
+                applicable course and certification requirements.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-section tm-trichy-support-section">
+    <div class="tm-trichy-container tm-trichy-support-inner"><span
+            class="tm-trichy-eyebrow tm-trichy-eyebrow-dark">LEARNER SUPPORT</span>
+        <h2>Course guidance from enquiry to learning</h2>
+        <p>Discuss your current knowledge, learning goals and course topics before choosing a programme.</p>
+        <div class="tm-trichy-support-pills"><span>Course selection</span><span>Learning
+                progression</span><span>Practice tasks</span><span>Career preparation</span><span>Topic guidance</span>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-section tm-trichy-faq-section">
+    <div class="tm-trichy-container">
+        <div class="tm-trichy-section-heading tm-trichy-section-heading-dark"><span
+                class="tm-trichy-eyebrow tm-trichy-eyebrow-dark">FAQ</span>
+            <h2>Frequently asked questions about Tally training in Trichy</h2>
+            <p>Answers to common questions about course topics, learning and enquiries.</p>
+        </div>
+        <div class="tm-trichy-faq-list">
+            <article *ngFor="let faq of faqs; let i = index" [class.tm-trichy-faq-open]="activeFaq === i">
+                <button type="button" (click)="toggleFaq(i)"
+                    [attr.aria-expanded]="activeFaq === i"><span>{{faq.question}}</span><b>{{activeFaq === i ? '−' :
+                        '+'}}</b></button>
+                <div class="tm-trichy-faq-answer" *ngIf="activeFaq === i">
+                    <p>{{faq.answer}}</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="tm-trichy-final-cta">
+    <div class="tm-trichy-container"><span class="tm-trichy-eyebrow">YOUR NEXT STEP</span>
+        <h2>Explore accounting software training in Trichy</h2>
+        <p>Connect with RLT Edzaro to enquire about course levels, topics, training schedules and enrolment information.
+        </p>
+        <button class="tm-trichy-btn tm-trichy-btn-lime" (click)="scrollToForm()">Send your enquiry ↗</button>
+    </div>
+</section>

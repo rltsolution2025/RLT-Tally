@@ -1,1 +1,541 @@
-<p>tally-kanchipuram works!</p>
+<main class="tk-page">
+
+    <!-- HERO -->
+    <section class="tk-hero" aria-labelledby="tk-page-title">
+        <div class="tk-hero-orbit tk-orbit-one" aria-hidden="true"></div>
+        <div class="tk-hero-orbit tk-orbit-two" aria-hidden="true"></div>
+
+        <div class="tk-shell tk-hero-grid">
+            <div class="tk-hero-copy">
+                <div class="tk-location-chip">
+                    <span class="tk-location-dot"></span>
+                    TALLY & ACCOUNTING TRAINING · KANCHIPURAM
+                </div>
+
+                <p class="tk-kicker">RLT EDZARO / ACCOUNTING LEARNING</p>
+
+                <h1 id="tk-page-title">
+                    Understand accounts.
+                    <span>Work confidently with Tally.</span>
+                </h1>
+
+                <p class="tk-hero-description">
+                    Looking for a Tally training institute in Kanchipuram? Explore
+                    learning pathways that bring accounting concepts, TallyPrime,
+                    GST-related entries, inventory and business reports together.
+                    Choose a starting point that fits what you want to learn.
+                </p>
+
+                <div class="tk-hero-actions">
+                    <button type="button" class="tk-btn tk-btn-accent" routerLink="/contact" aria-label="Get course guidance">
+                        Get course guidance <span aria-hidden="true">↗</span>
+                    </button>
+                    <a class="tk-btn tk-btn-outline" routerLink="/courses" aria-label="Browse courses">
+                        Browse courses
+                    </a>
+                </div>
+
+                <div class="tk-hero-notes">
+                    <div><span>01</span> Accounting foundations</div>
+                    <div><span>02</span> Software-led practice</div>
+                    <div><span>03</span> Course-level guidance</div>
+                </div>
+            </div>
+
+            <aside class="tk-form-card" id="tk-enquiry" aria-labelledby="tk-form-title">
+                <div class="tk-form-heading">
+                    <div>
+                        <p class="tk-kicker tk-blue-kicker">LET'S FIND YOUR STARTING POINT</p>
+                        <h2 id="tk-form-title">Tell us what you want to learn.</h2>
+                    </div>
+                    <span class="tk-form-mark" aria-hidden="true">✳</span>
+                </div>
+
+                <p class="tk-form-intro">
+                    Share a few details and enquire about course content, fees,
+                    timings and available batches.
+                </p>
+
+                <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" novalidate>
+                    <div class="tk-form-grid">
+                        <div class="tk-field tk-field-full">
+                            <label for="tk-name">Full name</label>
+                            <input id="tk-name" type="text" formControlName="name" autocomplete="name"
+                                placeholder="Your name">
+                            <small class="tk-error"
+                                *ngIf="enquiryForm.controls['name'].touched && enquiryForm.controls['name'].invalid">
+                                Please enter your name (at least 2 characters).
+                            </small>
+                        </div>
+
+                        <div class="tk-field">
+                            <label for="tk-phone">Mobile number</label>
+                            <input id="tk-phone" type="tel" formControlName="phone" inputmode="numeric" maxlength="10"
+                                autocomplete="tel" placeholder="10-digit number">
+                            <small class="tk-error"
+                                *ngIf="enquiryForm.controls['phone'].touched && enquiryForm.controls['phone'].invalid">
+                                Enter a valid 10-digit mobile number.
+                            </small>
+                        </div>
+
+                        <div class="tk-field">
+                            <label for="tk-email">Email address</label>
+                            <input id="tk-email" type="email" formControlName="email" autocomplete="email"
+                                placeholder="Your email">
+                            <small class="tk-error"
+                                *ngIf="enquiryForm.controls['email'].touched && enquiryForm.controls['email'].invalid">
+                                Enter a valid email address.
+                            </small>
+                        </div>
+
+                        <div class="tk-field tk-field-full">
+                            <label for="tk-course">Course of interest</label>
+                            <select id="tk-course" formControlName="course">
+                                <option value="">Select a course</option>
+                                <option *ngFor="let course of courseOptions" [value]="course">{{course}}</option>
+                            </select>
+                            <small class="tk-error"
+                                *ngIf="enquiryForm.controls['course'].touched && enquiryForm.controls['course'].invalid">
+                                Please select a course or choose “Not sure yet”.
+                            </small>
+                        </div>
+
+                        <div class="tk-field tk-field-full">
+                            <label for="tk-message">Your learning goal <span>(optional)</span></label>
+                            <textarea id="tk-message" rows="3" formControlName="message"
+                                placeholder="Tell us what you would like to understand..."></textarea>
+                        </div>
+                    </div>
+
+                    <p class="tk-form-error" *ngIf="formError" role="alert">{{formError}}</p>
+                    <p class="tk-form-success" *ngIf="formMessage" role="status">{{formMessage}}</p>
+
+                    <button class="tk-btn tk-btn-submit" type="submit" [disabled]="isSubmitting">
+                        {{isSubmitting ? 'Submitting...' : 'Send my enquiry'}}
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                    <p class="tk-consent-note">
+                        Your details will be used to respond to this course enquiry.
+                    </p>
+                </form>
+            </aside>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="tk-proof-bar" aria-label="Course information">
+        <div class="tk-shell tk-proof-grid">
+            <div class="tk-proof-intro">
+                <span class="tk-proof-eyebrow">WHY START HERE?</span>
+                <strong>A learning decision should feel clear.</strong>
+            </div>
+            <div class="tk-proof-item">
+                <span class="tk-proof-icon">✓</span>
+                <p><strong>Partner information</strong><small>RLT Edzaro identifies as an authorised Tally Education
+                        Partner.</small></p>
+            </div>
+            <div class="tk-proof-item">
+                <span class="tk-proof-icon">↗</span>
+                <p><strong>Course clarity</strong><small>Ask about syllabus, level and programme requirements.</small>
+                </p>
+            </div>
+            <div class="tk-proof-item">
+                <span class="tk-proof-icon">◎</span>
+                <p><strong>Practical subject areas</strong><small>Explore entries, accounts, GST and reports.</small>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="tk-section tk-intro">
+        <div class="tk-shell tk-intro-layout">
+            <div class="tk-section-marker">
+                <span>01</span>
+                <i></i>
+                <small>THE BASICS</small>
+            </div>
+
+            <div class="tk-intro-title">
+                <p class="tk-eyebrow">TALLY TRAINING IN KANCHIPURAM</p>
+                <h2>Good accounting work begins with knowing what the numbers represent.</h2>
+            </div>
+
+            <div class="tk-intro-text">
+                <p>
+                    A purchase entry, a customer receipt or a stock update may look like
+                    a simple software task. Each one has an accounting purpose. Learners
+                    benefit from understanding the transaction first, then seeing how
+                    it is recorded and where it appears in the reports.
+                </p>
+                <p>
+                    RLT Edzaro's Tally course options introduce learners to this
+                    relationship between accounting principles and software operation.
+                    Whether you are new to accounts or want to build on what you already
+                    know, the first step is choosing a course with a suitable scope.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO IT IS FOR -->
+    <section class="tk-section tk-audience">
+        <div class="tk-shell">
+            <div class="tk-section-heading tk-heading-split">
+                <div>
+                    <p class="tk-eyebrow">A COURSE FOR YOUR STARTING POINT</p>
+                    <h2>Different learners. Different reasons to study.</h2>
+                </div>
+                <p>
+                    You may be learning accounting for the first time, adding a practical
+                    skill to your education or refreshing your knowledge for work.
+                    Identify your goal before selecting a programme.
+                </p>
+            </div>
+
+            <div class="tk-audience-grid">
+                <article class="tk-audience-card" *ngFor="let person of audiences; let i = index">
+                    <div class="tk-audience-top"><span>{{person.number}}</span><b>{{person.symbol}}</b></div>
+                    <h3>{{person.title}}</h3>
+                    <p>{{person.description}}</p>
+                    <span class="tk-card-bottom-line"></span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPICS -->
+    <section class="tk-section tk-topics">
+        <div class="tk-shell">
+            <div class="tk-topics-intro">
+                <p class="tk-eyebrow tk-eyebrow-light">WHAT THE LEARNING CAN COVER</p>
+                <h2>Follow the information from entry to report.</h2>
+                <p>
+                    These subject areas form a guide for comparing Tally classes in
+                    Kanchipuram. The actual syllabus depends on the course selected.
+                </p>
+            </div>
+
+            <div class="tk-topic-table">
+                <div class="tk-topic-row" *ngFor="let topic of topics">
+                    <span class="tk-topic-no">{{topic.number}}</span>
+                    <div class="tk-topic-content">
+                        <h3>{{topic.title}}</h3>
+                        <p>{{topic.description}}</p>
+                    </div>
+                    <span class="tk-topic-label">{{topic.label}}</span>
+                </div>
+            </div>
+
+            <div class="tk-topic-foot">
+                <span>LEARN THE CONCEPT</span>
+                <i></i>
+                <span>RECORD THE ACTIVITY</span>
+                <i></i>
+                <span>REVIEW THE RESULT</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOW -->
+    <section class="tk-section tk-workflow">
+        <div class="tk-shell tk-workflow-grid">
+            <div class="tk-workflow-copy">
+                <p class="tk-eyebrow">A BUSINESS EXAMPLE</p>
+                <h2>See how one transaction becomes part of the bigger picture.</h2>
+                <p>
+                    Consider a business that purchases products, sells them to customers
+                    and receives payments. Those activities need to be recorded in the
+                    right places. Over time, the entries build a record that can be
+                    reviewed through accounting reports.
+                </p>
+                <p>
+                    Understanding this sequence makes software practice more meaningful.
+                    It also helps learners connect an individual entry with the wider
+                    accounting process.
+                </p>
+                <button type="button" class="tk-btn tk-btn-navy" (click)="scrollToEnquiry()">
+                    Ask about practical topics <span>↗</span>
+                </button>
+            </div>
+
+            <div class="tk-workflow-board">
+                <div class="tk-board-top">
+                    <span>ACCOUNTING FLOW</span>
+                    <span>ILLUSTRATIVE PROCESS</span>
+                </div>
+                <div class="tk-flow-list">
+                    <div class="tk-flow-item" *ngFor="let step of workflow; let last = last">
+                        <span class="tk-flow-number">{{step.number}}</span>
+                        <div><strong>{{step.title}}</strong><small>{{step.description}}</small></div>
+                        <span class="tk-flow-chevron" *ngIf="!last">↓</span>
+                    </div>
+                </div>
+                <div class="tk-flow-result">
+                    <small>THE PURPOSE</small>
+                    <strong>Records that can be checked, understood and reviewed.</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="tk-section tk-courses" id="tk-courses">
+        <div class="tk-shell">
+            <div class="tk-section-heading tk-heading-split">
+                <div>
+                    <p class="tk-eyebrow">CHOOSE A LEARNING PATH</p>
+                    <h2>Explore Tally courses and related accounting topics.</h2>
+                </div>
+                <p>
+                    Compare the course focus, then enquire about duration, class format,
+                    fees, batch timings and the detailed module list.
+                </p>
+            </div>
+
+            <div class="tk-course-grid">
+                <article class="tk-course-card" *ngFor="let course of courses">
+                    <div class="tk-course-head">
+                        <span class="tk-course-number">{{course.number}}</span>
+                        <span class="tk-course-level">{{course.level}}</span>
+                    </div>
+                    <h3>{{course.title}}</h3>
+                    <p>{{course.description}}</p>
+                    <div class="tk-course-focus">
+                        <small>TOPICS TO ASK ABOUT</small>
+                        <strong>{{course.focus}}</strong>
+                    </div>
+                    <a [routerLink]="course.route" class="tk-course-link">
+                        Explore course details <span>↗</span>
+                    </a>
+                </article>
+            </div>
+
+            <p class="tk-course-note">
+                Course names and routes should match the current programmes on the RLT
+                Edzaro website. Please confirm current availability before enrolment.
+            </p>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section class="tk-section tk-certificates" id="tk-certificates">
+        <div class="tk-shell tk-certificate-layout">
+            <div class="tk-certificate-copy">
+                <p class="tk-eyebrow">COURSE COMPLETION & CERTIFICATE INFORMATION</p>
+                <h2>Know what your course certificate represents.</h2>
+                <p>
+                    A certificate is most useful when you understand the programme behind
+                    it. Before joining, ask which course or assessment it relates to,
+                    who issues it and what you need to complete to become eligible.
+                </p>
+                <p>
+                    RLT Edzaro can guide you through the certificate information relevant
+                    to your selected Tally learning pathway. Details may differ between
+                    programmes, so confirm the requirements before enrolment.
+                </p>
+
+                <div class="tk-certificate-points">
+                    <div *ngFor="let point of certificatePoints">
+                        <span>✓</span>
+                        <div>
+                            <strong>{{point.title}}</strong>
+                            <small>{{point.description}}</small>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="tk-btn tk-btn-navy" (click)="scrollToEnquiry()">
+                    Enquire about certificates <span>↗</span>
+                </button>
+            </div>
+
+            <div class="tk-certificate-display">
+                <div class="tk-certificate-frame">
+                    <div class="tk-certificate-frame-head">
+                        <span>RLT EDZARO</span>
+                        <span class="tk-certificate-preview-tag"><i></i> CERTIFICATE IMAGE</span>
+                    </div>
+
+                    <div class="tk-certificate-image-wrap">
+                        <img [src]="certificateImage" alt="Tally training certificate image provided for RLT Edzaro"
+                            class="tk-certificate-image" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="tk-certificate-frame-foot">
+                        <span>ACCOUNTING SOFTWARE LEARNING</span>
+                        <span>PROGRAMME DETAILS APPLY</span>
+                    </div>
+                </div>
+
+                <p class="tk-certificate-caption">
+                    Certificate image for information. The actual certificate, issuing
+                    body, eligibility and assessment requirements depend on the selected
+                    programme.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="tk-section tk-trust">
+        <div class="tk-shell tk-trust-grid">
+            <div class="tk-trust-art">
+                <div class="tk-trust-art-ring"></div>
+                <div class="tk-trust-logo">
+                    <span>RLT</span>
+                    <strong>EDZARO</strong>
+                    <i></i>
+                    <small>TALLY & ACCOUNTING LEARNING</small>
+                </div>
+                <div class="tk-trust-art-bottom">
+                    <span>TRANSPARENT COURSE GUIDANCE</span>
+                    <b>Learn what matters.</b>
+                </div>
+            </div>
+
+            <div class="tk-trust-copy">
+                <p class="tk-eyebrow">TRUST BUILT ON CLEAR INFORMATION</p>
+                <h2>Ask the right questions before you enrol.</h2>
+                <p>
+                    Choosing an institute is not only about the course name. You should
+                    understand what is taught, how learning is organised and which
+                    completion requirements apply.
+                </p>
+
+                <div class="tk-trust-list">
+                    <article *ngFor="let item of trustPoints">
+                        <span>✓</span>
+                        <div><strong>{{item.title}}</strong>
+                            <p>{{item.description}}</p>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="tk-trust-disclaimer">
+                    RLT Edzaro identifies as an authorised Tally Education Partner.
+                    Confirm current partner status and the certificate or programme
+                    covered when discussing enrolment.
+                </p>
+
+                <button type="button" class="tk-btn tk-btn-navy" (click)="scrollToEnquiry()">
+                    Speak with the course team <span>↗</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNING PROCESS -->
+    <section class="tk-section tk-method">
+        <div class="tk-shell">
+            <div class="tk-method-heading">
+                <p class="tk-eyebrow">A SIMPLE WAY TO APPROACH THE SUBJECT</p>
+                <h2>Understand. Practise. Review.</h2>
+                <p>
+                    Connect the accounting concept with the software task, then check
+                    what the entry changes in the records.
+                </p>
+            </div>
+
+            <div class="tk-method-grid">
+                <article *ngFor="let stage of learningStages">
+                    <span>{{stage.number}}</span>
+                    <h3>{{stage.title}}</h3>
+                    <p>{{stage.description}}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAREER -->
+    <section class="tk-section tk-career">
+        <div class="tk-shell tk-career-grid">
+            <div>
+                <p class="tk-eyebrow tk-eyebrow-light">WHERE THE KNOWLEDGE MAY BE USEFUL</p>
+                <h2>Accounting software can support a wider set of workplace skills.</h2>
+                <p>
+                    TallyPrime knowledge can complement accounting fundamentals,
+                    attention to detail and communication. Depending on the employer
+                    and your wider experience, related knowledge may be useful in roles
+                    such as these:
+                </p>
+            </div>
+
+            <div class="tk-career-roles">
+                <div *ngFor="let role of careerRoles"><span>↗</span><strong>{{role}}</strong></div>
+            </div>
+
+            <p class="tk-career-note">
+                These are examples of role areas, not placement promises or employment
+                guarantees. Hiring decisions depend on individual skills and employer
+                requirements.
+            </p>
+        </div>
+    </section>
+
+    <!-- LOCAL SECTION -->
+    <section class="tk-section tk-local">
+        <div class="tk-shell tk-local-layout">
+            <div class="tk-local-badge">KPM</div>
+            <div>
+                <p class="tk-eyebrow">KANCHIPURAM COURSE ENQUIRIES</p>
+                <h2>Need help comparing Tally classes in Kanchipuram?</h2>
+                <p>
+                    Start by sharing what you already know and what you want to do next.
+                    You can ask about the beginner syllabus, TallyPrime topics, GST
+                    modules, practice format, fees and batch timings before deciding.
+                </p>
+            </div>
+            <button type="button" class="tk-btn tk-btn-navy" (click)="scrollToEnquiry()">
+                Request local course information <span>↗</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="tk-section tk-faq">
+        <div class="tk-shell tk-faq-layout">
+            <div class="tk-faq-intro">
+                <p class="tk-eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+                <h2>Useful answers before you choose.</h2>
+                <p>
+                    These answers provide a starting point. Confirm the current syllabus
+                    and programme-specific details with the institute.
+                </p>
+            </div>
+
+            <div class="tk-faq-list">
+                <article *ngFor="let faq of faqs; let i = index" [class.tk-faq-open]="activeFaq === i">
+                    <button type="button" (click)="toggleFaq(i)" [attr.aria-expanded]="activeFaq === i"
+                        [attr.aria-controls]="'tk-faq-answer-' + i">
+                        <span class="tk-faq-index">{{faq.number}}</span>
+                        <strong>{{faq.question}}</strong>
+                        <b>{{activeFaq === i ? '−' : '+'}}</b>
+                    </button>
+                    <div class="tk-faq-answer" [id]="'tk-faq-answer-' + i" *ngIf="activeFaq === i">
+                        <p>{{faq.answer}}</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="tk-final">
+        <div class="tk-shell tk-final-layout">
+            <div>
+                <p class="tk-eyebrow tk-eyebrow-light">MAKE AN INFORMED START</p>
+                <h2>Find a Tally learning path that fits your goal.</h2>
+                <p>
+                    Enquire with RLT Edzaro about course options, syllabus,
+                    certificate requirements and current batch information.
+                </p>
+            </div>
+            <button type="button" class="tk-btn tk-btn-accent" (click)="scrollToEnquiry()">
+                Start your enquiry <span>↗</span>
+            </button>
+        </div>
+    </section>
+
+</main>

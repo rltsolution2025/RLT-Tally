@@ -1,1 +1,346 @@
-<p>tally-madurai works!</p>
+<section class="tm-hero" id="tm-hero">
+    <canvas #particleCanvas class="tm-particle-canvas" aria-hidden="true"></canvas>
+    <div class="tm-orb tm-orb-one"></div>
+    <div class="tm-orb tm-orb-two"></div>
+    <div class="tm-grid-overlay"></div>
+
+    <div class="tm-container tm-hero-layout">
+        <div class="tm-hero-content">
+            <span class="tm-hero-badge"><span class="tm-badge-dot"></span> TALLY TRAINING IN MADURAI</span>
+            <h1>Build Your Accounting Skills with <span class="tm-gradient-text">TallyPrime</span></h1>
+            <p class="tm-hero-description">
+                Learn how everyday business accounts are handled, from recording transactions to understanding GST
+                reports.
+                Our Tally training in Madurai is designed to help beginners learn step by step and practise with
+                realistic tasks.
+            </p>
+            <ul class="tm-hero-points">
+                <li><span class="tm-check">✓</span> Learn accounting basics and TallyPrime workflows</li>
+                <li><span class="tm-check">✓</span> Practise sales, purchases, inventory and GST entries</li>
+                <li><span class="tm-check">✓</span> Build confidence with guided, hands-on exercises</li>
+            </ul>
+            <div class="tm-hero-buttons">
+                <button type="button" class="tm-primary-btn" routerLink="/about">Enquire About the Course
+                    <span>↗</span></button>
+                <a class="tm-secondary-btn" routerLink="/courses">Explore Course <span>↓</span></a>
+            </div>
+            <div class="tm-hero-stats">
+                <div class="tm-stat"><strong>Hands-on</strong><span>Practice-led learning</span></div>
+                <div class="tm-stat"><strong>Step by step</strong><span>Beginner-friendly lessons</span></div>
+                <div class="tm-stat"><strong>Career skills</strong><span>Accounting workflows</span></div>
+            </div>
+        </div>
+
+        <div class="tm-form-wrap" id="tm-enquiry">
+            <form class="tm-form" [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()">
+                <div class="tm-form-header">
+                    <span class="tm-form-tag">COURSE ENQUIRY</span>
+                    <h2>Want to learn TallyPrime?</h2>
+                    <p>Share your details and our team can help you understand the course and learning options.</p>
+                </div>
+
+                <div class="tm-form-group">
+                    <label for="tm-name">Your name *</label>
+                    <input id="tm-name" type="text" formControlName="name" placeholder="Enter your name"
+                        autocomplete="name">
+                    <small class="tm-error" *ngIf="formControls['name'].touched && formControls['name'].invalid">Enter a
+                        valid name (3 to 50 characters).</small>
+                </div>
+                <div class="tm-form-group">
+                    <label for="tm-mobile">Mobile number *</label>
+                    <input id="tm-mobile" type="tel" formControlName="mobile" placeholder="10-digit mobile number"
+                        inputmode="numeric" autocomplete="tel">
+                    <small class="tm-error"
+                        *ngIf="formControls['mobile'].touched && formControls['mobile'].invalid">Enter a valid 10-digit
+                        mobile number.</small>
+                </div>
+                <div class="tm-form-group">
+                    <label for="tm-email">Email address *</label>
+                    <input id="tm-email" type="email" formControlName="email" placeholder="you@example.com"
+                        autocomplete="email">
+                    <small class="tm-error" *ngIf="formControls['email'].touched && formControls['email'].invalid">Enter
+                        a valid email address.</small>
+                </div>
+                <div class="tm-form-group">
+                    <label for="tm-course">Course interest *</label>
+                    <select id="tm-course" formControlName="course">
+                        <option value="">Select a course</option>
+                        <option value="Tally Essential">Tally Essential</option>
+                        <option value="TallyPrime">TallyPrime</option>
+                        <option value="Tally Professional">Tally Professional</option>
+                        <option value="GST Simulation">GST Simulation</option>
+                        <option value="Master Accountant">Master Accountant</option>
+                        <option value="Office Automation">Office Automation</option>
+                        <option value="Payroll and Income Tax">Payroll and Income Tax</option>
+                        <option value="TDL Essential">TDL Essential</option>
+                        <option value="Complete Guide to Inventory Management">Complete Guide to Inventory Management
+                        </option>
+                    </select>
+                    <small class="tm-error"
+                        *ngIf="formControls['course'].touched && formControls['course'].invalid">Select a
+                        course.</small>
+                </div>
+                <div class="tm-form-group">
+                    <label for="tm-mode">Preferred learning mode *</label>
+                    <select id="tm-mode" formControlName="mode">
+                        <option value="">Choose your preference</option>
+                        <option value="Classroom">Classroom</option>
+                        <option value="Online">Online</option>
+                        <option value="Not sure">Not sure yet</option>
+                    </select>
+                    <small class="tm-error" *ngIf="formControls['mode'].touched && formControls['mode'].invalid">Choose
+                        a learning mode.</small>
+                </div>
+                <div class="tm-form-group">
+                    <label for="tm-message">Your question (optional)</label>
+                    <textarea id="tm-message" formControlName="message" rows="3"
+                        placeholder="Tell us what you would like to know"></textarea>
+                </div>
+
+                <div class="tm-alert tm-alert-error" *ngIf="formError">{{formError}}</div>
+                <div class="tm-alert tm-alert-success" *ngIf="formSuccess">{{formSuccess}}</div>
+                <button class="tm-submit-btn" type="submit" [disabled]="submitting">
+                    {{submitting ? 'Submitting...' : 'Send Course Enquiry'}} <span>→</span>
+                </button>
+                <p class="tm-form-note">Your details are shared for responding to this course enquiry.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="tm-section tm-why-section" id="tm-course">
+    <div class="tm-container">
+        <div class="tm-section-heading">
+            <span class="tm-section-label">LEARN WITH PURPOSE</span>
+            <h2>Make accounting concepts easier to apply</h2>
+            <p>Instead of memorising menus, work through the kinds of entries and reports that businesses use in their
+                daily operations.</p>
+        </div>
+        <div class="tm-feature-grid">
+            <article class="tm-feature-card" *ngFor="let feature of features">
+                <div class="tm-feature-icon">{{feature.icon}}</div>
+                <h3>{{feature.title}}</h3>
+                <p>{{feature.text}}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="tm-section tm-learning-section">
+    <div class="tm-container tm-learning-layout">
+        <div class="tm-learning-visual">
+            <img class="tm-learning-image" src="https://www.rltedzaro.com/SEO-IMAGES/Accounts-Image/Lab-3.jpeg"
+                alt="Students practising accounting software in a training environment" loading="lazy">
+            <div class="tm-image-caption"><span>Practice makes progress</span><strong>Learn by doing</strong></div>
+        </div>
+        <div class="tm-learning-content">
+            <span class="tm-section-label">A PRACTICAL APPROACH</span>
+            <h2>Understand the work behind the software</h2>
+            <p>Start with the logic of accounting and gradually move into TallyPrime. Practice sessions help you connect
+                each entry with the reason it is recorded and how it appears in reports.</p>
+            <ul class="tm-learning-list">
+                <li *ngFor="let item of learningPoints"><span class="tm-list-check">✓</span>{{item}}</li>
+            </ul>
+            <button type="button" class="tm-primary-btn" (click)="scrollToForm()">Ask About Training
+                <span>↗</span></button>
+        </div>
+    </div>
+</section>
+
+<section class="tm-section tm-roadmap-section">
+    <div class="tm-container">
+        <div class="tm-section-heading">
+            <span class="tm-section-label">YOUR LEARNING PATH</span>
+            <h2>What you will work through</h2>
+            <p>The course progresses from essential concepts to practical business activities, so each stage builds on
+                the previous one.</p>
+        </div>
+        <div class="tm-roadmap-grid">
+            <article class="tm-roadmap-card" *ngFor="let step of roadmap">
+                <div class="tm-road-number">{{step.number}}</div>
+                <h3>{{step.title}}</h3>
+                <p>{{step.text}}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="tm-section tm-tools-section">
+    <div class="tm-container">
+        <div class="tm-section-heading">
+            <span class="tm-section-label">PRACTICAL TOPICS</span>
+            <h2>Explore common accounting tasks</h2>
+            <p>Become familiar with the core workflows that connect accounting records, stock details and business
+                reports.</p>
+        </div>
+        <div class="tm-tools-grid">
+            <article class="tm-tool-card" *ngFor="let tool of topics">
+                <div class="tm-tool-icon">{{tool.icon}}</div>
+                <h3>{{tool.title}}</h3>
+                <p>{{tool.text}}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<section class="tm-section tm-programs-section" id="tm-programs">
+    <div class="tm-container">
+        <div class="tm-section-heading">
+            <span class="tm-section-label">COURSES & PROGRAMS</span>
+            <h2>Explore accounting and business software courses</h2>
+            <p>Choose a learning path based on your current skills, career goals and the topics you want to practise.
+                Course details can be discussed with our team before enrolment.</p>
+        </div>
+        <div class="tm-program-grid">
+            <article class="tm-program-card" *ngFor="let course of courses">
+                <div class="tm-program-icon">{{course.icon}}</div>
+                <span class="tm-program-tag">{{course.tag}}</span>
+                <h3>{{course.title}}</h3>
+                <p>{{course.description}}</p>
+                <a [routerLink]="course.route" class="tm-program-link">Explore course <span>↗</span></a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="tm-section tm-trust-section" id="tm-trust">
+    <div class="tm-container">
+        <div class="tm-section-heading">
+            <span class="tm-section-label">LEARN WITH CONFIDENCE</span>
+            <h2>Training support beyond the classroom</h2>
+            <p>Our learning approach focuses on practical skill development, guidance and career preparation. Support
+                and outcomes may vary based on learner participation and individual progress.</p>
+        </div>
+        <div class="tm-trust-grid">
+            <article class="tm-trust-card" *ngFor="let item of trustPoints">
+                <div class="tm-trust-icon">{{item.icon}}</div>
+                <h3>{{item.title}}</h3>
+                <p>{{item.text}}</p>
+            </article>
+        </div>
+        <div class="tm-partner-note">
+            <div class="tm-partner-mark">✓</div>
+            <div>
+                <h3>Authorised Tally Education Partner</h3>
+                <p>RLT Edzaro identifies as an authorised Tally Education Partner. Learners can enquire about available
+                    Tally course options and training details.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="tm-section tm-certificate-section" id="tm-certificate">
+    <div class="tm-container tm-certificate-layout">
+        <div class="tm-certificate-content">
+            <span class="tm-section-label">COURSE CERTIFICATION</span>
+            <h2>Earn a Certificate After Completing Your Tally Training</h2>
+            <p>Complete your Tally training and learn the practical accounting workflows required for everyday business
+                operations. Learners can enquire about the applicable course completion certificate, certification
+                requirements and assessment details.</p>
+            <ul class="tm-certificate-list">
+                <li><span>✓</span> Course completion recognition</li>
+                <li><span>✓</span> Accounting and TallyPrime learning</li>
+                <li><span>✓</span> Practical learning experience</li>
+                <li><span>✓</span> Certificate-related guidance</li>
+            </ul>
+            <button type="button" class="tm-primary-btn" (click)="scrollToForm()">Enquire About Certification
+                <span>↗</span></button>
+        </div>
+        <div class="tm-certificate-visual">
+            <img src="Cert/tally-authorised-certificate.jpg" alt="Tally course completion certificate from RLT Edzaro"
+                class="tm-certificate-image" loading="lazy" />
+
+            <p class="tm-certificate-note">
+                <strong>Certificate eligibility and issuance</strong> depend on the
+                applicable course and certification requirements.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="tm-section tm-placement-section" id="tm-placement">
+    <div class="tm-container tm-placement-layout">
+        <div class="tm-placement-copy">
+            <span class="tm-section-label">CAREER & PLACEMENT SUPPORT</span>
+            <h2>Prepare for your next career step</h2>
+            <p>Training is supported by career-oriented activities designed to help learners prepare for entry-level
+                accounting and office roles. Placement assistance is not a guarantee of employment.</p>
+            <ul class="tm-placement-list">
+                <li *ngFor="let item of placementSupport"><span>✓</span>{{item}}</li>
+            </ul>
+            <button type="button" class="tm-primary-btn" (click)="scrollToForm()">Ask about placement support
+                <span>↗</span></button>
+        </div>
+        <div class="tm-placement-panel">
+            <div class="tm-placement-panel-top"><span>CAREER READINESS</span><span class="tm-placement-symbol">✦</span>
+            </div>
+            <h3>Build a practical foundation employers can understand</h3>
+            <div class="tm-placement-step" *ngFor="let step of placementSteps; let i = index">
+                <span class="tm-placement-number">0{{i + 1}}</span>
+                <div><strong>{{step.title}}</strong>
+                    <p>{{step.text}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tm-section tm-career-section">
+    <div class="tm-container tm-career-box">
+        <div class="tm-career-content">
+            <span class="tm-section-label">CAREER APPLICATION</span>
+            <h2>Skills you can build towards</h2>
+            <p>TallyPrime and basic accounting knowledge can be useful for entry-level roles where businesses need help
+                with records, billing, accounts and routine financial tasks. Job outcomes depend on your skills,
+                experience and employer requirements.</p>
+        </div>
+        <div class="tm-career-list">
+            <div class="tm-career-item" *ngFor="let role of careerRoles"><span>↗</span>{{role}}</div>
+        </div>
+    </div>
+</section>
+
+<section class="tm-section tm-faq-section">
+    <div class="tm-container">
+        <div class="tm-section-heading">
+            <span class="tm-section-label">FREQUENTLY ASKED QUESTIONS</span>
+            <h2>Questions learners often ask</h2>
+        </div>
+        <div class="tm-faq-list">
+            <article class="tm-faq-item" *ngFor="let faq of faqs">
+                <h3>{{faq.question}}</h3>
+                <p>{{faq.answer}}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<section class="tm-section tm-location-section">
+    <div class="tm-container tm-location-box">
+        <div>
+            <span class="tm-section-label">TALLY TRAINING IN MADURAI</span>
+            <h2>Learn accounting workflows with guided practice</h2>
+            <p>Whether you are a student, job seeker, business owner or working professional, explore course options
+                that match your learning goals. Enquire about course schedules, fees, syllabus and available support.
+            </p>
+        </div>
+        <div class="tm-location-actions">
+            <button type="button" class="tm-primary-btn" (click)="scrollToForm()">Get course details
+                <span>↗</span></button>
+            <a routerLink="/courses" class="tm-secondary-light">View all courses</a>
+        </div>
+    </div>
+</section>
+<section class="tm-cta-section">
+    <div class="tm-cta-glow"></div>
+    <div class="tm-container tm-cta-content">
+        <span class="tm-section-label">START WITH THE BASICS</span>
+        <h2>Take the next step towards accounting skills</h2>
+        <p>Ask us about the TallyPrime training course in Madurai, the topics covered and the available learning
+            options.</p>
+        <button type="button" class="tm-primary-btn" (click)="scrollToForm()">Submit an Enquiry <span>↗</span></button>
+    </div>
+</section>

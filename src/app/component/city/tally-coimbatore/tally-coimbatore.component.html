@@ -1,1 +1,574 @@
-<p>tally-coimbatore works!</p>
+<main class="tc-page">
+
+    <!-- HERO -->
+    <section class="tc-hero" aria-labelledby="tc-page-title">
+        <div class="tc-hero-gridline" aria-hidden="true"></div>
+        <div class="tc-shell tc-hero-layout">
+
+            <div class="tc-hero-copy">
+                <div class="tc-location-pill">
+                    <span class="tc-location-pin"></span>
+                    TALLY & ACCOUNTING TRAINING · COIMBATORE
+                </div>
+
+                <p class="tc-overline">RLT EDZARO / PRACTICAL ACCOUNTING LEARNING</p>
+
+                <h1 id="tc-page-title">
+                    Turn accounting concepts
+                    <span>into everyday software skills.</span>
+                </h1>
+
+                <p class="tc-hero-description">
+                    Explore Tally training in Coimbatore through learning paths that
+                    bring together bookkeeping, TallyPrime, GST-related transactions,
+                    stock records and financial reports. Start with the basics or
+                    build on the accounting knowledge you already have.
+                </p>
+
+                <div class="tc-hero-actions">
+                    <button type="button" class="tc-btn tc-btn-lime" routerLink="/contact">
+                        Talk about course options <span aria-hidden="true">↗</span>
+                    </button>
+                    <a class="tc-btn tc-btn-ghost" routerLink="/courses">
+                        See course pathways
+                    </a>
+                </div>
+
+                <div class="tc-hero-meta">
+                    <div><span class="tc-meta-mark">01</span><span>Accounting foundations</span></div>
+                    <div><span class="tc-meta-mark">02</span><span>Software workflows</span></div>
+                    <div><span class="tc-meta-mark">03</span><span>Course guidance</span></div>
+                </div>
+            </div>
+
+            <aside class="tc-lead-card" id="tc-enquiry" aria-labelledby="tc-form-title">
+                <div class="tc-lead-card-head">
+                    <div>
+                        <span class="tc-small-label">COURSE ENQUIRY</span>
+                        <h2 id="tc-form-title">What would you like to learn?</h2>
+                    </div>
+                    <span class="tc-lead-card-icon" aria-hidden="true">✳</span>
+                </div>
+
+                <p class="tc-lead-intro">
+                    Leave your details and ask about the syllabus, fees, batch timings
+                    or course requirements.
+                </p>
+
+                <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" novalidate>
+                    <div class="tc-form-grid">
+                        <div class="tc-field tc-field-wide">
+                            <label for="tc-name">Name</label>
+                            <input id="tc-name" type="text" formControlName="name" autocomplete="name"
+                                placeholder="Enter your name">
+                            <small class="tc-error"
+                                *ngIf="enquiryForm.controls['name'].touched && enquiryForm.controls['name'].invalid">
+                                Please enter a name with at least 2 characters.
+                            </small>
+                        </div>
+
+                        <div class="tc-field">
+                            <label for="tc-phone">Mobile number</label>
+                            <input id="tc-phone" type="tel" formControlName="phone" inputmode="numeric" maxlength="10"
+                                autocomplete="tel" placeholder="10-digit number">
+                            <small class="tc-error"
+                                *ngIf="enquiryForm.controls['phone'].touched && enquiryForm.controls['phone'].invalid">
+                                Enter a valid 10-digit Indian mobile number.
+                            </small>
+                        </div>
+
+                        <div class="tc-field">
+                            <label for="tc-email">Email address</label>
+                            <input id="tc-email" type="email" formControlName="email" autocomplete="email"
+                                placeholder="name@example.com">
+                            <small class="tc-error"
+                                *ngIf="enquiryForm.controls['email'].touched && enquiryForm.controls['email'].invalid">
+                                Enter a valid email address.
+                            </small>
+                        </div>
+
+                        <div class="tc-field tc-field-wide">
+                            <label for="tc-course">Course you are interested in</label>
+                            <select id="tc-course" formControlName="course">
+                                <option value="">Choose a course</option>
+                                <option *ngFor="let option of courseOptions" [value]="option">{{option}}</option>
+                            </select>
+                            <small class="tc-error"
+                                *ngIf="enquiryForm.controls['course'].touched && enquiryForm.controls['course'].invalid">
+                                Please select a course or choose “Not sure yet”.
+                            </small>
+                        </div>
+
+                        <div class="tc-field tc-field-wide">
+                            <label for="tc-message">Your question <span>(optional)</span></label>
+                            <textarea id="tc-message" rows="3" formControlName="message"
+                                placeholder="Tell us what you want to know..."></textarea>
+                        </div>
+                    </div>
+
+                    <p class="tc-form-error" *ngIf="formError" role="alert">{{formError}}</p>
+                    <p class="tc-form-success" *ngIf="formMessage" role="status">{{formMessage}}</p>
+
+                    <button class="tc-btn tc-btn-submit" type="submit" [disabled]="isSubmitting">
+                        {{isSubmitting ? 'Sending...' : 'Submit course enquiry'}}
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                    <p class="tc-form-note">
+                        Your contact details will be used to respond to this enquiry.
+                    </p>
+                </form>
+            </aside>
+
+        </div>
+
+        <div class="tc-hero-bottom">
+            <span>RLT EDZARO</span>
+            <span>LEARN THE PROCESS BEHIND THE ENTRY</span>
+            <span>COIMBATORE · TAMIL NADU</span>
+        </div>
+    </section>
+
+    <!-- TRUST BAND -->
+    <section class="tc-trust-band" aria-label="Training information">
+        <div class="tc-shell tc-trust-band-grid">
+            <div class="tc-trust-band-lead">
+                <span>START WITH THE DETAILS</span>
+                <strong>Choose with a clear picture of the course.</strong>
+            </div>
+
+            <div class="tc-trust-band-item">
+                <span class="tc-trust-mini-icon">✓</span>
+                <div>
+                    <strong>Tally Education Partner</strong>
+                    <small>RLT Edzaro identifies as an authorised Tally Education Partner.</small>
+                </div>
+            </div>
+
+            <div class="tc-trust-band-item">
+                <span class="tc-trust-mini-icon">↗</span>
+                <div>
+                    <strong>Programme guidance</strong>
+                    <small>Ask about course level, subject coverage and requirements.</small>
+                </div>
+            </div>
+
+            <div class="tc-trust-band-item">
+                <span class="tc-trust-mini-icon">◎</span>
+                <div>
+                    <strong>Accounting focus</strong>
+                    <small>Explore entries, inventory, GST and report review.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="tc-section tc-intro-section">
+        <div class="tc-shell tc-intro-layout">
+            <div class="tc-intro-index">
+                <span>01</span>
+                <i></i>
+                <small>THE IDEA</small>
+            </div>
+
+            <div class="tc-intro-head">
+                <p class="tc-eyebrow">TALLY TRAINING IN COIMBATORE</p>
+                <h2>Learn to read the story behind a business transaction.</h2>
+            </div>
+
+            <div class="tc-intro-body">
+                <p>
+                    An invoice, a supplier payment or a stock adjustment is more than
+                    a line in a system. Each activity has an accounting meaning and
+                    affects the way a business keeps its records. Learning the reason
+                    for an entry makes it easier to understand the process that follows.
+                </p>
+                <p>
+                    At RLT Edzaro, learners can explore Tally and accounting topics
+                    through different course pathways. If you are comparing Tally
+                    classes in Coimbatore, consider your current knowledge first:
+                    do you need accounting basics, familiarity with TallyPrime or a
+                    wider set of taxation and reporting topics?
+                </p>
+                <a class="tc-inline-link" href="#tc-courses">
+                    Compare the course pathways <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section class="tc-section tc-audience-section">
+        <div class="tc-shell">
+            <div class="tc-section-heading tc-heading-columns">
+                <div>
+                    <p class="tc-eyebrow">WHO MAY FIND THIS USEFUL?</p>
+                    <h2>Start from where you are, then decide where to go.</h2>
+                </div>
+                <p>
+                    A learner who is new to bookkeeping may need a different starting
+                    point from someone who already works with invoices or account
+                    records. The right course depends on the outcome you are looking for.
+                </p>
+            </div>
+
+            <div class="tc-audience-grid">
+                <article class="tc-audience-card" *ngFor="let audience of audiences">
+                    <div class="tc-audience-top">
+                        <span>{{audience.number}}</span>
+                        <b>{{audience.symbol}}</b>
+                    </div>
+                    <h3>{{audience.title}}</h3>
+                    <p>{{audience.description}}</p>
+                    <i></i>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPIC MAP -->
+    <section class="tc-section tc-topic-section">
+        <div class="tc-shell">
+            <div class="tc-topic-heading">
+                <p class="tc-eyebrow tc-eyebrow-light">A LOOK AT THE SUBJECTS</p>
+                <h2>Understand the building blocks of Tally and accounting.</h2>
+                <p>
+                    Use this topic map to compare learning options. The precise modules
+                    and depth vary by programme, so request the current syllabus for
+                    the course you have in mind.
+                </p>
+            </div>
+
+            <div class="tc-topic-map">
+                <article class="tc-topic-item" *ngFor="let topic of topics">
+                    <span class="tc-topic-number">{{topic.number}}</span>
+                    <div class="tc-topic-copy">
+                        <h3>{{topic.title}}</h3>
+                        <p>{{topic.description}}</p>
+                    </div>
+                    <span class="tc-topic-tag">{{topic.category}}</span>
+                </article>
+            </div>
+
+            <div class="tc-topic-bottom">
+                <span>CONCEPT</span><i></i><span>ENTRY</span><i></i><span>REVIEW</span>
+                <p>Ask which of these topics are included in your chosen course.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT CONNECTS -->
+    <section class="tc-section tc-process-section">
+        <div class="tc-shell tc-process-layout">
+            <div class="tc-process-copy">
+                <p class="tc-eyebrow">A SIMPLE BUSINESS EXAMPLE</p>
+                <h2>One transaction can tell you much more than its value.</h2>
+                <p>
+                    Imagine a business buying materials, issuing an invoice and
+                    receiving payment. The records need to show what happened, which
+                    accounts were involved and how the activity affects the business.
+                </p>
+                <p>
+                    Tally learning becomes more meaningful when learners connect
+                    the business event to its entry and then to the resulting report.
+                    This is the relationship that the learning process aims to explain.
+                </p>
+                <button class="tc-btn tc-btn-navy" type="button" (click)="scrollToEnquiry()">
+                    Ask about practical topics <span>↗</span>
+                </button>
+            </div>
+
+            <div class="tc-process-panel">
+                <div class="tc-process-panel-head">
+                    <span>THE ACCOUNTING SEQUENCE</span>
+                    <small>ILLUSTRATIVE WORKFLOW</small>
+                </div>
+
+                <div class="tc-process-step" *ngFor="let step of processSteps; let last = last">
+                    <span class="tc-process-step-no">{{step.number}}</span>
+                    <div>
+                        <strong>{{step.title}}</strong>
+                        <small>{{step.description}}</small>
+                    </div>
+                    <b *ngIf="!last">↓</b>
+                </div>
+
+                <div class="tc-process-result">
+                    <small>WHY IT MATTERS</small>
+                    <strong>Clearer records make business information easier to review.</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="tc-section tc-courses-section" id="tc-courses">
+        <div class="tc-shell">
+            <div class="tc-section-heading tc-heading-columns">
+                <div>
+                    <p class="tc-eyebrow">EXPLORE THE LEARNING PATHWAYS</p>
+                    <h2>Find the Tally course that matches your learning goal.</h2>
+                </div>
+                <p>
+                    Compare the main focus of each pathway. Before enrolment, ask
+                    about the duration, class format, fees, schedule, syllabus and
+                    next available batch.
+                </p>
+            </div>
+
+            <div class="tc-course-grid">
+                <article class="tc-course-card" *ngFor="let course of courses">
+                    <div class="tc-course-card-head">
+                        <span>{{course.number}}</span>
+                        <small>{{course.level}}</small>
+                    </div>
+                    <h3>{{course.title}}</h3>
+                    <p>{{course.description}}</p>
+                    <div class="tc-course-focus">
+                        <span>AREAS TO EXPLORE</span>
+                        <strong>{{course.focus}}</strong>
+                    </div>
+                    <a [routerLink]="course.route" class="tc-course-link">
+                        View course details <b>↗</b>
+                    </a>
+                </article>
+            </div>
+
+            <p class="tc-course-footnote">
+                Course availability, syllabus and route links should be checked
+                against the current RLT Edzaro website before publication.
+            </p>
+        </div>
+    </section>
+
+    <!-- CERTIFICATE -->
+    <section class="tc-section tc-certificate-section" id="tc-certificates">
+        <div class="tc-shell tc-certificate-layout">
+            <div class="tc-certificate-copy">
+                <p class="tc-eyebrow">COURSE COMPLETION & CERTIFICATE INFORMATION</p>
+                <h2>Know what sits behind your course certificate.</h2>
+                <p>
+                    A certificate should be understood in the context of the course
+                    and the assessment behind it. Before you enrol, check which
+                    programme it relates to, who issues it and what completion
+                    conditions apply.
+                </p>
+                <p>
+                    RLT Edzaro can explain the certificate information connected
+                    with the learning pathway you are considering. The issuer,
+                    assessment and eligibility requirements may differ between
+                    programmes, so confirm the details for your chosen course.
+                </p>
+
+                <div class="tc-certificate-points">
+                    <article *ngFor="let item of certificatePoints">
+                        <span>✓</span>
+                        <div>
+                            <strong>{{item.title}}</strong>
+                            <small>{{item.description}}</small>
+                        </div>
+                    </article>
+                </div>
+
+                <button type="button" class="tc-btn tc-btn-navy" (click)="scrollToEnquiry()">
+                    Enquire about certification <span>↗</span>
+                </button>
+            </div>
+
+            <div class="tc-certificate-visual">
+                <div class="tc-certificate-frame">
+                    <div class="tc-certificate-frame-head">
+                        <span>RLT EDZARO</span>
+                        <span class="tc-certificate-tag"><i></i> CERTIFICATE PREVIEW</span>
+                    </div>
+
+                    <div class="tc-certificate-image-wrap">
+                        <img [src]="certificateImage" alt="Tally training certificate image displayed by RLT Edzaro"
+                            class="tc-certificate-image" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="tc-certificate-frame-foot">
+                        <span>TALLY & ACCOUNTING LEARNING</span>
+                        <span>PROGRAMME DETAILS APPLY</span>
+                    </div>
+                </div>
+
+                <p class="tc-certificate-caption">
+                    Certificate image for information. Actual certificate design,
+                    issuing authority and eligibility depend on the selected programme.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="tc-section tc-trust-section">
+        <div class="tc-shell tc-trust-layout">
+            <div class="tc-trust-brand-panel">
+                <div class="tc-trust-graphic" aria-hidden="true"></div>
+                <div class="tc-trust-brand">
+                    <span>RLT</span>
+                    <strong>EDZARO</strong>
+                    <i></i>
+                    <small>LEARNING WITH CLEAR EXPECTATIONS</small>
+                </div>
+                <div class="tc-trust-brand-caption">
+                    <span>BEFORE YOU ENROL</span>
+                    <strong>Understand the programme.</strong>
+                </div>
+            </div>
+
+            <div class="tc-trust-copy">
+                <p class="tc-eyebrow">TRUST THROUGH TRANSPARENCY</p>
+                <h2>Get the important details before making your choice.</h2>
+                <p>
+                    A course decision is easier when the syllabus, course level and
+                    completion requirements are clear. Ask the team to explain the
+                    programme that matches your current knowledge and intended use.
+                </p>
+
+                <div class="tc-trust-checklist">
+                    <article *ngFor="let item of trustItems">
+                        <span>✓</span>
+                        <div>
+                            <strong>{{item.title}}</strong>
+                            <small>{{item.description}}</small>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="tc-trust-note">
+                    RLT Edzaro identifies as an authorised Tally Education Partner.
+                    Confirm current partner status and the specific programmes or
+                    certification pathways covered when enquiring.
+                </p>
+
+                <button type="button" class="tc-btn tc-btn-navy" (click)="scrollToEnquiry()">
+                    Speak with the course team <span>↗</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNING APPROACH -->
+    <section class="tc-section tc-approach-section">
+        <div class="tc-shell">
+            <div class="tc-approach-heading">
+                <p class="tc-eyebrow">A PRACTICAL WAY TO LEARN</p>
+                <h2>Understand the reason. Follow the steps. Check the result.</h2>
+                <p>
+                    A useful learning experience connects accounting concepts with
+                    software activities and the reports produced from those activities.
+                </p>
+            </div>
+
+            <div class="tc-approach-grid">
+                <article *ngFor="let stage of learningStages">
+                    <span>{{stage.number}}</span>
+                    <h3>{{stage.title}}</h3>
+                    <p>{{stage.description}}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAREER CONTEXT -->
+    <section class="tc-section tc-career-section">
+        <div class="tc-shell tc-career-layout">
+            <div class="tc-career-copy">
+                <p class="tc-eyebrow tc-eyebrow-light">WHERE THESE SKILLS MAY BE RELEVANT</p>
+                <h2>Accounting knowledge can support more than one kind of role.</h2>
+                <p>
+                    TallyPrime familiarity can complement accounting fundamentals,
+                    communication and attention to detail. Depending on the employer
+                    and your wider experience, related knowledge may be relevant to
+                    roles such as:
+                </p>
+            </div>
+
+            <div class="tc-career-list">
+                <div *ngFor="let role of careerRoles">
+                    <span>↗</span>
+                    <strong>{{role}}</strong>
+                </div>
+            </div>
+
+            <p class="tc-career-disclaimer">
+                These are examples of work areas, not placement promises or
+                employment guarantees. Recruitment requirements vary by employer.
+            </p>
+        </div>
+    </section>
+
+    <!-- LOCAL CONTEXT -->
+    <section class="tc-section tc-local-section">
+        <div class="tc-shell tc-local-layout">
+            <div class="tc-local-stamp">CBE</div>
+            <div>
+                <p class="tc-eyebrow">COIMBATORE COURSE ENQUIRIES</p>
+                <h2>Comparing Tally classes in Coimbatore?</h2>
+                <p>
+                    Think about the type of accounting work you want to understand:
+                    billing, purchase and sales entries, inventory records, GST-related
+                    transactions or financial reports. That will help you ask more
+                    useful questions about the course.
+                </p>
+                <p>
+                    You can enquire about the syllabus, duration, learning format,
+                    fees, batch timings and certificate requirements before making
+                    your decision.
+                </p>
+            </div>
+            <button type="button" class="tc-btn tc-btn-navy" (click)="scrollToEnquiry()">
+                Get Coimbatore course details <span>↗</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="tc-section tc-faq-section">
+        <div class="tc-shell tc-faq-layout">
+            <div class="tc-faq-intro">
+                <p class="tc-eyebrow">QUESTIONS LEARNERS ASK</p>
+                <h2>Get to know the course before you join.</h2>
+                <p>
+                    These answers explain common topics. For exact course details,
+                    use the enquiry form to contact the institute.
+                </p>
+            </div>
+
+            <div class="tc-faq-list">
+                <article *ngFor="let faq of faqs; let i = index" [class.tc-faq-open]="activeFaq === i">
+                    <button type="button" (click)="toggleFaq(i)" [attr.aria-expanded]="activeFaq === i"
+                        [attr.aria-controls]="'tc-faq-answer-' + i">
+                        <span class="tc-faq-number">{{faq.number}}</span>
+                        <strong>{{faq.question}}</strong>
+                        <b>{{activeFaq === i ? '−' : '+'}}</b>
+                    </button>
+                    <div class="tc-faq-answer" [id]="'tc-faq-answer-' + i" *ngIf="activeFaq === i">
+                        <p>{{faq.answer}}</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="tc-final-cta">
+        <div class="tc-shell tc-final-layout">
+            <div>
+                <p class="tc-eyebrow tc-eyebrow-light">TAKE THE NEXT STEP</p>
+                <h2>Choose your Tally learning path with better information.</h2>
+                <p>
+                    Ask RLT Edzaro about course options, syllabus, batch details and
+                    certificate requirements for learners in Coimbatore.
+                </p>
+            </div>
+            <button type="button" class="tc-btn tc-btn-lime" (click)="scrollToEnquiry()">
+                Send a course enquiry <span>↗</span>
+            </button>
+        </div>
+    </section>
+
+</main>

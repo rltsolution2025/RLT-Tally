@@ -1,1 +1,380 @@
-<p>tally-pondy works!</p>
+<div class="pd-page">
+    <main>
+        <!-- HERO / ENQUIRY -->
+        <section class="pd-hero" id="pd-top">
+            <div class="pd-hero-grid" aria-hidden="true"></div>
+            <div class="pd-shell pd-hero-layout">
+                <div class="pd-hero-copy">
+                    <div class="pd-eyebrow pd-eyebrow-light"><span></span> TALLY & ACCOUNTING LEARNING</div>
+                    <p class="pd-hero-location">PONDICHERRY <span> / </span> PUDUCHERRY</p>
+
+                    <h1>Make every<br /><em>entry</em> make sense.</h1>
+                    <p class="pd-hero-lead">
+                        Build practical confidence with TallyPrime. Understand the movement behind business numbers,
+                        from everyday vouchers to GST-related entries and useful financial reports.
+                    </p>
+
+                    <div class="pd-hero-actions">
+                        <a class="pd-btn pd-btn-lime" href="#pd-programme"
+                            (click)="scrollToSection('pd-programme', $event)">
+                            Explore the programme <span aria-hidden="true">↘</span>
+                        </a>
+                        <span class="pd-hero-note">A clearer way to learn accounting software.</span>
+                    </div>
+
+                    <div class="pd-hero-bottomline">
+                        <div><strong>01</strong><span>Understand<br />the basics</span></div>
+                        <div><strong>02</strong><span>Practise<br />the workflow</span></div>
+                        <div><strong>03</strong><span>Read the<br />reports</span></div>
+                    </div>
+                </div>
+
+                <aside class="pd-form-card" id="pd-enquiry" aria-labelledby="pd-form-title">
+                    <div class="pd-form-card-top">
+                        <span class="pd-form-kicker">START A CONVERSATION / 01</span>
+                        <span class="pd-form-symbol" aria-hidden="true">↗</span>
+                    </div>
+                    <h2 id="pd-form-title">Let's find the right course for you.</h2>
+                    <p class="pd-form-intro">Share a few details. Our team can help you understand the available Tally
+                        learning options.</p>
+
+                    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+                        <div class="pd-field">
+                            <label for="pd-name">Your name <span>*</span></label>
+                            <input id="pd-name" type="text" formControlName="name" placeholder="Enter your full name"
+                                autocomplete="name" />
+                            <small class="pd-error"
+                                *ngIf="showError('name') && contactForm.get('name')?.hasError('required')">Please enter
+                                your name.</small>
+                            <small class="pd-error"
+                                *ngIf="showError('name') && contactForm.get('name')?.hasError('minlength')">Name must
+                                contain at least 2 characters.</small>
+                        </div>
+
+                        <div class="pd-field-row">
+                            <div class="pd-field">
+                                <label for="pd-phone">Phone number <span>*</span></label>
+                                <input id="pd-phone" type="tel" formControlName="phone"
+                                    placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel"
+                                    maxlength="10" />
+                                <small class="pd-error" *ngIf="showError('phone')">Enter a valid 10-digit Indian mobile
+                                    number.</small>
+                            </div>
+                            <div class="pd-field">
+                                <label for="pd-email">Email address</label>
+                                <input id="pd-email" type="email" formControlName="email" placeholder="you@example.com"
+                                    autocomplete="email" />
+                                <small class="pd-error" *ngIf="showError('email')">Enter a valid email address.</small>
+                            </div>
+                        </div>
+
+                        <div class="pd-field">
+                            <label for="pd-course">Course of interest <span>*</span></label>
+                            <select id="pd-course" formControlName="course">
+                                <option *ngFor="let course of courseOptions" [value]="course">{{ course }}</option>
+                            </select>
+                            <small class="pd-error" *ngIf="showError('course')">Please select a course option.</small>
+                        </div>
+
+                        <div class="pd-field">
+                            <label for="pd-message">What would you like to learn? <small>(optional)</small></label>
+                            <textarea id="pd-message" formControlName="message" rows="2"
+                                placeholder="Tell us a little about your learning goal..."></textarea>
+                        </div>
+
+                        <button class="pd-submit" type="submit" [disabled]="isSubmitting">
+                            <span>{{ isSubmitting ? 'Sending your enquiry...' : 'Request Course Details' }}</span>
+                            <span aria-hidden="true">↗</span>
+                        </button>
+
+                        <p class="pd-form-status pd-success" *ngIf="submitSuccess" role="status">Thank you. Your enquiry
+                            has been submitted successfully.</p>
+                        <p class="pd-form-status pd-failure" *ngIf="submitError" role="alert">We couldn't submit your
+                            enquiry right now. Please try again or contact our team.</p>
+                        <p class="pd-privacy-note">Your details are used to respond to this course enquiry.</p>
+                    </form>
+                </aside>
+            </div>
+            <div class="pd-hero-side-label" aria-hidden="true">LEARN THE LOGIC BEHIND THE LEDGER</div>
+        </section>
+
+        <!-- QUICK ANSWER / AEO -->
+        <section class="pd-answer-strip" aria-label="Tally training overview">
+            <div class="pd-shell pd-answer-grid">
+                <div class="pd-answer-tag">THE QUICK ANSWER</div>
+                <p>
+                    Looking for Tally training in Pondicherry? RLT Edzaro can help you explore TallyPrime learning
+                    options covering accounting basics, voucher entries, GST-related workflows, inventory and financial
+                    reports.
+                </p>
+                <a href="#pd-enquiry" (click)="scrollToSection('pd-enquiry', $event)">Ask about courses <span
+                        aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <!-- INTRO -->
+        <section class="pd-intro pd-section" id="pd-overview">
+            <div class="pd-shell pd-intro-layout">
+                <div class="pd-section-index">01 <span>/ THE BIG PICTURE</span></div>
+                <div class="pd-intro-main">
+                    <p class="pd-eyebrow"><span></span> LEARN BEYOND THE BUTTONS</p>
+                    <h2>Software is the tool.<br /><em>Understanding</em> is the skill.</h2>
+                    <p class="pd-body-copy">
+                        Knowing where to click is only one part of working with accounting software. The real value
+                        comes from understanding why a transaction is recorded, which account it affects and what the
+                        final report tells you. This learning path connects those ideas with the features used in
+                        TallyPrime.
+                    </p>
+                </div>
+                <div class="pd-intro-aside">
+                    <div class="pd-aside-number">₹</div>
+                    <p>Every number has a place, a purpose and a story behind it.</p>
+                    <span>ACCOUNTING / IN PRACTICE</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAMME CONTENT -->
+        <section class="pd-programme pd-section" id="pd-programme">
+            <div class="pd-shell">
+                <div class="pd-section-heading">
+                    <div>
+                        <p class="pd-eyebrow"><span></span> 02 / WHAT YOU CAN EXPLORE</p>
+                        <h2>Build your knowledge<br />one workflow at a time.</h2>
+                    </div>
+                    <p class="pd-heading-note">A practical view of the accounting tasks and software concepts that help
+                        bring business records together.</p>
+                </div>
+
+                <div class="pd-module-grid">
+                    <article class="pd-module-card pd-module-dark">
+                        <span class="pd-module-no">01 / FOUNDATION</span>
+                        <div class="pd-module-icon" aria-hidden="true">01</div>
+                        <h3>Set up the accounts</h3>
+                        <p>Understand company creation, groups, ledgers and the structure that keeps financial
+                            information organised.</p>
+                        <span class="pd-module-foot">COMPANY · GROUPS · LEDGERS</span>
+                    </article>
+                    <article class="pd-module-card pd-module-blue">
+                        <span class="pd-module-no">02 / TRANSACTIONS</span>
+                        <div class="pd-module-icon" aria-hidden="true">02</div>
+                        <h3>Record daily activity</h3>
+                        <p>Explore common voucher types and learn how purchases, sales, receipts and payments are
+                            entered.</p>
+                        <span class="pd-module-foot">VOUCHERS · ENTRIES · ACCOUNTS</span>
+                    </article>
+                    <article class="pd-module-card pd-module-lime">
+                        <span class="pd-module-no">03 / GST WORKFLOW</span>
+                        <div class="pd-module-icon" aria-hidden="true">03</div>
+                        <h3>Connect entries with GST</h3>
+                        <p>Build familiarity with GST-related ledgers, transaction details and the records used for tax
+                            reporting.</p>
+                        <span class="pd-module-foot">GST · TAX LEDGERS · RECORDS</span>
+                    </article>
+                    <article class="pd-module-card pd-module-paper">
+                        <span class="pd-module-no">04 / BUSINESS VIEW</span>
+                        <div class="pd-module-icon" aria-hidden="true">04</div>
+                        <h3>Read the reports</h3>
+                        <p>See how entries contribute to stock summaries, outstanding balances and financial statements.
+                        </p>
+                        <span class="pd-module-foot">INVENTORY · BALANCES · REPORTS</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKFLOW -->
+        <section class="pd-workflow pd-section">
+            <div class="pd-shell pd-workflow-layout">
+                <div class="pd-workflow-copy">
+                    <p class="pd-eyebrow pd-eyebrow-light"><span></span> 03 / A CONNECTED APPROACH</p>
+                    <h2>From a single entry<br />to the full picture.</h2>
+                    <p>Accounting becomes easier to follow when you can see how one action connects to the next. Explore
+                        the process as a sequence, not as isolated screens.</p>
+                    <a class="pd-text-link pd-text-link-light" href="#pd-enquiry"
+                        (click)="scrollToSection('pd-enquiry', $event)">Talk to us about the learning path <span
+                            aria-hidden="true">↗</span></a>
+                </div>
+                <div class="pd-flow-list">
+                    <div class="pd-flow-item"><span>01</span>
+                        <div><strong>Understand the transaction</strong><small>Identify what happened in the
+                                business.</small></div><b aria-hidden="true">↘</b>
+                    </div>
+                    <div class="pd-flow-item"><span>02</span>
+                        <div><strong>Choose the right entry</strong><small>Connect the activity to accounts and
+                                vouchers.</small></div><b aria-hidden="true">↘</b>
+                    </div>
+                    <div class="pd-flow-item"><span>03</span>
+                        <div><strong>Organise the records</strong><small>Keep ledger and inventory information
+                                structured.</small></div><b aria-hidden="true">↘</b>
+                    </div>
+                    <div class="pd-flow-item"><span>04</span>
+                        <div><strong>Review the outcome</strong><small>Use reports to understand the result.</small>
+                        </div><b aria-hidden="true">✓</b>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHO CAN LEARN -->
+        <section class="pd-audience pd-section">
+            <div class="pd-shell pd-audience-layout">
+                <div class="pd-audience-heading">
+                    <p class="pd-eyebrow"><span></span> 04 / WHO IT MAY SUIT</p>
+                    <h2>A useful next step for different learning goals.</h2>
+                    <p class="pd-body-copy">Your starting point may be different from someone else's. The important
+                        thing is choosing a course level that matches what you already know and what you want to
+                        improve.</p>
+                </div>
+                <div class="pd-audience-list">
+                    <div class="pd-audience-row"><span>A</span>
+                        <div>
+                            <h3>Students and beginners</h3>
+                            <p>Build a foundation in accounting terms, records and software navigation.</p>
+                        </div>
+                    </div>
+                    <div class="pd-audience-row"><span>B</span>
+                        <div>
+                            <h3>Commerce learners</h3>
+                            <p>Connect classroom concepts with the way entries and reports are organised in software.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pd-audience-row"><span>C</span>
+                        <div>
+                            <h3>Working professionals</h3>
+                            <p>Strengthen familiarity with accounting workflows and common TallyPrime features.</p>
+                        </div>
+                    </div>
+                    <div class="pd-audience-row"><span>D</span>
+                        <div>
+                            <h3>Business owners and operators</h3>
+                            <p>Understand how day-to-day transactions become organised business information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATE -->
+        <section class="pd-certificate pd-section" id="pd-certificate">
+            <div class="pd-shell pd-certificate-layout">
+                <div class="pd-certificate-visual">
+                    <div class="pd-cert-frame">
+                        <div class="pd-cert-topline"><span>RLT EDZARO</span><span>LEARNING / RECORD</span></div>
+                        <div class="pd-cert-inner" *ngIf="!certificateImageFailed; else certificateFallback">
+                            <img src="/Cert/tally-authorised-certificate.jpg" alt="Tally Education certificate sample"
+                                loading="lazy" (error)="onCertificateImageError()" />
+                        </div>
+                        <ng-template #certificateFallback>
+                            <div class="pd-cert-placeholder">
+                                <span class="pd-cert-seal">RLT</span>
+                                <small>LEARNING ACHIEVEMENT</small>
+                                <strong>Certificate</strong>
+                                <i></i>
+                                <span>TALLY EDUCATION / PROGRAMME DEPENDENT</span>
+                            </div>
+                        </ng-template>
+                        <div class="pd-cert-bottomline"><span>LEARN WITH PURPOSE</span><span>01 — 04</span></div>
+                    </div>
+                    <span class="pd-cert-caption">CERTIFICATE DISPLAY / ILLUSTRATIVE</span>
+                </div>
+
+                <div class="pd-certificate-copy">
+                    <p class="pd-eyebrow pd-eyebrow-light"><span></span> 05 / RECOGNISE YOUR LEARNING</p>
+                    <h2>Let your learning<br /><em>have a record.</em></h2>
+                    <p>
+                        RLT Edzaro is an authorised partner of Tally Education. Certificate options may be available for
+                        eligible programmes, subject to the applicable assessment and programme requirements.
+                    </p>
+                    <p class="pd-cert-disclaimer">
+                        The certificate name, issuing organisation, assessment process and eligibility can vary by
+                        course. Please confirm the exact certificate details with the team before enrolling.
+                    </p>
+                    <a class="pd-btn pd-btn-lime" href="#pd-enquiry" (click)="scrollToSection('pd-enquiry', $event)">Ask
+                        about certification <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOCAL / GEO -->
+        <section class="pd-local pd-section">
+            <div class="pd-shell pd-local-layout">
+                <div class="pd-local-art" aria-hidden="true">
+                    <span class="pd-local-overline">PONDICHERRY / PUDUCHERRY</span>
+                    <strong>LEARN<br />INTO<br /><em>SKILL.</em></strong>
+                    <span class="pd-local-coordinate">TALLYPRIME · ACCOUNTING · GST</span>
+                    <i></i>
+                </div>
+                <div class="pd-local-copy">
+                    <p class="pd-eyebrow"><span></span> 06 / LEARNING, CLOSE TO YOUR GOALS</p>
+                    <h2>Searching for Tally classes in Pondicherry?</h2>
+                    <p>
+                        Start by identifying the skills you want to develop. You may be looking to understand basic
+                        accounting, work with TallyPrime, become familiar with GST-related entries or read business
+                        reports with greater clarity. RLT Edzaro can help you explore a suitable learning option.
+                    </p>
+                    <p>
+                        Whether you are comparing Tally courses in Pondicherry or planning to add accounting software
+                        knowledge to your existing skills, ask about the current programme structure, learning format
+                        and certificate eligibility before making your choice.
+                    </p>
+                    <a class="pd-text-link" href="#pd-enquiry" (click)="scrollToSection('pd-enquiry', $event)">Find a
+                        suitable starting point <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ / AEO -->
+        <section class="pd-faq pd-section" id="pd-faq">
+            <div class="pd-shell pd-faq-layout">
+                <div class="pd-faq-heading">
+                    <p class="pd-eyebrow"><span></span> 07 / GOOD TO KNOW</p>
+                    <h2>Questions before<br />you get started.</h2>
+                    <p>Need more detail about a course or certificate? Send an enquiry and ask about the programme that
+                        fits your goals.</p>
+                    <a class="pd-text-link" href="#pd-enquiry" (click)="scrollToSection('pd-enquiry', $event)">Ask
+                        another question <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="pd-faq-list">
+                    <details class="pd-faq-item" open>
+                        <summary><span>What can I learn in a TallyPrime course?</span><b>+</b></summary>
+                        <p>Depending on the selected programme, learning topics may include company setup, ledgers,
+                            voucher entries, GST-related transactions, inventory records and financial reports.</p>
+                    </details>
+                    <details class="pd-faq-item">
+                        <summary><span>Do I need accounting experience before learning TallyPrime?</span><b>+</b>
+                        </summary>
+                        <p>Prior accounting experience is not essential for every learning path. Beginners can ask for
+                            guidance on a suitable starting level and build their understanding step by step.</p>
+                    </details>
+                    <details class="pd-faq-item">
+                        <summary><span>Is a certificate available after the course?</span><b>+</b></summary>
+                        <p>Certificate availability, issuing organisation and eligibility depend on the selected
+                            programme and its assessment requirements. Confirm the applicable details before enrolment.
+                        </p>
+                    </details>
+                    <details class="pd-faq-item">
+                        <summary><span>How can I enquire about Tally training in Pondicherry?</span><b>+</b></summary>
+                        <p>Submit the enquiry form on this page with your name, phone number and preferred course. The
+                            RLT Edzaro team can guide you on the available learning options.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="pd-final-cta">
+            <div class="pd-shell pd-final-layout">
+                <div>
+                    <p class="pd-eyebrow pd-eyebrow-light"><span></span> READY WHEN YOU ARE</p>
+                    <h2>Start with a question.<br /><em>Build a useful skill.</em></h2>
+                </div>
+                <a class="pd-btn pd-btn-lime" href="#pd-enquiry" (click)="scrollToSection('pd-enquiry', $event)">Enquire
+                    about Tally courses <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+
+
+</div>

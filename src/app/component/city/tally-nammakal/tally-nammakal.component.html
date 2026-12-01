@@ -1,1 +1,374 @@
-<p>tally-nammakal works!</p>
+<main class="nm-page" id="nm-top">
+    <section class="nm-hero" aria-labelledby="nm-title">
+        <div class="nm-grid-bg" aria-hidden="true"></div>
+        <div class="nm-orbit nm-orbit-one" aria-hidden="true"></div>
+        <div class="nm-orbit nm-orbit-two" aria-hidden="true"></div>
+
+        <div class="nm-container nm-hero-layout">
+            <div class="nm-hero-copy">
+                <p class="nm-eyebrow"><span></span> RLT EDZARO / ACCOUNTING SOFTWARE</p>
+                <p class="nm-pretitle">LEARN THE LOGIC BEHIND THE LEDGER</p>
+                <h1 id="nm-title">Accounting is a process. <em>Learn how to manage it with TallyPrime.</em></h1>
+                <p class="nm-hero-description">
+                    Explore Tally training in Namakkal with a learning path that brings accounting
+                    concepts and software practice together. Understand how to set up accounts,
+                    record transactions, work with GST-related entries and review business reports.
+                </p>
+
+                <div class="nm-hero-actions">
+                    <a href="#nm-syllabus" class="nm-button nm-button-lime"
+                        (click)="scrollToSection('nm-syllabus', $event)">
+                        See what you will learn <span aria-hidden="true">↘</span>
+                    </a>
+                    <a href="#nm-certificate" class="nm-text-link nm-text-link-light"
+                        (click)="scrollToSection('nm-certificate', $event)">
+                        Certificate information <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="nm-hero-highlights">
+                    <div><strong>01</strong><span>Understand<br>accounting flow</span></div>
+                    <div><strong>02</strong><span>Practise<br>software entries</span></div>
+                    <div><strong>03</strong><span>Review account<br>reports</span></div>
+                </div>
+
+                <div class="nm-hero-note">
+                    <span aria-hidden="true">✳</span>
+                    <p>Start with your current knowledge. Build each skill through guided practice.</p>
+                </div>
+            </div>
+
+            <aside class="nm-form-card" id="nm-enquiry" aria-labelledby="nm-form-title">
+                <div class="nm-form-topline">
+                    <span>ENQUIRY FORM / 01</span>
+                    <span class="nm-form-status-label"><i></i> COURSE INFORMATION</span>
+                </div>
+                <h2 id="nm-form-title">What would you like to learn?</h2>
+                <p class="nm-form-intro">
+                    Share your details and choose a course area. Our team can help you understand
+                    the available options.
+                </p>
+
+                <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" novalidate>
+                    <div class="nm-field-grid">
+                        <div class="nm-field">
+                            <label for="nm-name">Your name <b>*</b></label>
+                            <input id="nm-name" type="text" formControlName="name" placeholder="Enter your name"
+                                autocomplete="name">
+                            <small class="nm-error" *ngIf="fieldHasError('name')">
+                                <span *ngIf="enquiryForm.get('name')?.hasError('required')">Please enter your
+                                    name.</span>
+                                <span *ngIf="enquiryForm.get('name')?.hasError('minlength')">Enter at least 2
+                                    characters.</span>
+                            </small>
+                        </div>
+                        <div class="nm-field">
+                            <label for="nm-phone">Mobile number <b>*</b></label>
+                            <input id="nm-phone" type="tel" formControlName="phone" placeholder="10-digit mobile number"
+                                inputmode="numeric" autocomplete="tel" maxlength="10">
+                            <small class="nm-error" *ngIf="fieldHasError('phone')">
+                                Enter a valid 10-digit Indian mobile number.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="nm-field">
+                        <label for="nm-email">Email address <span>(optional)</span></label>
+                        <input id="nm-email" type="email" formControlName="email" placeholder="you@example.com"
+                            autocomplete="email">
+                        <small class="nm-error" *ngIf="fieldHasError('email')">Please enter a valid email
+                            address.</small>
+                    </div>
+
+                    <div class="nm-field">
+                        <label for="nm-course">Interested course <b>*</b></label>
+                        <select id="nm-course" formControlName="course">
+                            <option value="">Choose a course</option>
+                            <option *ngFor="let course of enquiryCourses" [value]="course">{{ course }}</option>
+                        </select>
+                        <small class="nm-error" *ngIf="fieldHasError('course')">Select a course or choose “Not sure
+                            yet”.</small>
+                    </div>
+
+                    <div class="nm-field">
+                        <label for="nm-message">Your question <span>(optional)</span></label>
+                        <textarea id="nm-message" rows="3" formControlName="message"
+                            placeholder="Ask about syllabus, fees, timings or certificates"></textarea>
+                    </div>
+
+                    <button class="nm-button nm-submit" type="submit" [disabled]="isSubmitting">
+                        <span>{{ isSubmitting ? 'Sending...' : 'Send course enquiry' }}</span>
+                        <span aria-hidden="true">↗</span>
+                    </button>
+                    <p class="nm-form-message" *ngIf="formMessage" role="status" aria-live="polite"
+                        [class.nm-form-message-error]="formHasError">{{ formMessage }}</p>
+                    <p class="nm-form-privacy">Your details will be used to respond to your enquiry.</p>
+                </form>
+                <div class="nm-form-bottom"><span>RLT EDZARO</span><span>LEARN WITH CLARITY</span></div>
+            </aside>
+        </div>
+
+        <div class="nm-hero-strip">
+            <div class="nm-container nm-strip-inner">
+                <span>ACCOUNTING BASICS</span><i></i><span>TALLYPRIME</span><i></i>
+                <span>GST ENTRIES</span><i></i><span>INVENTORY</span><i></i><span>FINANCIAL REPORTS</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="nm-answer-section" id="nm-overview">
+        <div class="nm-container nm-answer-layout">
+            <div class="nm-section-marker">
+                <span class="nm-section-label">01 / QUICK EXPLANATION</span>
+                <i></i>
+            </div>
+            <div class="nm-answer-copy">
+                <h2>What does Tally training cover?</h2>
+                <p>
+                    Tally training helps learners understand how accounting information is created,
+                    recorded and reviewed using TallyPrime. Depending on the selected programme,
+                    topics may include company setup, ledgers, vouchers, sales and purchase entries,
+                    GST-related workflows, inventory records and financial reports. Review the
+                    syllabus before enrolment so you know exactly what is included.
+                </p>
+                <a href="#nm-syllabus" class="nm-content-link" (click)="scrollToSection('nm-syllabus', $event)">Browse
+                    the course topics <span>↓</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="nm-syllabus-section" id="nm-syllabus">
+        <div class="nm-container">
+            <div class="nm-section-heading">
+                <div>
+                    <span class="nm-section-label">02 / THE LEARNING MAP</span>
+                    <h2>Six areas that make up everyday accounting work.</h2>
+                </div>
+                <p>
+                    Learn what each task does, where it fits in the accounting cycle and how
+                    to check the information after entering it.
+                </p>
+            </div>
+            <div class="nm-syllabus-grid">
+                <article class="nm-syllabus-card" *ngFor="let topic of syllabusTopics; let i = index">
+                    <div class="nm-card-head">
+                        <span class="nm-card-number">0{{ i + 1 }}</span>
+                        <span class="nm-card-icon" aria-hidden="true">{{ topic.icon }}</span>
+                    </div>
+                    <h3>{{ topic.title }}</h3>
+                    <p>{{ topic.description }}</p>
+                    <span class="nm-card-caption">{{ topic.caption }}</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="nm-workflow-section">
+        <div class="nm-container nm-workflow-layout">
+            <div class="nm-workflow-copy">
+                <span class="nm-section-label nm-label-light">03 / PRACTICE METHOD</span>
+                <h2>Follow an entry all the way to the report.</h2>
+                <p>
+                    Instead of learning isolated screen actions, understand the sequence behind
+                    an accounting task. See the transaction, record it, then review the effect
+                    on the books.
+                </p>
+                <a href="#nm-enquiry" class="nm-button nm-button-outline"
+                    (click)="scrollToSection('nm-enquiry', $event)">
+                    Discuss your learning goals <span>↗</span>
+                </a>
+            </div>
+            <div class="nm-workflow-list">
+                <article class="nm-workflow-item" *ngFor="let step of workflowSteps; let i = index">
+                    <span class="nm-workflow-number">0{{ i + 1 }}</span>
+                    <div>
+                        <h3>{{ step.title }}</h3>
+                        <p>{{ step.description }}</p>
+                    </div>
+                    <span class="nm-workflow-arrow" aria-hidden="true">↗</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="nm-audience-section">
+        <div class="nm-container">
+            <div class="nm-audience-heading">
+                <span class="nm-section-label">04 / DIFFERENT STARTING POINTS</span>
+                <h2>Build on what you already know.</h2>
+                <p>
+                    Your previous studies, work experience and learning goals can help determine
+                    where to begin with TallyPrime.
+                </p>
+            </div>
+            <div class="nm-audience-grid">
+                <article class="nm-audience-card" *ngFor="let audience of learnerGroups">
+                    <span class="nm-audience-number">{{ audience.index }}</span>
+                    <h3>{{ audience.title }}</h3>
+                    <p>{{ audience.description }}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="nm-courses-section" id="nm-courses">
+        <div class="nm-container">
+            <div class="nm-section-heading">
+                <div>
+                    <span class="nm-section-label">05 / COURSE OPTIONS</span>
+                    <h2>Choose the depth you need.</h2>
+                </div>
+                <p>
+                    Compare the learning focus of each route. Ask the team for the current syllabus,
+                    course duration, fee and batch details before choosing.
+                </p>
+            </div>
+            <div class="nm-course-grid">
+                <article class="nm-course-card" *ngFor="let course of courseOptions; let i = index">
+                    <div class="nm-course-topline">
+                        <span class="nm-course-level">{{ course.level }}</span>
+                        <span class="nm-course-number">0{{ i + 1 }}</span>
+                    </div>
+                    <h3>{{ course.title }}</h3>
+                    <p>{{ course.description }}</p>
+                    <ul>
+                        <li *ngFor="let item of course.points">{{ item }}</li>
+                    </ul>
+                    <a [routerLink]="course.route" class="nm-course-link">
+                        View course information <span>↗</span>
+                    </a>
+                </article>
+            </div>
+            <p class="nm-small-note">
+                Course routes are based on example paths. Confirm that each route and programme
+                is available on your website.
+            </p>
+        </div>
+    </section>
+
+    <section class="nm-skills-section">
+        <div class="nm-container nm-skills-layout">
+            <div class="nm-skills-heading">
+                <span class="nm-section-label">06 / SKILLS IN USE</span>
+                <h2>See how accounting software connects with office work.</h2>
+            </div>
+            <div class="nm-skills-copy">
+                <p>
+                    Familiarity with TallyPrime may be useful for tasks involving transaction records,
+                    billing information, stock updates and account review. Employers may also expect
+                    knowledge of accounting principles, spreadsheets, communication and workplace processes.
+                </p>
+                <div class="nm-skill-tags"><span *ngFor="let task of relatedTasks">{{ task }}</span></div>
+                <small>Course completion does not guarantee a job, placement or a particular salary.</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="nm-certificate-section" id="nm-certificate">
+        <div class="nm-container nm-certificate-layout">
+            <div class="nm-certificate-copy">
+                <span class="nm-section-label">07 / CERTIFICATE DETAILS</span>
+                <p class="nm-certificate-overline">RLT EDZARO / TALLY EDUCATION</p>
+                <h2>Understand the certificate attached to your programme.</h2>
+                <p>
+                    RLT Edzaro is an authorised partner of Tally Education. The certificate available
+                    to a learner, the issuing organisation and the eligibility conditions may depend
+                    on the selected programme. Ask the team to explain the applicable certificate,
+                    assessment and course completion requirements before you enrol.
+                </p>
+                <ul class="nm-certificate-points">
+                    <li *ngFor="let detail of certificatePoints"><span>✓</span>{{ detail }}</li>
+                </ul>
+                <a href="#nm-enquiry" class="nm-button nm-button-primary"
+                    (click)="scrollToSection('nm-enquiry', $event)">
+                    Ask about certification <span>↗</span>
+                </a>
+                <p class="nm-certificate-note">
+                    The displayed image is a partner-document reference, not a learner's course
+                    completion certificate or proof of individual eligibility.
+                </p>
+            </div>
+            <div class="nm-certificate-art">
+                <div class="nm-certificate-frame">
+                    <div class="nm-frame-top"><span>RLT EDZARO</span><span>PARTNER DOCUMENT</span></div>
+                    <img *ngIf="showCertificateImage" [src]="certificateImage"
+                        alt="Tally Education authorised partner certificate reference for RLT Edzaro" loading="lazy"
+                        (error)="onCertificateImageError()">
+                    <div class="nm-certificate-fallback" *ngIf="!showCertificateImage">
+                        <span aria-hidden="true">✳</span>
+                        <strong>Certificate preview unavailable</strong>
+                        <p>Update the certificate image path in the component TypeScript file.</p>
+                    </div>
+                    <div class="nm-frame-bottom"><span>REFERENCE IMAGE</span><span>PROGRAMME CONDITIONS APPLY</span>
+                    </div>
+                </div>
+                <span class="nm-certificate-circle" aria-hidden="true"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRACTICAL ACCOUNTING LEARNING SECTION -->
+    <section class="nm-local-section">
+        <div class="nm-container nm-local-layout">
+
+            <div class="nm-local-art" aria-hidden="true">
+                <span class="nm-local-overline">UNDERSTAND / PRACTISE / GROW</span>
+                <strong>ACCOUNTING</strong>
+                <i></i>
+                <small>KNOWLEDGE INTO PRACTICAL SKILLS</small>
+                <span class="nm-local-brand">RLT EDZARO</span>
+            </div>
+
+            <div class="nm-local-copy">
+                <span class="nm-section-label">08 / YOUR SKILL DEVELOPMENT</span>
+
+                <h2>Learn to see the bigger picture behind every transaction.</h2>
+
+                <p>
+                    Accounting is not just about entering figures into software.
+                    It involves understanding where money comes from, where it
+                    goes and how each transaction affects a business. With
+                    TallyPrime, you can explore how these activities are recorded,
+                    organised and presented through meaningful financial reports.
+                </p>
+
+                <p>
+                    From creating ledgers and recording vouchers to managing
+                    inventory and understanding GST-related entries, each topic
+                    adds another part to your accounting knowledge. A combination
+                    of clear explanations and regular practice can help you become
+                    more comfortable handling these software tasks.
+                </p>
+
+                <a href="#nm-enquiry" class="nm-content-link" (click)="scrollToSection('nm-enquiry', $event)">
+                    Explore Your Learning Path
+                    <span>↗</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="nm-faq-section" id="nm-faq">
+        <div class="nm-container nm-faq-layout">
+            <div class="nm-faq-intro">
+                <span class="nm-section-label">09 / FREQUENT QUESTIONS</span>
+                <h2>Things to check before joining.</h2>
+                <p>These answers cover common questions about learning TallyPrime and choosing an accounting software
+                    course.</p>
+                <a href="#nm-enquiry" class="nm-content-link" (click)="scrollToSection('nm-enquiry', $event)">
+                    Ask a course question <span>↗</span>
+                </a>
+            </div>
+            <div class="nm-faq-list">
+                <details class="nm-faq-item" *ngFor="let faq of faqs">
+                    <summary><span>{{ faq.question }}</span><span class="nm-faq-toggle" aria-hidden="true"></span>
+                    </summary>
+                    <p>{{ faq.answer }}</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+
+</main>
