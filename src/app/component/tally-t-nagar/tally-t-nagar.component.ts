@@ -127,7 +127,6 @@ export class TallyTNagarComponent implements OnInit {
         },
       ],
     });
-
     // ============================
     // ✅ GEO - LOCAL BUSINESS SCHEMA
     // ============================

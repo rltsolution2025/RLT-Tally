@@ -1,187 +1,466 @@
-<!-- HERO SECTION -->
-
-<section class="future-hero">
-  <div class="animated-circle circle1"></div>
-  <div class="animated-circle circle2"></div>
-
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-6">
-        <div class="hero-tag">🚀 Modern Accounting Education</div>
-
-        <h1 class="hero-title">
-          Transform Your Future With
-          <span>Smart Tally Learning</span>
-        </h1>
-
-        <p class="hero-description">
-          Step into a new generation of accounting education with practical TallyPrime training, GST
-          management, taxation, inventory control, payroll systems and real-time industry workflows.
-          Build practical knowledge through interactive sessions, industry projects and business
-          scenarios designed to improve confidence and professional skills.
+<main class="tc-page">
+  <!-- HERO: ENQUIRY FORM IS INTENTIONALLY INSIDE THE HERO -->
+  <section class="tc-hero" id="tc-top" aria-labelledby="tc-hero-title">
+    <div class="tc-container tc-hero-grid">
+      <div class="tc-hero-copy">
+        <p class="tc-eyebrow"><span class="tc-eyebrow-dot"></span> RLT EDZARO / TALLY LEARNING</p>
+        <h1 id="tc-hero-title">Tally Course in Chennai with <em>GST &amp; Practical Accounting</em></h1>
+        <p class="tc-hero-intro">
+          Build confidence with TallyPrime, accounting, GST, inventory, payroll and financial reporting.
+          Learn how everyday business transactions are recorded and organised through guided software practice.
         </p>
 
-        <div class="hero-buttons">
-          <a routerLink="/contact" class="primary-btn"> Enroll Now </a>
+        <div class="tc-hero-points" aria-label="Course highlights">
+          <span><i aria-hidden="true">✓</i> TallyPrime practice</span>
+          <span><i aria-hidden="true">✓</i> Accounting &amp; GST</span>
+          <span><i aria-hidden="true">✓</i> Inventory &amp; payroll</span>
+          <span><i aria-hidden="true">✓</i> Financial reports</span>
+        </div>
 
-          <a [routerLink]="['/']" fragment="explore-alt-section" class="secondary-btn">
-            Explore Courses
+
+        <figure class="tc-hero-photo tc-image-frame">
+          <img [src]="pageImages.heroTraining" alt="Practical training session at RLT EDZARO in Chennai" width="1200"
+            height="680" fetchpriority="high" decoding="async" (error)="onContentImageError($event)" />
+          <span class="tc-image-fallback" aria-hidden="true">
+            <strong>LEARN THROUGH PRACTICE</strong>
+            <small>RLT EDZARO / TALLY TRAINING</small>
+          </span>
+          <figcaption>Learn accounting concepts through guided software practice.</figcaption>
+        </figure>
+
+        <div class="tc-hero-bottom">
+          <a class="tc-link-light" href="#tc-curriculum" (click)="scrollToSection('tc-curriculum', $event)">
+            Explore the syllabus <span aria-hidden="true">↘</span>
           </a>
+          <p class="tc-hero-note">For students, freshers, job seekers and working professionals.</p>
         </div>
+      </div>
 
-        <div class="stats-row">
-          <div class="stat-card">
-            <h2>100%</h2>
-            <p>Practical Learning</p>
+      <aside class="tc-enquiry-card" id="tc-enquiry" aria-labelledby="tc-form-title">
+        <div class="tc-form-topline"><span>START A CONVERSATION</span><span>01 / 03</span></div>
+        <h2 id="tc-form-title">Enquire about the Tally course.</h2>
+        <p class="tc-form-intro">Share a few details. Our team can help you understand the course options, schedules and
+          fees.</p>
+
+        <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" novalidate>
+          <div class="tc-field">
+            <label for="tc-name">Your name <span>*</span></label>
+            <input id="tc-name" type="text" formControlName="name" placeholder="Enter your name" autocomplete="name" />
+            <small class="tc-error"
+              *ngIf="enquiryForm.controls.name.touched && enquiryForm.controls.name.invalid">Please enter your name (at
+              least 2 characters).</small>
           </div>
 
-          <div class="stat-card">
-            <h2>GST</h2>
-            <p>Industry Training</p>
+          <div class="tc-field">
+            <label for="tc-phone">Mobile number <span>*</span></label>
+            <input id="tc-phone" type="tel" formControlName="phone" placeholder="10-digit mobile number"
+              inputmode="numeric" autocomplete="tel" maxlength="10" />
+            <small class="tc-error"
+              *ngIf="enquiryForm.controls.phone.touched && enquiryForm.controls.phone.invalid">Enter a valid 10-digit
+              Indian mobile number.</small>
+          </div>
+
+          <div class="tc-field">
+            <label for="tc-email">Email address</label>
+            <input id="tc-email" type="email" formControlName="email" placeholder="you@example.com"
+              autocomplete="email" />
+            <small class="tc-error"
+              *ngIf="enquiryForm.controls.email.touched && enquiryForm.controls.email.invalid">Enter a valid email
+              address.</small>
+          </div>
+
+          <div class="tc-field">
+            <label for="tc-course">Course you are interested in <span>*</span></label>
+            <select id="tc-course" formControlName="course">
+              <option value="" disabled>Select a course</option>
+              <option *ngFor="let course of courseOptions" [value]="course">{{ course }}</option>
+            </select>
+            <small class="tc-error"
+              *ngIf="enquiryForm.controls.course.touched && enquiryForm.controls.course.invalid">Please select a
+              course.</small>
+          </div>
+
+          <div class="tc-field">
+            <label for="tc-message">What would you like to know?</label>
+            <textarea id="tc-message" rows="3" formControlName="message"
+              placeholder="Tell us about your learning goals (optional)"></textarea>
+          </div>
+
+          <button class="tc-button tc-button-lime tc-submit" type="submit" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Sending enquiry...' : 'Send enquiry' }}
+            <span aria-hidden="true">↗</span>
+          </button>
+          <p class="tc-form-status" *ngIf="submitMessage" [class.tc-success]="submitSuccess"
+            [class.tc-failure]="!submitSuccess" aria-live="polite">{{ submitMessage }}</p>
+          <p class="tc-privacy-note">Your details are used to respond to this course enquiry.</p>
+        </form>
+      </aside>
+    </div>
+    <div class="tc-hero-index" aria-hidden="true">ACCOUNTING SKILLS / TALLYPRIME / GST</div>
+  </section>
+
+  <!-- QUICK ANSWER / AEO -->
+  <section class="tc-answer-band" aria-label="About the Tally course">
+    <div class="tc-container tc-answer-grid">
+      <p class="tc-section-tag">THE COURSE, AT A GLANCE</p>
+      <p><strong>What is covered?</strong> TallyPrime fundamentals, accounting entries, GST-related transactions,
+        inventory, banking, payroll and business reports, with practice based on common accounting workflows.</p>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="tc-section tc-intro-section" id="tc-about">
+    <div class="tc-container tc-intro-grid">
+      <div class="tc-section-heading">
+        <p class="tc-kicker">LEARN THE WORKFLOW</p>
+        <h2>Understand the accounts behind every business transaction.</h2>
+      </div>
+      <div class="tc-intro-copy">
+        <p class="tc-lead">RLT EDZARO offers Tally training in Chennai for learners who want to connect accounting
+          concepts with the way businesses use accounting software.</p>
+        <p>Work through the essential steps of computerised accounting, from setting up a company and creating ledgers
+          to recording vouchers, managing stock details and reviewing financial reports. GST-related entries and payroll
+          concepts add further context to the day-to-day work handled by accounts teams.</p>
+        <p>The course is suitable for commerce students, graduates, freshers, job seekers, entrepreneurs and working
+          professionals. You can begin with the basics and build your understanding topic by topic through structured
+          lessons and software-based exercises.</p>
+        <a class="tc-text-link" href="#tc-curriculum" (click)="scrollToSection('tc-curriculum', $event)">See what you
+          will learn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LEARNING VISUALS -->
+  <section class="tc-section tc-visual-learning-section" aria-labelledby="tc-visual-title">
+    <div class="tc-container">
+      <div class="tc-section-title-row">
+        <div>
+          <p class="tc-kicker">LEARNING IN PRACTICE</p>
+          <h2 id="tc-visual-title">Connect accounting concepts with the work behind them.</h2>
+        </div>
+        <p class="tc-side-note">
+          Explore the areas covered in the programme, from software practice to GST-related entries and stock records.
+        </p>
+      </div>
+
+      <div class="tc-visual-grid">
+        <article class="tc-visual-card">
+          <div class="tc-visual-image tc-image-frame">
+            <img [src]="pageImages.tallyPrimePractice" alt="TallyPrime software practice as part of accounting training"
+              width="900" height="620" loading="lazy" decoding="async" (error)="onContentImageError($event)" />
+            <span class="tc-image-fallback" aria-hidden="true">
+              <strong>TALLYPRIME</strong>
+              <small>SOFTWARE PRACTICE</small>
+            </span>
+          </div>
+          <div class="tc-visual-card-copy">
+            <span>01 / SOFTWARE SKILLS</span>
+            <h3>Work with TallyPrime</h3>
+            <p>Become familiar with company setup, ledgers, vouchers and day-to-day accounting tasks.</p>
+          </div>
+        </article>
+
+        <article class="tc-visual-card">
+          <div class="tc-visual-image tc-image-frame">
+            <img [src]="pageImages.gstPractice" alt="GST accounting and invoice practice using accounting software"
+              width="900" height="620" loading="lazy" decoding="async" (error)="onContentImageError($event)" />
+            <span class="tc-image-fallback" aria-hidden="true">
+              <strong>GST</strong>
+              <small>ACCOUNTING WORKFLOWS</small>
+            </span>
+          </div>
+          <div class="tc-visual-card-copy">
+            <span>02 / TAXATION CONCEPTS</span>
+            <h3>Understand GST entries</h3>
+            <p>Explore GST configuration, sales and purchase entries, tax-related records and reports.</p>
+          </div>
+        </article>
+
+        <article class="tc-visual-card">
+          <div class="tc-visual-image tc-image-frame">
+            <img [src]="pageImages.inventoryPractice"
+              alt="Inventory stock records and product tracking for business accounting" width="900" height="620"
+              loading="lazy" decoding="async" (error)="onContentImageError($event)" />
+            <span class="tc-image-fallback" aria-hidden="true">
+              <strong>INVENTORY</strong>
+              <small>STOCK MANAGEMENT</small>
+            </span>
+          </div>
+          <div class="tc-visual-card-copy">
+            <span>03 / BUSINESS RECORDS</span>
+            <h3>Organise inventory details</h3>
+            <p>Learn how stock groups, stock items, units and godown records fit into accounting workflows.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE CURRICULUM -->
+  <section class="tc-section tc-curriculum-section" id="tc-curriculum">
+    <div class="tc-container">
+      <div class="tc-section-title-row">
+        <div>
+          <p class="tc-kicker">COURSE CURRICULUM</p>
+          <h2>Seven modules. One connected accounting workflow.</h2>
+        </div>
+        <p class="tc-side-note">Move from the foundations of TallyPrime to the records and reports used in everyday
+          business accounting.</p>
+      </div>
+
+      <div class="tc-module-grid">
+        <article class="tc-module-card" *ngFor="let module of curriculum; let i = index">
+          <div class="tc-module-top"><span>MODULE {{ (i + 1).toString().padStart(2, '0') }}</span><span
+              class="tc-module-mark">0{{ i + 1 }}</span></div>
+          <h3>{{ module.title }}</h3>
+          <ul>
+            <li *ngFor="let topic of module.topics">{{ topic }}</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="tc-section tc-approach-section">
+    <div class="tc-container tc-approach-grid">
+      <div class="tc-approach-heading">
+        <p class="tc-kicker">THE LEARNING APPROACH</p>
+        <h2>Learn the reason behind the entry, not just the steps.</h2>
+        <p>Accounting software becomes easier to use when each screen and transaction makes sense. The learning sequence
+          connects concepts with the tasks they support.</p>
+        <a class="tc-button tc-button-navy" href="#tc-enquiry" (click)="scrollToSection('tc-enquiry', $event)">Ask about
+          the course <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tc-process-list">
+        <article class="tc-process-item"><span>01</span>
+          <div>
+            <h3>Understand the concept</h3>
+            <p>Build a foundation in accounts, groups, ledgers and the purpose of business records.</p>
+          </div>
+        </article>
+        <article class="tc-process-item"><span>02</span>
+          <div>
+            <h3>Record the transaction</h3>
+            <p>Explore voucher entries for payments, receipts, purchases, sales and adjustments.</p>
+          </div>
+        </article>
+        <article class="tc-process-item"><span>03</span>
+          <div>
+            <h3>Organise business details</h3>
+            <p>Work through inventory records, banking information, GST-related entries and payroll topics.</p>
+          </div>
+        </article>
+        <article class="tc-process-item"><span>04</span>
+          <div>
+            <h3>Read the reports</h3>
+            <p>Understand how accounting activity appears in reports such as the balance sheet and profit and loss
+              statement.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO CAN JOIN -->
+  <section class="tc-section tc-audience-section" id="tc-who-can-join">
+    <div class="tc-container">
+      <div class="tc-section-title-row">
+        <div>
+          <p class="tc-kicker">WHO CAN JOIN</p>
+          <h2>A useful starting point for different learning goals.</h2>
+        </div>
+        <p class="tc-side-note">You do not need to have used TallyPrime before. Beginners can start with accounting
+          fundamentals and progress gradually.</p>
+      </div>
+      <div class="tc-audience-grid">
+        <article class="tc-audience-card" *ngFor="let learner of audiences; let i = index"><span>0{{ i + 1 }}</span>
+          <h3>{{ learner.title }}</h3>
+          <p>{{ learner.description }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE OPTIONS -->
+  <section class="tc-section tc-options-section" id="tc-course-options">
+    <div class="tc-container">
+      <div class="tc-section-title-row">
+        <div>
+          <p class="tc-kicker">PROGRAMMES</p>
+          <h2>Choose the learning area that fits your next step.</h2>
+        </div>
+        <p class="tc-side-note">Course content and certification conditions can vary by programme. Speak with the team
+          to confirm the current syllabus and available options.</p>
+      </div>
+      <div class="tc-options-grid">
+        <article class="tc-option-card" *ngFor="let item of coursePrograms; let i = index">
+          <span class="tc-option-number">0{{ i + 1 }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          <a href="#tc-enquiry" (click)="selectCourse(item.title, $event)">Enquire about this programme <span
+              aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROGRAMME: MASTER ACCOUNTANT USING TALLY -->
+  <section class="tc-section tc-master-accountant-section" id="tc-master-accountant"
+    aria-labelledby="tc-master-accountant-title">
+    <div class="tc-container tc-master-accountant-grid">
+      <div class="tc-master-accountant-copy">
+        <p class="tc-kicker">FEATURED PROGRAMME / ACCOUNTING SKILLS</p>
+        <h2 id="tc-master-accountant-title">Master Accountant Using Tally</h2>
+        <p class="tc-master-accountant-lead">
+          Explore how the key parts of business accounting connect, from recording transactions to understanding
+          financial reports.
+        </p>
+        <p>
+          This programme brings together accounting fundamentals and TallyPrime practice. Learners can work through
+          company setup,
+          ledgers, voucher entries, GST-related records, inventory, payroll concepts and business reports as parts of
+          one accounting workflow.
+        </p>
+        <p>
+          It is a broader learning option for those who want to build familiarity with the accounting tasks used in
+          day-to-day business operations.
+          The exact syllabus, schedule and assessment details should be confirmed with the RLT EDZARO team before
+          enrolment.
+        </p>
+
+        <div class="tc-master-accountant-skills" aria-label="Master Accountant Using Tally learning areas">
+          <div class="tc-master-skill" *ngFor="let skill of masterAccountantSkills; let i = index">
+            <span aria-hidden="true">0{{ i + 1 }}</span>
+            <strong>{{ skill }}</strong>
           </div>
         </div>
+
+        <a class="tc-button tc-button-navy" href="#tc-enquiry"
+          (click)="selectCourse('Master Accountant Using Tally', $event)">
+          Enquire about this programme <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
-      <div class="col-lg-6 text-center">
-        <img src="SEO-IMAGES/Mentorship/Training.jpeg" class="hero-image" alt="Tally Training" />
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-
-<section class="skills-section">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="section-title">Professional Skills You Will Learn</h2>
-
-      <p class="section-description">
-        Gain practical knowledge through real-world accounting implementation and business-oriented
-        learning methods.
-      </p>
-    </div>
-
-    <div class="row">
-      <div class="col-lg-3 col-md-6 mb-4">
-        <div class="skill-box">
-          <i class="fa-solid fa-calculator"></i>
-
-          <h4>TallyPrime</h4>
-
-          <p>Learn company creation, vouchers, ledger management and reports.</p>
+      <div class="tc-master-accountant-visual">
+        <div class="tc-master-accountant-image tc-image-frame">
+          <img [src]="pageImages.masterAccountant"
+            alt="Learner practising accounting workflows for the Master Accountant Using Tally programme" width="1000"
+            height="1100" loading="lazy" decoding="async" (error)="onContentImageError($event)" />
+          <span class="tc-image-fallback" aria-hidden="true">
+            <strong>MASTER ACCOUNTANT</strong>
+            <small>TALLY / GST / INVENTORY / REPORTING</small>
+          </span>
         </div>
-      </div>
-
-      <div class="col-lg-3 col-md-6 mb-4">
-        <div class="skill-box">
-          <i class="fa-solid fa-file-invoice"></i>
-
-          <h4>GST Filing</h4>
-
-          <p>Learn taxation systems and practical filing workflows.</p>
-        </div>
-      </div>
-
-      <div class="col-lg-3 col-md-6 mb-4">
-        <div class="skill-box">
-          <i class="fa-solid fa-chart-line"></i>
-
-          <h4>Financial Reports</h4>
-
-          <p>Understand business reports and accounting analysis.</p>
-        </div>
-      </div>
-
-      <div class="col-lg-3 col-md-6 mb-4">
-        <div class="skill-box">
-          <i class="fa-solid fa-building"></i>
-
-          <h4>Projects</h4>
-
-          <p>Work on practical business accounting scenarios.</p>
+        <div class="tc-master-accountant-caption">
+          <span>LEARN THE COMPLETE WORKFLOW</span>
+          <strong>From accounting entries to business reports.</strong>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- LEARNING JOURNEY -->
+  <!-- CAREER PATHS -->
+  <section class="tc-section tc-career-section">
+    <div class="tc-container tc-career-grid">
+      <div>
+        <p class="tc-kicker">WHERE THESE SKILLS APPLY</p>
+        <h2>Build skills connected to everyday accounts work.</h2>
+        <p class="tc-career-intro">TallyPrime knowledge can support a range of accounting and office responsibilities.
+          Your opportunities will also depend on your education, practical ability and the requirements of each
+          employer.</p>
+      </div>
+      <div class="tc-career-roles">
+        <div *ngFor="let role of careerRoles; let i = index"><span>0{{ i + 1 }}</span><strong>{{ role }}</strong></div>
+      </div>
+    </div>
+  </section>
 
-<section class="journey-section">
-  <div class="container">
-    <div class="row align-items-center g-5">
-      <!-- Left Image -->
-
-      <div class="col-lg-6">
-        <div class="journey-image-wrapper">
-          <img
-            src="SEO-IMAGES/Mentorship/Mentor-3.jpeg"
-            class="journey-image"
-            alt="Learning Journey"
-          />
+  <!-- CERTIFICATE -->
+  <section class="tc-section tc-certificate-section" id="tc-certificate">
+    <div class="tc-container tc-certificate-grid">
+      <div class="tc-certificate-art">
+        <div class="tc-certificate-frame" *ngIf="!certificateImageError; else certificateFallback">
+          <img [src]="certificateImage" alt="Tally Education course certificate reference" loading="lazy"
+            decoding="async" (error)="onCertificateImageError()" />
         </div>
+        <ng-template #certificateFallback>
+          <div class="tc-certificate-placeholder"><span>RLT EDZARO</span><strong>LEARNING<br />&amp;
+              ACCOUNTING</strong><small>CERTIFICATE INFORMATION</small><i aria-hidden="true">✦</i></div>
+        </ng-template>
+        <p class="tc-image-caption">Certificate image shown for reference. Replace with the approved certificate
+          artwork.</p>
       </div>
-
-      <!-- Right Content -->
-
-      <div class="col-lg-6">
-        <span class="journey-tag"> Professional Learning Process </span>
-
-        <h2 class="section-title">Transform Knowledge Into Real Business Skills</h2>
-
-        <p class="section-description">
-          Our structured learning methodology is designed to help students gain practical knowledge
-          and industry-ready experience through interactive learning sessions and real-time
-          implementation methods.
-        </p>
-
-        <p class="section-description">
-          Students gradually progress from accounting fundamentals toward advanced concepts
-          including GST filing, inventory management, payroll systems, financial reporting, taxation
-          workflows, invoice generation and business analysis.
-        </p>
+      <div class="tc-certificate-copy">
+        <p class="tc-kicker">CERTIFICATION</p>
+        <h2>Understand the certification route before you enrol.</h2>
+        <p>RLT EDZARO identifies as an authorised partner of Tally Education. Certificate availability, assessment
+          requirements, eligibility and issuing conditions depend on the specific programme and applicable Tally
+          Education terms.</p>
+        <p>Speak with the team to confirm whether your selected course includes an assessment or certificate, what you
+          need to complete and which certificate terms apply.</p>
+        <a class="tc-button tc-button-lime" href="#tc-enquiry" (click)="scrollToSection('tc-enquiry', $event)">Ask about
+          certification <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FAQ -->
-
-<section class="faq-section">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="section-title">Frequently Asked Questions</h2>
+  <!-- CENTRE DETAILS -->
+  <section class="tc-section tc-location-section" id="tc-centre">
+    <div class="tc-container tc-location-grid">
+      <div>
+        <p class="tc-kicker">CHENNAI TRAINING CENTRE</p>
+        <h2>Find RLT EDZARO in Kodambakkam.</h2>
+        <p>Visit the Chennai training centre to enquire about Tally course schedules, fees, training options and
+          admissions.</p><a class="tc-text-link"
+          href="https://www.google.com/maps/search/?api=1&query=2%2C%201st%20Street%2C%20Corporation%20Colony%2C%20Rangarajapuram%2C%20Kodambakkam%2C%20Chennai%20600024"
+          target="_blank" rel="noopener noreferrer">Open location in Google Maps <span aria-hidden="true">↗</span></a>
+      </div>
+      <address class="tc-address-card"><span>RLT EDZARO / KODAMBAKKAM</span><strong>2, 1st Street, Corporation
+          Colony,<br />Rangarajapuram, Kodambakkam,<br />Chennai, Tamil Nadu – 600024, India</strong><a
+          href="tel:+919600681581">+91 96006 81581</a><a href="tel:+918925500513">+91 89255 00513</a><a
+          href="mailto:contact@rltedzaro.com">contact@rltedzaro.com</a></address>
     </div>
+  </section>
 
-    <div class="faq-card">
-      <h4>Can beginners learn Tally?</h4>
-
-      <p>Yes. Training begins from fundamentals and moves to advanced concepts.</p>
+  <!-- FAQ / AEO -->
+  <section class="tc-section tc-faq-section" id="tc-faq">
+    <div class="tc-container tc-faq-grid">
+      <div class="tc-faq-heading">
+        <p class="tc-kicker">COMMON QUESTIONS</p>
+        <h2>Questions learners often ask.</h2>
+        <p>Looking for a specific detail? Send an enquiry and ask the team about the current course options.</p><a
+          class="tc-text-link" href="#tc-enquiry" (click)="scrollToSection('tc-enquiry', $event)">Talk to our team <span
+            aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tc-faq-list">
+        <details class="tc-faq-item" *ngFor="let faq of faqs; let i = index" [open]="i === 0">
+          <summary><span>{{ faq.question }}</span><i aria-hidden="true">+</i></summary>
+          <p>{{ faq.answer }}</p>
+        </details>
+      </div>
     </div>
+  </section>
 
-    <div class="faq-card">
-      <h4>Do you provide GST training?</h4>
-
-      <p>Yes. Students learn practical GST workflows and taxation systems.</p>
+  <!-- FINAL CTA -->
+  <section class="tc-final-cta">
+    <div class="tc-container tc-final-grid">
+      <div>
+        <p class="tc-kicker">YOUR NEXT STEP STARTS HERE</p>
+        <h2>Build your accounting skills with TallyPrime.</h2>
+        <p>Explore Tally, GST, inventory, payroll and financial reporting through a structured learning programme at RLT
+          EDZARO.</p>
+      </div><a class="tc-button tc-button-lime" href="#tc-enquiry"
+        (click)="scrollToSection('tc-enquiry', $event)">Enquire about admissions <span aria-hidden="true">↗</span></a>
     </div>
+  </section>
 
-    <div class="faq-card">
-      <h4>Is practical learning included?</h4>
-
-      <p>Students work on live projects and business scenarios.</p>
+  <footer class="tc-footer">
+    <div class="tc-container tc-footer-inner"><a class="tc-footer-brand" href="#tc-top"
+        (click)="scrollToSection('tc-top', $event)">RLT <span>EDZARO</span></a>
+      <p>Authorised Partner of Tally Education. Course and certification terms apply.</p><a
+        href="tel:+919600681581">Call +91 96006 81581</a>
     </div>
-  </div>
-</section>
-
-<!-- CTA -->
-
-<section class="cta-section">
-  <div class="container text-center">
-    <h2>Start Building Your Career Today</h2>
-
-    <p>Join our practical learning program and gain real-world accounting knowledge.</p>
-
-    <a routerLink="/register" class="primary-btn"> Join Now </a>
-  </div>
-</section>
+  </footer>
+</main>
