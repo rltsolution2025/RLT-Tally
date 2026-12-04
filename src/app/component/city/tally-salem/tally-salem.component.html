@@ -1,1 +1,1016 @@
-<p>tally-salem works!</p>
+<main class="tally-page">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="top">
+
+        <div class="hero-bg-shape hero-shape-one"></div>
+        <div class="hero-bg-shape hero-shape-two"></div>
+
+        <div class="container hero-grid">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    ACCOUNTING & BUSINESS SOFTWARE TRAINING
+                </div>
+
+                <h1>
+                    Build Practical
+                    <span>TallyPrime Skills</span>
+                    for Your Accounting Career
+                </h1>
+
+                <p class="hero-description">
+                    Understand how businesses manage accounts, GST transactions,
+                    inventory and financial records. Explore structured Tally
+                    training with RLT Edzaro for learners in Salem and beyond.
+                </p>
+
+                <div class="hero-points">
+
+                    <div class="hero-point">
+                        <span class="point-check">✓</span>
+                        Accounting fundamentals
+                    </div>
+
+                    <div class="hero-point">
+                        <span class="point-check">✓</span>
+                        TallyPrime and GST workflows
+                    </div>
+
+                    <div class="hero-point">
+                        <span class="point-check">✓</span>
+                        Inventory and business reports
+                    </div>
+
+                </div>
+
+                <div class="hero-actions">
+
+                    <button type="button" class="btn-primary" (click)="scrollToSection('programmes')">
+                        Explore Programmes
+                        <span>↗</span>
+                    </button>
+
+                    <button type="button" class="btn-text" (click)="scrollToSection('certificates')">
+                        Explore Certificate Details
+                        <span>↓</span>
+                    </button>
+
+                </div>
+
+                <div class="hero-note">
+                    <span class="note-dot"></span>
+                    Enquire about available learning modes and batch details.
+                </div>
+
+            </div>
+
+            <!-- HERO ENQUIRY FORM -->
+            <div class="hero-form-wrap" id="enquiry">
+
+                <div class="form-top-label">
+                    <span>START YOUR LEARNING JOURNEY</span>
+                    <span class="form-label-number">01 / ENQUIRE</span>
+                </div>
+
+                <h2>Get Tally Course Details</h2>
+
+                <p class="form-description">
+                    Share your details. Our team can help you understand the
+                    available programmes and enrolment process.
+                </p>
+
+                <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" novalidate>
+
+                    <div class="form-field">
+                        <label for="name">Full Name <span>*</span></label>
+
+                        <input id="name" type="text" formControlName="name" placeholder="Enter your name"
+                            autocomplete="name">
+
+                        <small class="field-error" *ngIf="f['name'].touched && f['name'].invalid">
+                            Please enter a name with at least 3 characters.
+                        </small>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-field">
+                            <label for="phone">Mobile Number <span>*</span></label>
+
+                            <input id="phone" type="tel" formControlName="phone" placeholder="10-digit mobile number"
+                                maxlength="10" inputmode="numeric" autocomplete="tel">
+
+                            <small class="field-error" *ngIf="f['phone'].touched && f['phone'].invalid">
+                                Enter a valid 10-digit mobile number.
+                            </small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">Email Address <span>*</span></label>
+
+                            <input id="email" type="email" formControlName="email" placeholder="name@example.com"
+                                autocomplete="email">
+
+                            <small class="field-error" *ngIf="f['email'].touched && f['email'].invalid">
+                                Enter a valid email address.
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="form-field">
+                        <label for="course">Interested Programme <span>*</span></label>
+
+                        <select id="course" formControlName="course">
+
+                            <option value="" disabled>
+                                Select a Tally programme
+                            </option>
+
+                            <option *ngFor="let course of courseOptions" [value]="course">
+                                {{ course }}
+                            </option>
+
+                        </select>
+
+                        <small class="field-error" *ngIf="f['course'].touched && f['course'].invalid">
+                            Please select a programme.
+                        </small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="learningMode">Preferred Learning Mode</label>
+
+                        <select id="learningMode" formControlName="learningMode">
+
+                            <option value="Need guidance">Need guidance</option>
+                            <option value="Online">Online</option>
+                            <option value="Offline">Offline</option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="message">Your Question <span class="optional">(Optional)</span></label>
+
+                        <textarea id="message" formControlName="message" rows="2"
+                            placeholder="Tell us what you would like to know">
+            </textarea>
+                    </div>
+
+                    <div class="form-alert form-error" *ngIf="formError" role="alert">
+                        {{ formError }}
+                    </div>
+
+                    <div class="form-alert form-success" *ngIf="formSuccess" role="status">
+                        {{ formSuccess }}
+                    </div>
+
+                    <button type="submit" class="form-submit" [disabled]="isSubmitting">
+
+                        <span *ngIf="!isSubmitting">
+                            Submit Enquiry
+                            <span>↗</span>
+                        </span>
+
+                        <span *ngIf="isSubmitting">
+                            Submitting...
+                        </span>
+
+                    </button>
+
+                    <p class="form-privacy">
+                        Your information will be used to respond to your enquiry.
+                        Please refer to our
+                        <a href="/privacy-policy">Privacy Policy</a>.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="hero-bottom-line">
+            <span>LEARN THE WORKFLOW</span>
+            <span class="bottom-line"></span>
+            <span>UNDERSTAND THE NUMBERS</span>
+            <span class="bottom-line"></span>
+            <span>BUILD YOUR SKILLS</span>
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section section-space">
+
+        <div class="container intro-grid">
+
+            <div class="section-index">
+                <span>01</span>
+                <div></div>
+                <small>THE FOUNDATION</small>
+            </div>
+
+            <div class="intro-heading">
+                <span class="section-kicker">ACCOUNTING SKILLS THAT CONNECT TO BUSINESS</span>
+
+                <h2>
+                    Go beyond entries.
+                    <span>Understand how accounts work.</span>
+                </h2>
+            </div>
+
+            <div class="intro-copy">
+                <p>
+                    Accounting software is part of everyday business operations.
+                    From recording sales and purchases to reviewing outstanding
+                    payments, businesses rely on organised financial information.
+                </p>
+
+                <p>
+                    A structured Tally learning programme helps you understand
+                    these activities through accounting concepts and software
+                    workflows. Learners from Salem can enquire with RLT Edzaro
+                    about programme content, delivery options and current batches.
+                </p>
+
+                <button type="button" class="inline-link" (click)="scrollToSection('programmes')">
+                    Discover the programmes
+                    <span>↗</span>
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROGRAMMES -->
+    <section class="programmes-section section-space" id="programmes">
+
+        <div class="container">
+
+            <div class="section-heading-row">
+
+                <div>
+                    <span class="section-kicker">02 / PROGRAMME OVERVIEW</span>
+
+                    <h2>
+                        Find the right
+                        <span>Tally learning path.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Explore different areas of accounting and business software.
+                    The exact modules depend on the programme you select.
+                </p>
+
+            </div>
+
+            <div class="programmes-grid">
+
+                <article class="programme-card programme-featured">
+
+                    <div class="card-top">
+                        <span class="card-number">01</span>
+                        <span class="card-tag">FOUNDATION</span>
+                    </div>
+
+                    <div class="programme-icon">
+                        <span>₹</span>
+                    </div>
+
+                    <h3>Tally Essentials Comprehensive</h3>
+
+                    <p>
+                        Build an understanding of accounting entries, company
+                        creation, vouchers, ledgers and everyday TallyPrime operations.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>Accounting fundamentals</span>
+                        <button type="button" (click)="scrollToSection('enquiry')">
+                            Enquire <span>↗</span>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="programme-card">
+
+                    <div class="card-top">
+                        <span class="card-number">02</span>
+                        <span class="card-tag">ADVANCED</span>
+                    </div>
+
+                    <div class="programme-icon">
+                        <span>01</span>
+                    </div>
+
+                    <h3>Tally Professional</h3>
+
+                    <p>
+                        Explore broader accounting operations, financial records,
+                        business reports and related TallyPrime workflows.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>Business accounting</span>
+                        <button type="button" (click)="scrollToSection('enquiry')">
+                            Enquire <span>↗</span>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="programme-card">
+
+                    <div class="card-top">
+                        <span class="card-number">03</span>
+                        <span class="card-tag">TAXATION</span>
+                    </div>
+
+                    <div class="programme-icon">
+                        <span>%</span>
+                    </div>
+
+                    <h3>GST Using TallyPrime</h3>
+
+                    <p>
+                        Understand GST-related accounting entries, transaction
+                        recording and the role of TallyPrime in GST workflows.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>GST accounting</span>
+                        <button type="button" (click)="scrollToSection('enquiry')">
+                            Enquire <span>↗</span>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="programme-card">
+
+                    <div class="card-top">
+                        <span class="card-number">04</span>
+                        <span class="card-tag">PRACTICAL LEARNING</span>
+                    </div>
+
+                    <div class="programme-icon">
+                        <span>&#9644;</span>
+                    </div>
+
+                    <h3>GST Simulation</h3>
+
+                    <p>
+                        Explore GST-related business scenarios and understand
+                        how accounting information moves through transactions.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>Transaction scenarios</span>
+                        <button type="button" (click)="scrollToSection('enquiry')">
+                            Enquire <span>↗</span>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="programme-card">
+
+                    <div class="card-top">
+                        <span class="card-number">05</span>
+                        <span class="card-tag">ACCOUNTING</span>
+                    </div>
+
+                    <div class="programme-icon">
+                        <span>≡</span>
+                    </div>
+
+                    <h3>Master Accountant Using Tally</h3>
+
+                    <p>
+                        Explore accounting processes, financial entries and
+                        reporting concepts used in business environments.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>Accounting practice</span>
+                        <button type="button" (click)="scrollToSection('enquiry')">
+                            Enquire <span>↗</span>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="programme-card">
+
+                    <div class="card-top">
+                        <span class="card-number">06</span>
+                        <span class="card-tag">INVENTORY</span>
+                    </div>
+
+                    <div class="programme-icon">
+                        <span>&#9644;</span>
+                    </div>
+
+                    <h3>Inventory Management</h3>
+
+                    <p>
+                        Learn how stock groups, stock items, units, godowns
+                        and inventory transactions are organised in TallyPrime.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>Stock management</span>
+                        <button type="button" (click)="scrollToSection('enquiry')">
+                            Enquire <span>↗</span>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="programme-card">
+
+                    <div class="card-top">
+                        <span class="card-number">07</span>
+                        <span class="card-tag">PAYROLL</span>
+                    </div>
+
+                    <div class="programme-icon">
+                        <span>₹</span>
+                    </div>
+
+                    <h3>Payroll & Income Tax</h3>
+
+                    <p>
+                        Explore payroll concepts, employee records and
+                        related accounting and income tax workflows.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>Payroll operations</span>
+                        <button type="button" (click)="scrollToSection('enquiry')">
+                            Enquire <span>↗</span>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="programme-card">
+
+                    <div class="card-top">
+                        <span class="card-number">08</span>
+                        <span class="card-tag">PRODUCTIVITY</span>
+                    </div>
+
+                    <div class="programme-icon">
+                        <span>▧</span>
+                    </div>
+
+                    <h3>Office Automation</h3>
+
+                    <p>
+                        Develop familiarity with common office productivity
+                        activities and documentation workflows.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>Office applications</span>
+                        <button type="button" (click)="scrollToSection('enquiry')">
+                            Enquire <span>↗</span>
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="programme-card">
+
+                    <div class="card-top">
+                        <span class="card-number">09</span>
+                        <span class="card-tag">CUSTOMISATION</span>
+                    </div>
+
+                    <div class="programme-icon">
+                        <span>&#123; &#125;</span>
+                    </div>
+
+                    <h3>TDL Essential</h3>
+
+                    <p>
+                        Get introduced to Tally Definition Language concepts
+                        and the fundamentals of Tally customisation.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>TDL fundamentals</span>
+                        <button type="button" (click)="scrollToSection('enquiry')">
+                            Enquire <span>↗</span>
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+    <section class="skills-section section-space">
+
+        <div class="container skills-layout">
+
+            <div class="skills-content">
+
+                <span class="section-kicker">03 / WHAT YOU CAN EXPLORE</span>
+
+                <h2>
+                    Connect accounting
+                    <span>knowledge with software.</span>
+                </h2>
+
+                <p>
+                    TallyPrime is used to organise several business accounting
+                    activities. Understanding the purpose behind each transaction
+                    helps learners work with accounting software more confidently.
+                </p>
+
+                <div class="skills-list">
+
+                    <div class="skill-item">
+                        <span class="skill-index">01</span>
+                        <div>
+                            <h3>Accounting fundamentals</h3>
+                            <p>Ledgers, groups, vouchers and transaction entries.</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-index">02</span>
+                        <div>
+                            <h3>GST workflows</h3>
+                            <p>GST-related transactions and accounting records.</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-index">03</span>
+                        <div>
+                            <h3>Inventory operations</h3>
+                            <p>Stock items, stock groups and inventory records.</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-index">04</span>
+                        <div>
+                            <h3>Financial reports</h3>
+                            <p>Understand business reports and financial summaries.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="skills-visual">
+
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+
+                <div class="visual-center">
+                    <span class="visual-symbol">₹</span>
+                    <strong>ACCOUNTING</strong>
+                    <small>SOFTWARE SKILLS</small>
+                </div>
+
+                <div class="visual-tag visual-tag-one">
+                    <span>01</span>
+                    GST
+                </div>
+
+                <div class="visual-tag visual-tag-two">
+                    <span>02</span>
+                    INVENTORY
+                </div>
+
+                <div class="visual-tag visual-tag-three">
+                    <span>03</span>
+                    REPORTS
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CERTIFICATES SECTION -->
+    <section class="certificate-section section-space" id="certificates">
+
+        <div class="container">
+
+            <div class="certificate-heading">
+
+                <div>
+                    <span class="section-kicker">04 / COURSE RECOGNITION</span>
+
+                    <h2>
+                        Understand your
+                        <span>certificate pathway.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Course completion documents and external certification
+                    are not necessarily the same. Check the applicable
+                    assessment and eligibility requirements before enrolment.
+                </p>
+
+            </div>
+
+            <div class="certificate-grid">
+
+                <article class="certificate-card">
+
+                    <div class="certificate-number">A</div>
+
+                    <div class="certificate-art">
+                        <div class="certificate-paper">
+                            <span class="certificate-seal">RLT</span>
+                            <small>COURSE COMPLETION</small>
+                            <strong>Certificate</strong>
+                            <div class="certificate-lines"></div>
+                            <div class="certificate-lines short"></div>
+                            <span class="certificate-sign">RLT EDZARO</span>
+                        </div>
+                    </div>
+
+                    <div class="certificate-info">
+                        <span class="certificate-type">PROGRAMME DOCUMENTATION</span>
+                        <h3>Course Completion Certificate</h3>
+
+                        <p>
+                            Ask whether a course completion certificate is provided
+                            for your selected programme and what completion
+                            requirements apply.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="certificate-card certificate-card-dark">
+
+                    <div class="certificate-number">B</div>
+
+                    <div class="certificate-art">
+                        <div class="tally-certificate-paper">
+                            <div class="tally-certificate-mark">T</div>
+                            <small>TALLY EDUCATION</small>
+                            <strong>Certification</strong>
+                            <div class="tally-certificate-line"></div>
+                            <div class="tally-certificate-line short"></div>
+                            <span class="tally-certificate-footer">
+                                SUBJECT TO ELIGIBILITY
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="certificate-info">
+                        <span class="certificate-type">TALLY EDUCATION</span>
+                        <h3>Tally Education Certification</h3>
+
+                        <p>
+                            RLT Edzaro is an authorised partner of Tally Education.
+                            Availability of a Tally Education certificate depends
+                            on the selected programme and the applicable examination
+                            and eligibility requirements.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="certificate-note">
+                <span>!</span>
+                <p>
+                    Certificate names, examination arrangements, fees and
+                    eligibility may vary by programme. Contact the team to
+                    confirm the exact details before registration.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CAREER APPLICATIONS -->
+    <section class="career-section section-space">
+
+        <div class="container">
+
+            <div class="career-heading">
+                <span class="section-kicker">05 / WHERE THESE SKILLS ARE USED</span>
+
+                <h2>
+                    Accounting skills
+                    <span>across business operations.</span>
+                </h2>
+
+                <p>
+                    TallyPrime knowledge can support different business
+                    responsibilities. Actual job requirements vary by employer,
+                    experience and role.
+                </p>
+            </div>
+
+            <div class="career-grid">
+
+                <article class="career-card">
+                    <span class="career-icon">01</span>
+                    <h3>Accounts Assistant</h3>
+                    <p>
+                        Support routine accounting entries, ledger records
+                        and financial documentation.
+                    </p>
+                </article>
+
+                <article class="career-card">
+                    <span class="career-icon">02</span>
+                    <h3>Billing Executive</h3>
+                    <p>
+                        Work with sales invoices, purchase records and
+                        day-to-day billing activities.
+                    </p>
+                </article>
+
+                <article class="career-card">
+                    <span class="career-icon">03</span>
+                    <h3>GST Accounts Assistant</h3>
+                    <p>
+                        Assist with GST-related transaction records
+                        and supporting accounting information.
+                    </p>
+                </article>
+
+                <article class="career-card">
+                    <span class="career-icon">04</span>
+                    <h3>Inventory Assistant</h3>
+                    <p>
+                        Help maintain stock records and understand
+                        inventory-related transactions.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEARNER SECTION -->
+    <section class="learner-section section-space">
+
+        <div class="container learner-grid">
+
+            <div class="learner-heading">
+
+                <span class="section-kicker">06 / WHO CAN ENQUIRE</span>
+
+                <h2>
+                    Start with what
+                    <span>you know today.</span>
+                </h2>
+
+                <p>
+                    You do not need to be an experienced accountant to ask
+                    about a suitable learning path. Discuss your current
+                    knowledge and goals with the admissions team.
+                </p>
+
+                <button type="button" class="btn-primary" (click)="scrollToSection('enquiry')">
+                    Discuss Your Learning Path
+                    <span>↗</span>
+                </button>
+
+            </div>
+
+            <div class="learner-list">
+
+                <div class="learner-item">
+                    <span>01</span>
+                    <div>
+                        <h3>Students and fresh graduates</h3>
+                        <p>Explore accounting software as an additional skill.</p>
+                    </div>
+                </div>
+
+                <div class="learner-item">
+                    <span>02</span>
+                    <div>
+                        <h3>Commerce learners</h3>
+                        <p>Connect accounting concepts with software workflows.</p>
+                    </div>
+                </div>
+
+                <div class="learner-item">
+                    <span>03</span>
+                    <div>
+                        <h3>Working professionals</h3>
+                        <p>Understand additional accounting and business tools.</p>
+                    </div>
+                </div>
+
+                <div class="learner-item">
+                    <span>04</span>
+                    <div>
+                        <h3>Business owners</h3>
+                        <p>Learn how accounting software organises business records.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section section-space" id="faqs">
+
+        <div class="container faq-layout">
+
+            <div class="faq-intro">
+
+                <span class="section-kicker">07 / COMMON QUESTIONS</span>
+
+                <h2>
+                    Questions before
+                    <span>you get started?</span>
+                </h2>
+
+                <p>
+                    Find answers to common questions about Tally training,
+                    course content and certification.
+                </p>
+
+                <button type="button" class="inline-link" (click)="scrollToSection('enquiry')">
+                    Ask about a programme
+                    <span>↗</span>
+                </button>
+
+            </div>
+
+            <div class="faq-list">
+
+                <details class="faq-item" open>
+                    <summary>
+                        What is covered in a Tally training programme?
+                        <span>+</span>
+                    </summary>
+
+                    <p>
+                        Depending on the selected programme, topics may include
+                        accounting fundamentals, company creation, ledgers,
+                        vouchers, TallyPrime, GST transactions, inventory and
+                        financial reports.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        Can a beginner learn TallyPrime?
+                        <span>+</span>
+                    </summary>
+
+                    <p>
+                        Yes. Beginners can start with accounting fundamentals
+                        and gradually understand how to record and manage
+                        transactions using TallyPrime.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        Is Tally useful for accounting-related jobs?
+                        <span>+</span>
+                    </summary>
+
+                    <p>
+                        TallyPrime skills are relevant to responsibilities
+                        involving bookkeeping, billing, GST-related records,
+                        inventory and business accounting. Job requirements
+                        differ between organisations.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        Can learners from Salem enquire about the course?
+                        <span>+</span>
+                    </summary>
+
+                    <p>
+                        Yes. Learners from Salem can contact RLT Edzaro to
+                        discuss programme options, available learning modes,
+                        schedules and enrolment information.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        Does the Tally course include a certificate?
+                        <span>+</span>
+                    </summary>
+
+                    <p>
+                        Certificate availability depends on the selected
+                        programme. Tally Education certification may have
+                        separate assessment and eligibility requirements.
+                        Confirm the applicable details before joining.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        How can I know which Tally programme is suitable?
+                        <span>+</span>
+                    </summary>
+
+                    <p>
+                        Share your educational background, current accounting
+                        knowledge and learning goals through the enquiry form.
+                        The team can help you understand the available options.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+
+        <div class="container final-cta-inner">
+
+            <div>
+                <span class="section-kicker">08 / TAKE THE NEXT STEP</span>
+
+                <h2>
+                    Ready to explore
+                    <span>Tally training?</span>
+                </h2>
+
+                <p>
+                    Tell us what you want to learn. Get information about
+                    programmes, course content and enrolment.
+                </p>
+            </div>
+
+            <button type="button" class="final-cta-button" (click)="scrollToSection('enquiry')">
+                Enquire Now
+                <span>↗</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-bottom">
+        <div class="container">
+            <a href="/">Home</a>
+            <span>/</span>
+            <span>Tally Training in Salem</span>
+        </div>
+    </div>
+
+</main>

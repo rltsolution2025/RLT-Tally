@@ -317,7 +317,7 @@ export const routes: Routes = [
   { path: 'how-to-use-tallyprime-remote-access', component: HowToUseTallyprimeRemoteAccess },
   { path: 'tallyprime-edit-log-how-it-works', component: TallyprimeEditLogHowItWorks },
   { path: 'tallyprime-data-security-backup-access-control-edit-log', component: TallyprimeDataSecurityBackupAccessControlEditLog },
-  
+
 
 
   //Emerging Technologies
@@ -334,7 +334,7 @@ export const routes: Routes = [
   { path: 'sample-page', component: SamplePage },
   { path: 'sample-page-2', component: SamplePage2 },
 
-  
+
   //Interships
   { path: 'internship-for-college-students-in-chennai', component: PaidInternshipsComponent },
   { path: 'courses', component: OurCourses }

@@ -1,4 +1,3 @@
-
 import { CommonModule, DOCUMENT } from '@angular/common';
 import {
   Component,
@@ -69,7 +68,7 @@ export class TallyChennaiComponent implements OnInit {
   // =====================================================
 
   readonly pageUrl =
-    'https://rltedzaro.com/tally-course-in-chennai/';
+    'https://rltedzaro.com/tally-training-institute-in-chennai';
 
   readonly certificateImage =
     '/Cert/tally-authorised-certificate.jpg';
@@ -600,75 +599,47 @@ export class TallyChennaiComponent implements OnInit {
   // =====================================================
 
   private setSeoMetadata(): void {
-
-    this.title.setTitle(
-      'Tally Course in Chennai with GST | RLT EDZARO',
-    );
+    const pageTitle =
+      'Tally Training Institute in Chennai | TallyPrime & GST Course - RLT Edzaro';
 
     const description =
-      'Join Tally training in Chennai at RLT EDZARO. Learn TallyPrime, GST, accounting, payroll and inventory management through practical training.';
+      'Learn TallyPrime, accounting, GST, inventory and payroll at RLT Edzaro in Kodambakkam, Chennai. Explore practical course modules and enquire about available programmes.';
+
+    this.title.setTitle(pageTitle);
 
     this.meta.updateTag({
       name: 'description',
       content: description,
     });
 
-    this.meta.updateTag({
-      name: 'keywords',
-      content:
-        'Tally Course in Chennai, Tally Training in Chennai, Tally Institute in Chennai, Tally Classes in Chennai, TallyPrime Course in Chennai, Tally with GST Course in Chennai, Accounting Course with Tally in Chennai, Tally Training for Beginners in Chennai, Tally Course for Job Seekers in Chennai',
-    });
+    // Google does not use the meta keywords tag for ranking.
+    // Remove any old value inherited from index.html.
+    this.meta.removeTag("name='keywords'");
 
     this.meta.updateTag({
       name: 'robots',
-      content: 'index, follow',
+      content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     });
 
     this.meta.updateTag({
       name: 'author',
-      content: 'RLT EDZARO',
+      content: 'RLT Edzaro',
     });
-
-    this.meta.updateTag({
-      name: 'content-language',
-      content: 'en-IN',
-    });
-
-    // GEO METADATA
-
-    this.meta.updateTag({
-      name: 'geo.region',
-      content: 'IN-TN',
-    });
-
-    this.meta.updateTag({
-      name: 'geo.placename',
-      content: 'Chennai, Tamil Nadu',
-    });
-
-    // BRAND THEME
 
     this.meta.updateTag({
       name: 'theme-color',
       content: '#0b2a68',
     });
 
-    this.meta.updateTag({
-      name: 'viewport',
-      content: 'width=device-width, initial-scale=1',
-    });
-
-    // OPEN GRAPH
-
+    // Open Graph metadata
     this.meta.updateTag({
       property: 'og:title',
-      content: 'Tally Course in Chennai with GST | RLT EDZARO',
+      content: pageTitle,
     });
 
     this.meta.updateTag({
       property: 'og:description',
-      content:
-        'Learn TallyPrime, GST, accounting, payroll and inventory management through practical Tally training at RLT EDZARO in Chennai.',
+      content: description,
     });
 
     this.meta.updateTag({
@@ -683,13 +654,17 @@ export class TallyChennaiComponent implements OnInit {
 
     this.meta.updateTag({
       property: 'og:image',
-      content:
-        'https://rltedzaro.com/SEO-IMAGES/Mentorship/Training.jpeg',
+      content: 'https://rltedzaro.com/SEO-IMAGES/Mentorship/Training.jpeg',
+    });
+
+    this.meta.updateTag({
+      property: 'og:image:alt',
+      content: 'TallyPrime and accounting training at RLT Edzaro in Chennai',
     });
 
     this.meta.updateTag({
       property: 'og:site_name',
-      content: 'RLT EDZARO',
+      content: 'RLT Edzaro',
     });
 
     this.meta.updateTag({
@@ -697,8 +672,7 @@ export class TallyChennaiComponent implements OnInit {
       content: 'en_IN',
     });
 
-    // TWITTER METADATA
-
+    // X / Twitter metadata
     this.meta.updateTag({
       name: 'twitter:card',
       content: 'summary_large_image',
@@ -706,21 +680,18 @@ export class TallyChennaiComponent implements OnInit {
 
     this.meta.updateTag({
       name: 'twitter:title',
-      content: 'Tally Course in Chennai with GST | RLT EDZARO',
+      content: pageTitle,
     });
 
     this.meta.updateTag({
       name: 'twitter:description',
-      content:
-        'Learn TallyPrime, GST, accounting and practical financial reporting at RLT EDZARO in Chennai.',
+      content: description,
     });
 
     this.meta.updateTag({
       name: 'twitter:image',
-      content:
-        'https://rltedzaro.com/SEO-IMAGES/Mentorship/Training.jpeg',
+      content: 'https://rltedzaro.com/SEO-IMAGES/Mentorship/Training.jpeg',
     });
-
   }
 
   // =====================================================
@@ -765,195 +736,120 @@ export class TallyChennaiComponent implements OnInit {
   // =====================================================
 
   private addStructuredData(): void {
+    const organizationId = 'https://rltedzaro.com/#organization';
+    const websiteId = 'https://rltedzaro.com/#website';
+    const pageId = `${this.pageUrl}#webpage`;
+    const courseId = `${this.pageUrl}#course`;
 
-    const schemas: object[] = [
-
-      // FAQ SCHEMA
-
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-
-        mainEntity: this.faqs.map((faq) => ({
-
-          '@type': 'Question',
-
-          name: faq.question,
-
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-
-        })),
-
-      },
-
-      // EDUCATIONAL ORGANIZATION SCHEMA
-
-      {
-        '@context': 'https://schema.org',
-        '@type': 'EducationalOrganization',
-
-        name: 'RLT EDZARO',
-
-        url: 'https://rltedzaro.com/',
-
-        logo: 'https://rltedzaro.com/assets/logo.png',
-
-        description:
-          'RLT EDZARO provides TallyPrime, GST, accounting, inventory, payroll and financial reporting training in Chennai.',
-
-        email: 'contact@rltedzaro.com',
-
-        telephone: [
-          '+91 96006 81581',
-          '+91 89255 00513',
-        ],
-
-        address: {
-          '@type': 'PostalAddress',
-
-          streetAddress:
-            '2, 1st Street, Corporation Colony, Rangarajapuram, Kodambakkam',
-
-          addressLocality: 'Chennai',
-
-          addressRegion: 'Tamil Nadu',
-
-          postalCode: '600024',
-
-          addressCountry: 'IN',
-        },
-
-        areaServed: {
-          '@type': 'City',
-          name: 'Chennai',
-        },
-
-      },
-
-      // COURSE SCHEMA
-
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Course',
-
-        name: 'Tally Course in Chennai with GST',
-
-        description:
-          'Learn TallyPrime fundamentals, accounting, voucher management, GST-related transactions, inventory, banking, payroll and financial reporting.',
-
-        provider: {
-          '@type': 'Organization',
-          name: 'RLT EDZARO',
-          sameAs: 'https://rltedzaro.com/',
-        },
-
-        inLanguage: 'en',
-
-        courseMode: 'Onsite',
-      },
-
-      // BREADCRUMB SCHEMA
-
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-
-        itemListElement: [
-
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: 'https://rltedzaro.com/',
-          },
-
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Tally Course in Chennai',
-            item: this.pageUrl,
-          },
-
-        ],
-
-      },
-
-      // WEBPAGE SCHEMA
-
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-
-        name: 'Tally Course in Chennai with GST | RLT EDZARO',
-
-        url: this.pageUrl,
-
-        description:
-          'TallyPrime, GST, accounting, inventory, payroll and financial reporting training at RLT EDZARO, Kodambakkam, Chennai.',
-
-        isPartOf: {
-          '@type': 'WebSite',
-          name: 'RLT EDZARO',
+    const schemas = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'EducationalOrganization',
+          '@id': organizationId,
+          name: 'RLT Edzaro',
+          alternateName: 'RLT Academy of Excellence',
           url: 'https://rltedzaro.com/',
+          description:
+            'RLT Edzaro provides software, IT, Tally and accounting training in Chennai.',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://rltedzaro.com/assets/logo.png',
+          },
+          email: 'contact@rltedzaro.com',
+          telephone: ['+91 96006 81581', '+91 89255 00513'],
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress:
+              '2, 1st Street, Corporation Colony, Rangarajapuram, Kodambakkam',
+            addressLocality: 'Chennai',
+            addressRegion: 'Tamil Nadu',
+            postalCode: '600024',
+            addressCountry: 'IN',
+          },
+          areaServed: {
+            '@type': 'City',
+            name: 'Chennai',
+          },
         },
-
-        about: {
+        {
+          '@type': 'WebSite',
+          '@id': websiteId,
+          url: 'https://rltedzaro.com/',
+          name: 'RLT Edzaro',
+          publisher: { '@id': organizationId },
+          inLanguage: 'en-IN',
+        },
+        {
+          '@type': 'WebPage',
+          '@id': pageId,
+          url: this.pageUrl,
+          name:
+            'Tally Training Institute in Chennai | TallyPrime & GST Course - RLT Edzaro',
+          description:
+            'TallyPrime, GST, accounting, inventory and payroll training at RLT Edzaro, Kodambakkam, Chennai.',
+          isPartOf: { '@id': websiteId },
+          about: { '@id': courseId },
+          publisher: { '@id': organizationId },
+          inLanguage: 'en-IN',
+          breadcrumb: { '@id': `${this.pageUrl}#breadcrumb` },
+        },
+        {
           '@type': 'Course',
-          name: 'Tally Course in Chennai with GST',
+          '@id': courseId,
+          name: 'Tally Training Course in Chennai with GST',
+          description:
+            'Training covering TallyPrime fundamentals, accounting, voucher management, GST-related transactions, inventory, banking, payroll and financial reporting.',
+          provider: { '@id': organizationId },
+          inLanguage: 'en-IN',
+          courseMode: 'Onsite',
         },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${this.pageUrl}#breadcrumb`,
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: 'https://rltedzaro.com/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Tally Training Institute in Chennai',
+              item: this.pageUrl,
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${this.pageUrl}#faq`,
+          mainEntity: this.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
+    };
 
-      },
+    const scriptId = 'rlt-tally-chennai-jsonld';
+    const existing = this.document.getElementById(scriptId);
 
-    ];
+    if (existing) {
+      this.renderer.removeChild(this.document.head, existing);
+    }
 
-    // REMOVE OLD SCHEMAS AND INSERT UPDATED SCHEMAS
+    const script = this.renderer.createElement('script') as HTMLScriptElement;
 
-    schemas.forEach((schema, index) => {
-
-      const scriptId =
-        `rlt-tally-chennai-jsonld-${index}`;
-
-      const existing =
-        this.document.getElementById(scriptId);
-
-      if (existing) {
-        this.renderer.removeChild(
-          this.document.head,
-          existing,
-        );
-      }
-
-      const script =
-        this.renderer.createElement('script') as HTMLScriptElement;
-
-      this.renderer.setAttribute(
-        script,
-        'type',
-        'application/ld+json',
-      );
-
-      this.renderer.setAttribute(
-        script,
-        'id',
-        scriptId,
-      );
-
-      this.renderer.setProperty(
-        script,
-        'text',
-        JSON.stringify(schema),
-      );
-
-      this.renderer.appendChild(
-        this.document.head,
-        script,
-      );
-
-    });
-
+    this.renderer.setAttribute(script, 'type', 'application/ld+json');
+    this.renderer.setAttribute(script, 'id', scriptId);
+    this.renderer.setProperty(script, 'text', JSON.stringify(schemas));
+    this.renderer.appendChild(this.document.head, script);
   }
 
 }
