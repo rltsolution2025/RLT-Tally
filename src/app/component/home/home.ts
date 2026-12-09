@@ -1,4 +1,3 @@
-
 import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
@@ -6,29 +5,29 @@ import {
   ElementRef,
   HostListener,
   OnDestroy,
-  ViewChild
+  ViewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Contact } from '../contact/contact';
 
+interface HiringPartner {
+  name: string;
+  logo: string;
+}
+
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
-    Contact,
-  ],
+  imports: [CommonModule, RouterLink, Contact],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home implements AfterViewInit, OnDestroy {
-
   // =====================================================
   // CONTACT POPUP STATE
   // =====================================================
-
+  isPaused = false;
   showContactPopup = false;
 
   private previousBodyOverflow = '';
@@ -58,17 +57,13 @@ export class Home implements AfterViewInit, OnDestroy {
   // =====================================================
 
   private initPartnershipReveal(): void {
-
     const section = this.partnershipSection?.nativeElement;
 
     if (!section) {
       return;
     }
 
-    const revealItems =
-      section.querySelectorAll<HTMLElement>(
-        '[data-partnership-reveal]'
-      );
+    const revealItems = section.querySelectorAll<HTMLElement>('[data-partnership-reveal]');
 
     // Check accessibility preference.
     const reducedMotion =
@@ -76,11 +71,8 @@ export class Home implements AfterViewInit, OnDestroy {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Keep content visible when reduced motion is enabled.
-    if (
-      reducedMotion ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
-      revealItems.forEach(item => {
+    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+      revealItems.forEach((item) => {
         item.classList.add('is-visible');
       });
 
@@ -92,30 +84,23 @@ export class Home implements AfterViewInit, OnDestroy {
 
     this.partnershipObserver = new IntersectionObserver(
       (entries, observer) => {
-
-        entries.forEach(entry => {
-
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
-
             entry.target.classList.add('is-visible');
 
             observer.unobserve(entry.target);
-
           }
-
         });
-
       },
       {
         threshold: 0.12,
-        rootMargin: '0px 0px -35px 0px'
-      }
+        rootMargin: '0px 0px -35px 0px',
+      },
     );
 
-    revealItems.forEach(item => {
+    revealItems.forEach((item) => {
       this.partnershipObserver?.observe(item);
     });
-
   }
   scrollToSection(sectionId: string, event?: Event): void {
     event?.preventDefault();
@@ -127,9 +112,7 @@ export class Home implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     target.scrollIntoView({
       behavior: reducedMotion ? 'auto' : 'smooth',
@@ -204,19 +187,14 @@ export class Home implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const revealItems = section.querySelectorAll<HTMLElement>(
-      '.certificate-reveal'
-    );
+    const revealItems = section.querySelectorAll<HTMLElement>('.certificate-reveal');
 
     const reducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (
-      reducedMotion ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
-      revealItems.forEach(item => {
+    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+      revealItems.forEach((item) => {
         item.classList.add('is-visible');
       });
 
@@ -227,7 +205,7 @@ export class Home implements AfterViewInit, OnDestroy {
 
     this.certificateObserver = new IntersectionObserver(
       (entries, observer) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
@@ -236,11 +214,11 @@ export class Home implements AfterViewInit, OnDestroy {
       },
       {
         threshold: 0.15,
-        rootMargin: '0px 0px -40px 0px'
-      }
+        rootMargin: '0px 0px -40px 0px',
+      },
     );
 
-    revealItems.forEach(item => {
+    revealItems.forEach((item) => {
       this.certificateObserver?.observe(item);
     });
   }
@@ -254,7 +232,6 @@ export class Home implements AfterViewInit, OnDestroy {
     this.certificateObserver?.disconnect();
   }
 
-
   // =====================================================
   // FREQUENTLY ASKED QUESTIONS (FAQ) SECTION
   // =====================================================
@@ -265,43 +242,42 @@ export class Home implements AfterViewInit, OnDestroy {
     {
       question: 'What courses are offered by RLT Edzaro?',
       answer:
-        'RLT Edzaro offers professional training programmes in areas such as TallyPrime and accounting, software development, data analytics, digital marketing and emerging technologies. Contact our team for the latest course list and batch details.'
+        'RLT Edzaro offers professional training programmes in areas such as TallyPrime and accounting, software development, data analytics, digital marketing and emerging technologies. Contact our team for the latest course list and batch details.',
     },
     {
       question: 'Are the courses suitable for beginners?',
       answer:
-        'Yes. Many programmes are designed to introduce learners to the fundamentals before moving into practical exercises. Course prerequisites may vary, so please check the requirements for your chosen programme.'
+        'Yes. Many programmes are designed to introduce learners to the fundamentals before moving into practical exercises. Course prerequisites may vary, so please check the requirements for your chosen programme.',
     },
     {
       question: 'Do students get practical training?',
       answer:
-        'Our learning approach includes practical exercises, guided activities and project-based learning wherever applicable to the selected course.'
+        'Our learning approach includes practical exercises, guided activities and project-based learning wherever applicable to the selected course.',
     },
     {
       question: 'Is the Tally course conducted by an authorised partner?',
       answer:
-        'RLT Edzaro is an authorised partner of Tally Education. The available Tally course levels and certificate details depend on the programme you enrol in.'
+        'RLT Edzaro is an authorised partner of Tally Education. The available Tally course levels and certificate details depend on the programme you enrol in.',
     },
     {
       question: 'Will I receive a certificate after completing the course?',
       answer:
-        'Certificate eligibility depends on the selected programme and its completion or assessment requirements. Our team can explain the applicable certificate details before you enrol.'
+        'Certificate eligibility depends on the selected programme and its completion or assessment requirements. Our team can explain the applicable certificate details before you enrol.',
     },
     {
       question: 'Are both online and classroom learning options available?',
       answer:
-        'Learning mode may vary by course and batch. Contact RLT Edzaro to confirm the available online and classroom options for your preferred programme.'
+        'Learning mode may vary by course and batch. Contact RLT Edzaro to confirm the available online and classroom options for your preferred programme.',
     },
     {
       question: 'How can I enquire about fees and the next batch?',
       answer:
-        'Use the Enquire Now or Contact section on this page to share your details. Our team can provide the current course fee, schedule, duration and upcoming batch information.'
-    }
+        'Use the Enquire Now or Contact section on this page to share your details. Our team can provide the current course fee, schedule, duration and upcoming batch information.',
+    },
   ];
 
   toggleFaq(index: number): void {
-    this.activeFaqIndex =
-      this.activeFaqIndex === index ? null : index;
+    this.activeFaqIndex = this.activeFaqIndex === index ? null : index;
   }
 
   learningFeatures: {
@@ -309,68 +285,52 @@ export class Home implements AfterViewInit, OnDestroy {
     description: string;
     iconPaths: string[];
   }[] = [
+    {
+      title: 'Live Projects',
+      description: 'and Case Studies',
+      iconPaths: ['M3 4h18v12H3z', 'M8 20h8', 'M12 16v4', 'm9 10 2 2 4-4'],
+    },
 
-      {
-        title: 'Live Projects',
-        description: 'and Case Studies',
-        iconPaths: [
-          'M3 4h18v12H3z',
-          'M8 20h8',
-          'M12 16v4',
-          'm9 10 2 2 4-4'
-        ]
-      },
+    {
+      title: 'Industry-Relevant',
+      description: 'Curriculum',
+      iconPaths: [
+        'M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22z',
+        'M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22z',
+        'M7 7h2',
+        'M15 7h2',
+        'M7 11h2',
+        'M15 11h2',
+      ],
+    },
 
-      {
-        title: 'Industry-Relevant',
-        description: 'Curriculum',
-        iconPaths: [
-          'M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22z',
-          'M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22z',
-          'M7 7h2',
-          'M15 7h2',
-          'M7 11h2',
-          'M15 11h2'
-        ]
-      },
+    {
+      title: 'Small Batch Size',
+      description: 'for Better Learning',
+      iconPaths: [
+        'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+        'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+        'M22 21v-2a4 4 0 0 0-3-3.87',
+        'M16 3.13a4 4 0 0 1 0 7.75',
+      ],
+    },
 
-      {
-        title: 'Small Batch Size',
-        description: 'for Better Learning',
-        iconPaths: [
-          'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
-          'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
-          'M22 21v-2a4 4 0 0 0-3-3.87',
-          'M16 3.13a4 4 0 0 1 0 7.75'
-        ]
-      },
+    {
+      title: 'Online & Offline Classes',
+      description: 'Flexible Learning Options',
+      iconPaths: ['M3 4h18v13H3z', 'M8 21h8', 'M12 17v4', 'M8 10l3 3 5-5'],
+    },
 
-      {
-        title: 'Online & Offline Classes',
-        description: 'Flexible Learning Options',
-        iconPaths: [
-          'M3 4h18v13H3z',
-          'M8 21h8',
-          'M12 17v4',
-          'M8 10l3 3 5-5'
-        ]
-      },
-
-      {
-        title: 'Continuous Support',
-        description: 'even after Course Completion',
-        iconPaths: [
-          'M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z',
-          'm9 12 2 2 4-4'
-        ]
-      }
-
-    ];
+    {
+      title: 'Continuous Support',
+      description: 'even after Course Completion',
+      iconPaths: ['M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z', 'm9 12 2 2 4-4'],
+    },
+  ];
 
   /* =========================================================
      STUDENT SUCCESS STORIES
   ========================================================= */
-
 
   /* =========================================================
      STUDENT LEARNING JOURNEYS
@@ -379,7 +339,54 @@ export class Home implements AfterViewInit, OnDestroy {
   @ViewChild('studentSuccessTrack')
   studentSuccessTrack?: ElementRef<HTMLDivElement>;
 
+  readonly hiringPartners: HiringPartner[] = [
+    {
+      name: 'Partner Name 1',
+      logo: '/assets/partners/partner-1.webp',
+    },
+    {
+      name: 'Partner Name 2',
+      logo: '/assets/partners/partner-2.webp',
+    },
+    {
+      name: 'Partner Name 3',
+      logo: '/assets/partners/partner-3.webp',
+    },
+    {
+      name: 'Partner Name 4',
+      logo: '/assets/partners/partner-4.webp',
+    },
+    {
+      name: 'Partner Name 5',
+      logo: '/assets/partners/partner-5.webp',
+    },
+    {
+      name: 'Partner Name 6',
+      logo: '/assets/partners/partner-6.webp',
+    },
 
+    // Add all your remaining hiring partners here.
+  ];
+
+  get leftMovingPartners(): HiringPartner[] {
+    return this.hiringPartners.filter((_, index) => index % 2 === 0);
+  }
+
+  get rightMovingPartners(): HiringPartner[] {
+    return this.hiringPartners.filter((_, index) => index % 2 !== 0);
+  }
+
+  get leftRowDuration(): string {
+    return `${Math.max(35, this.leftMovingPartners.length * 2.8)}s`;
+  }
+
+  get rightRowDuration(): string {
+    return `${Math.max(35, this.rightMovingPartners.length * 2.8)}s`;
+  }
+
+  toggleAnimation(): void {
+    this.isPaused = !this.isPaused;
+  }
   /* =========================================================
      CAROUSEL STATE
   ========================================================= */
@@ -391,13 +398,11 @@ export class Home implements AfterViewInit, OnDestroy {
 
   studentStoriesProgress = 0;
 
-
   /* =========================================================
      STUDENT JOURNEY CONTENT
   ========================================================= */
 
   studentSuccessStories = [
-
     {
       id: 1,
       number: '01',
@@ -410,11 +415,9 @@ export class Home implements AfterViewInit, OnDestroy {
       description:
         'Explore programming concepts, apply them through projects and develop confidence with hands-on practice.',
 
-      image:
-        '/Home-page/testimonials/student-01.jpg',
+      image: '/Home-page/testimonials/student-01.jpg',
 
-      imageAlt:
-        'Student learning software development'
+      imageAlt: 'Student learning software development',
     },
 
     {
@@ -429,11 +432,9 @@ export class Home implements AfterViewInit, OnDestroy {
       description:
         'Build practical knowledge of accounting workflows, TallyPrime concepts and GST fundamentals.',
 
-      image:
-        '/Home-page/testimonials/student-02.jpg',
+      image: '/Home-page/testimonials/student-02.jpg',
 
-      imageAlt:
-        'Student learning accounting and finance'
+      imageAlt: 'Student learning accounting and finance',
     },
 
     {
@@ -448,11 +449,9 @@ export class Home implements AfterViewInit, OnDestroy {
       description:
         'Strengthen analytical thinking through data handling, visualisation and practical exercises.',
 
-      image:
-        '/Home-page/testimonials/student-03.jpg',
+      image: '/Home-page/testimonials/student-03.jpg',
 
-      imageAlt:
-        'Student exploring data analytics'
+      imageAlt: 'Student exploring data analytics',
     },
 
     {
@@ -467,31 +466,24 @@ export class Home implements AfterViewInit, OnDestroy {
       description:
         'Develop your skills through trainer guidance, structured practice and a collaborative learning environment.',
 
-      image:
-        '/Home-page/testimonials/student-04.jpg',
+      image: '/Home-page/testimonials/student-04.jpg',
 
-      imageAlt:
-        'Student learning in a collaborative environment'
-    }
-
+      imageAlt: 'Student learning in a collaborative environment',
+    },
   ];
-
 
   /* =========================================================
      MOVE CAROUSEL
   ========================================================= */
 
   moveStudentStories(direction: number): void {
-
     const track = this.studentSuccessTrack?.nativeElement;
 
     if (!track) {
       return;
     }
 
-    const firstCard = track.querySelector<HTMLElement>(
-      '.student-success-card'
-    );
+    const firstCard = track.querySelector<HTMLElement>('.student-success-card');
 
     if (!firstCard) {
       return;
@@ -499,8 +491,7 @@ export class Home implements AfterViewInit, OnDestroy {
 
     const styles = window.getComputedStyle(track);
 
-    const gap =
-      parseFloat(styles.columnGap || styles.gap || '0') || 0;
+    const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
 
     const cardWidth = firstCard.getBoundingClientRect().width;
 
@@ -508,27 +499,22 @@ export class Home implements AfterViewInit, OnDestroy {
 
     track.scrollBy({
       left: movement * direction,
-      behavior: 'smooth'
+      behavior: 'smooth',
     });
-
   }
-
 
   /* =========================================================
      UPDATE CAROUSEL POSITION AND PROGRESS
   ========================================================= */
 
   onStudentStoriesScroll(): void {
-
     const track = this.studentSuccessTrack?.nativeElement;
 
     if (!track) {
       return;
     }
 
-    const cards = track.querySelectorAll<HTMLElement>(
-      '.student-success-card'
-    );
+    const cards = track.querySelectorAll<HTMLElement>('.student-success-card');
 
     const totalStories = cards.length;
 
@@ -538,8 +524,7 @@ export class Home implements AfterViewInit, OnDestroy {
 
     const styles = window.getComputedStyle(track);
 
-    const gap =
-      parseFloat(styles.columnGap || styles.gap || '0') || 0;
+    const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
 
     const cardWidth = cards[0].getBoundingClientRect().width;
 
@@ -549,42 +534,27 @@ export class Home implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const maxScroll = Math.max(
-      0,
-      track.scrollWidth - track.clientWidth
-    );
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
 
     /* Previous and next button states */
 
     this.canMovePrev = track.scrollLeft > 2;
 
-    this.canMoveNext =
-      track.scrollLeft < maxScroll - 2;
+    this.canMoveNext = track.scrollLeft < maxScroll - 2;
 
     /* Active visible starting card */
 
-    const currentIndex = Math.round(
-      track.scrollLeft / movement
-    );
+    const currentIndex = Math.round(track.scrollLeft / movement);
 
-    this.activeStudentStory = Math.min(
-      totalStories,
-      Math.max(1, currentIndex + 1)
-    );
+    this.activeStudentStory = Math.min(totalStories, Math.max(1, currentIndex + 1));
 
     /* Progress bar percentage */
 
     if (totalStories > 1) {
-
-      this.studentStoriesProgress =
-        ((this.activeStudentStory - 1) / (totalStories - 1)) * 100;
-
+      this.studentStoriesProgress = ((this.activeStudentStory - 1) / (totalStories - 1)) * 100;
     } else {
-
       this.studentStoriesProgress = 100;
-
     }
-
   }
 
   /* =========================================================
@@ -593,7 +563,6 @@ export class Home implements AfterViewInit, OnDestroy {
 
   @ViewChild('latestArticlesTrack')
   latestArticlesTrack?: ElementRef<HTMLDivElement>;
-
 
   /* =========================================================
      CAROUSEL STATE
@@ -606,13 +575,11 @@ export class Home implements AfterViewInit, OnDestroy {
 
   latestArticlesProgress = 0;
 
-
   /* Display the active article number */
 
   get activeArticleIndexText(): string {
     return String(this.activeArticleIndex).padStart(2, '0');
   }
-
 
   /* =========================================================
      BLOG ARTICLE DATA
@@ -620,7 +587,6 @@ export class Home implements AfterViewInit, OnDestroy {
   ========================================================= */
 
   latestArticles = [
-
     {
       id: 1,
       number: '01',
@@ -635,15 +601,12 @@ export class Home implements AfterViewInit, OnDestroy {
 
       readTime: '12 min read',
 
-      image:
-        'blogs-image/How-to-Export-TallyPrime-Reports-to-Excel-and-PDF.png',
+      image: 'blogs-image/How-to-Export-TallyPrime-Reports-to-Excel-and-PDF.png',
 
-      imageAlt:
-        'Accounting professional using digital accounting software',
+      imageAlt: 'Accounting professional using digital accounting software',
 
-      route: '/tallyprime-vs-excel-for-accounting'
+      route: '/tallyprime-vs-excel-for-accounting',
     },
-
 
     {
       id: 2,
@@ -659,15 +622,12 @@ export class Home implements AfterViewInit, OnDestroy {
 
       readTime: '6 min read',
 
-      image:
-        '/blogs-image/Tally Accountant Salary in India.png',
+      image: '/blogs-image/Tally Accountant Salary in India.png',
 
-      imageAlt:
-        'Accounting professional working in an office',
+      imageAlt: 'Accounting professional working in an office',
 
-      route: '/tally-accountant-salary-in-india'
+      route: '/tally-accountant-salary-in-india',
     },
-
 
     {
       id: 3,
@@ -683,15 +643,12 @@ export class Home implements AfterViewInit, OnDestroy {
 
       readTime: '6 min read',
 
-      image:
-        '/blogs-image/Jobs After Learning Tally.png',
+      image: '/blogs-image/Jobs After Learning Tally.png',
 
-      imageAlt:
-        'Professional working in an accounting department',
+      imageAlt: 'Professional working in an accounting department',
 
-      route: '/jobs-after-learning-tally'
+      route: '/jobs-after-learning-tally',
     },
-
 
     {
       id: 4,
@@ -707,15 +664,12 @@ export class Home implements AfterViewInit, OnDestroy {
 
       readTime: '7 min read',
 
-      image:
-        '/blogs-image/tally after 12.png',
+      image: '/blogs-image/tally after 12.png',
 
-      imageAlt:
-        'Students learning professional accounting skills',
+      imageAlt: 'Students learning professional accounting skills',
 
-      route: '/tally-course-after-12th'
+      route: '/tally-course-after-12th',
     },
-
 
     {
       id: 5,
@@ -731,15 +685,12 @@ export class Home implements AfterViewInit, OnDestroy {
 
       readTime: '7 min read',
 
-      image:
-        '/blogs-image/Tally Course.png',
+      image: '/blogs-image/Tally Course.png',
 
-      imageAlt:
-        'Professional accounting training session',
+      imageAlt: 'Professional accounting training session',
 
-      route: '/tally-course-fees-duration-syllabus-career'
+      route: '/tally-course-fees-duration-syllabus-career',
     },
-
 
     {
       id: 6,
@@ -755,15 +706,12 @@ export class Home implements AfterViewInit, OnDestroy {
 
       readTime: '6 min read',
 
-      image:
-        '/blogs-image/Can You Learn Tally Without Knowing.png',
+      image: '/blogs-image/Can You Learn Tally Without Knowing.png',
 
-      imageAlt:
-        'Beginner learning accounting on a computer',
+      imageAlt: 'Beginner learning accounting on a computer',
 
-      route: '/learn-tally-without-accounting-knowledge'
+      route: '/learn-tally-without-accounting-knowledge',
     },
-
 
     {
       id: 7,
@@ -779,15 +727,12 @@ export class Home implements AfterViewInit, OnDestroy {
 
       readTime: '12 min read',
 
-      image:
-        '/blogs-image/Tally-with-GST-Training.png',
+      image: '/blogs-image/Tally-with-GST-Training.png',
 
-      imageAlt:
-        'GST and accounting training on a computer',
+      imageAlt: 'GST and accounting training on a computer',
 
-      route: '/tally-with-gst-training-what-will-you-learn'
+      route: '/tally-with-gst-training-what-will-you-learn',
     },
-
 
     {
       id: 8,
@@ -803,33 +748,26 @@ export class Home implements AfterViewInit, OnDestroy {
 
       readTime: '6 min read',
 
-      image:
-        '/blogs-image/TallyPrime-Accounting-Entries.png',
+      image: '/blogs-image/TallyPrime-Accounting-Entries.png',
 
-      imageAlt:
-        'Accounting learner practising entries in TallyPrime',
+      imageAlt: 'Accounting learner practising entries in TallyPrime',
 
-      route: '/tallyprime-accounting-entries-beginners-should-practice'
-    }
-
+      route: '/tallyprime-accounting-entries-beginners-should-practice',
+    },
   ];
-
 
   /* =========================================================
      MOVE ARTICLE CAROUSEL
   ========================================================= */
 
   moveLatestArticles(direction: number): void {
-
     const track = this.latestArticlesTrack?.nativeElement;
 
     if (!track) {
       return;
     }
 
-    const firstCard = track.querySelector<HTMLElement>(
-      '.knowledge-card'
-    );
+    const firstCard = track.querySelector<HTMLElement>('.knowledge-card');
 
     if (!firstCard) {
       return;
@@ -837,37 +775,30 @@ export class Home implements AfterViewInit, OnDestroy {
 
     const styles = window.getComputedStyle(track);
 
-    const gap =
-      parseFloat(styles.columnGap || styles.gap || '0') || 0;
+    const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
 
-    const cardWidth =
-      firstCard.getBoundingClientRect().width;
+    const cardWidth = firstCard.getBoundingClientRect().width;
 
     const movement = cardWidth + gap;
 
     track.scrollBy({
       left: movement * direction,
-      behavior: 'smooth'
+      behavior: 'smooth',
     });
-
   }
-
 
   /* =========================================================
      UPDATE ARTICLE CAROUSEL STATE
   ========================================================= */
 
   onLatestArticlesScroll(): void {
-
     const track = this.latestArticlesTrack?.nativeElement;
 
     if (!track) {
       return;
     }
 
-    const cards = track.querySelectorAll<HTMLElement>(
-      '.knowledge-card'
-    );
+    const cards = track.querySelectorAll<HTMLElement>('.knowledge-card');
 
     const totalArticles = cards.length;
 
@@ -877,18 +808,13 @@ export class Home implements AfterViewInit, OnDestroy {
 
     const styles = window.getComputedStyle(track);
 
-    const gap =
-      parseFloat(styles.columnGap || styles.gap || '0') || 0;
+    const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
 
-    const cardWidth =
-      cards[0].getBoundingClientRect().width;
+    const cardWidth = cards[0].getBoundingClientRect().width;
 
     const movement = cardWidth + gap;
 
-    const maxScroll = Math.max(
-      0,
-      track.scrollWidth - track.clientWidth
-    );
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
 
     if (movement <= 0) {
       return;
@@ -898,36 +824,23 @@ export class Home implements AfterViewInit, OnDestroy {
 
     this.canMoveArticlesPrev = track.scrollLeft > 2;
 
-    this.canMoveArticlesNext =
-      track.scrollLeft < maxScroll - 2;
+    this.canMoveArticlesNext = track.scrollLeft < maxScroll - 2;
 
     /* Active article position */
 
-    const currentIndex = Math.round(
-      track.scrollLeft / movement
-    );
+    const currentIndex = Math.round(track.scrollLeft / movement);
 
-    this.activeArticleIndex = Math.min(
-      totalArticles,
-      Math.max(1, currentIndex + 1)
-    );
+    this.activeArticleIndex = Math.min(totalArticles, Math.max(1, currentIndex + 1));
 
     /* Carousel progress */
 
-    this.latestArticlesProgress = maxScroll > 0
-      ? Math.min(
-        100,
-        Math.max(0, (track.scrollLeft / maxScroll) * 100)
-      )
-      : 100;
-
+    this.latestArticlesProgress =
+      maxScroll > 0 ? Math.min(100, Math.max(0, (track.scrollLeft / maxScroll) * 100)) : 100;
   }
-
 
   /* =========================================================
      RLT EDZARO | CAREER PATHWAY ROADMAP
   ========================================================= */
-
 
   /* =========================================================
      01. CAREER DOMAINS
@@ -938,9 +851,8 @@ export class Home implements AfterViewInit, OnDestroy {
     'Accounting & Finance',
     'Data Analytics',
     'Digital Marketing',
-    'Emerging Technologies'
+    'Emerging Technologies',
   ];
-
 
   /* =========================================================
      02. ACTIVE ROADMAP STATE
@@ -960,7 +872,6 @@ export class Home implements AfterViewInit, OnDestroy {
 
   careerRoadmapProgress = 0;
 
-
   /* =========================================================
      03. AUTO SLIDER CONFIGURATION
   ========================================================= */
@@ -969,13 +880,11 @@ export class Home implements AfterViewInit, OnDestroy {
 
   private readonly careerRoadmapInterval = 5000;
 
-
   /* =========================================================
      04. CAREER ROADMAP DATA
   ========================================================= */
 
   careerRoadmapSteps = [
-
     /* -------------------------------------------------------
        STEP 01: DISCOVER
     ------------------------------------------------------- */
@@ -998,20 +907,14 @@ export class Home implements AfterViewInit, OnDestroy {
         'Identify your interests and strengths',
         'Explore different career domains',
         'Understand available job roles',
-        'Set your initial career goals'
+        'Set your initial career goals',
       ],
 
-      skills: [
-        'Self-awareness',
-        'Goal Setting',
-        'Career Exploration',
-        'Decision Making'
-      ],
+      skills: ['Self-awareness', 'Goal Setting', 'Career Exploration', 'Decision Making'],
 
       outcome:
-        'A clearer understanding of your interests and a focused direction for your learning journey.'
+        'A clearer understanding of your interests and a focused direction for your learning journey.',
     },
-
 
     /* -------------------------------------------------------
        STEP 02: CHOOSE
@@ -1035,20 +938,14 @@ export class Home implements AfterViewInit, OnDestroy {
         'Explore relevant training programmes',
         'Select your preferred domain',
         'Understand course objectives',
-        'Create a personal learning plan'
+        'Create a personal learning plan',
       ],
 
-      skills: [
-        'Planning',
-        'Career Direction',
-        'Learning Strategy',
-        'Time Management'
-      ],
+      skills: ['Planning', 'Career Direction', 'Learning Strategy', 'Time Management'],
 
       outcome:
-        'A defined learning path with clear course objectives and a structured plan for skill development.'
+        'A defined learning path with clear course objectives and a structured plan for skill development.',
     },
-
 
     /* -------------------------------------------------------
        STEP 03: LEARN
@@ -1072,20 +969,19 @@ export class Home implements AfterViewInit, OnDestroy {
         'Understand core concepts and fundamentals',
         'Learn relevant tools and technologies',
         'Attend guided training sessions',
-        'Complete regular practical exercises'
+        'Complete regular practical exercises',
       ],
 
       skills: [
         'Technical Knowledge',
         'Problem Solving',
         'Tool Proficiency',
-        'Conceptual Understanding'
+        'Conceptual Understanding',
       ],
 
       outcome:
-        'A strong foundation in the concepts, tools and technologies relevant to your selected career domain.'
+        'A strong foundation in the concepts, tools and technologies relevant to your selected career domain.',
     },
-
 
     /* -------------------------------------------------------
        STEP 04: PRACTISE
@@ -1109,20 +1005,19 @@ export class Home implements AfterViewInit, OnDestroy {
         'Work on practical assignments',
         'Complete guided projects and case studies',
         'Solve domain-related problems',
-        'Review and improve your work'
+        'Review and improve your work',
       ],
 
       skills: [
         'Practical Application',
         'Critical Thinking',
         'Project Execution',
-        'Problem Solving'
+        'Problem Solving',
       ],
 
       outcome:
-        'Practical work samples and stronger confidence in applying your skills to real-world tasks.'
+        'Practical work samples and stronger confidence in applying your skills to real-world tasks.',
     },
-
 
     /* -------------------------------------------------------
        STEP 05: DEMONSTRATE
@@ -1146,20 +1041,14 @@ export class Home implements AfterViewInit, OnDestroy {
         'Build a portfolio of selected projects',
         'Review practical assignments',
         'Prepare project explanations',
-        'Complete relevant course assessments'
+        'Complete relevant course assessments',
       ],
 
-      skills: [
-        'Portfolio Development',
-        'Presentation',
-        'Communication',
-        'Professional Confidence'
-      ],
+      skills: ['Portfolio Development', 'Presentation', 'Communication', 'Professional Confidence'],
 
       outcome:
-        'A collection of projects and practical work that helps demonstrate your learning and developing abilities.'
+        'A collection of projects and practical work that helps demonstrate your learning and developing abilities.',
     },
-
 
     /* -------------------------------------------------------
        STEP 06: PREPARE & PROGRESS
@@ -1183,41 +1072,30 @@ export class Home implements AfterViewInit, OnDestroy {
         'Create or improve your professional resume',
         'Practise interview questions',
         'Improve workplace communication',
-        'Explore relevant job opportunities'
+        'Explore relevant job opportunities',
       ],
 
-      skills: [
-        'Resume Preparation',
-        'Interview Skills',
-        'Communication',
-        'Career Readiness'
-      ],
+      skills: ['Resume Preparation', 'Interview Skills', 'Communication', 'Career Readiness'],
 
       outcome:
-        'A more structured approach to job applications, interviews and pursuing suitable career opportunities.'
-    }
-
+        'A more structured approach to job applications, interviews and pursuing suitable career opportunities.',
+    },
   ];
-
 
   /* =========================================================
      05. UPDATE ROADMAP PROGRESS
   ========================================================= */
 
   updateCareerRoadmapProgress(): void {
-
     const totalSteps = this.careerRoadmapSteps.length;
 
     if (totalSteps <= 1) {
-
       this.careerRoadmapProgress = 0;
 
       return;
-
     }
 
-    const progressRatio =
-      this.activeCareerRoadmapStep / (totalSteps - 1);
+    const progressRatio = this.activeCareerRoadmapStep / (totalSteps - 1);
 
     /*
       Maximum width is 83.34%.
@@ -1226,23 +1104,15 @@ export class Home implements AfterViewInit, OnDestroy {
     */
 
     this.careerRoadmapProgress = progressRatio * 83.34;
-
   }
-
 
   /* =========================================================
      06. SELECT A ROADMAP STAGE
   ========================================================= */
 
   selectCareerRoadmapStep(index: number): void {
-
-    if (
-      index < 0 ||
-      index >= this.careerRoadmapSteps.length
-    ) {
-
+    if (index < 0 || index >= this.careerRoadmapSteps.length) {
       return;
-
     }
 
     this.activeCareerRoadmapStep = index;
@@ -1254,126 +1124,87 @@ export class Home implements AfterViewInit, OnDestroy {
     */
 
     if (this.isCareerRoadmapPlaying) {
-
       this.startCareerRoadmapAutoplay();
-
     }
-
   }
-
 
   /* =========================================================
      07. PREVIOUS / NEXT NAVIGATION
   ========================================================= */
 
   moveCareerRoadmapStep(direction: number): void {
+    const nextIndex = this.activeCareerRoadmapStep + direction;
 
-    const nextIndex =
-      this.activeCareerRoadmapStep + direction;
-
-    if (
-      nextIndex < 0 ||
-      nextIndex >= this.careerRoadmapSteps.length
-    ) {
-
+    if (nextIndex < 0 || nextIndex >= this.careerRoadmapSteps.length) {
       return;
-
     }
 
     this.selectCareerRoadmapStep(nextIndex);
-
   }
-
 
   /* =========================================================
      08. START AUTOMATIC SLIDER
   ========================================================= */
 
   startCareerRoadmapAutoplay(): void {
-
     /*
       Clear an existing timer before starting another.
     */
 
     this.stopCareerRoadmapAutoplay();
 
-
     /*
       Do not start if autoplay is disabled.
     */
 
-    if (
-      !this.isCareerRoadmapPlaying ||
-      this.careerRoadmapSteps.length <= 1
-    ) {
-
+    if (!this.isCareerRoadmapPlaying || this.careerRoadmapSteps.length <= 1) {
       return;
-
     }
-
 
     /*
       Automatically move to the next stage every 5 seconds.
     */
 
     this.careerRoadmapTimer = setInterval(() => {
-
-      const totalSteps =
-        this.careerRoadmapSteps.length;
+      const totalSteps = this.careerRoadmapSteps.length;
 
       /*
         Move forward.
         At the last step, return to the first step.
       */
 
-      this.activeCareerRoadmapStep =
-        (this.activeCareerRoadmapStep + 1) % totalSteps;
+      this.activeCareerRoadmapStep = (this.activeCareerRoadmapStep + 1) % totalSteps;
 
       this.updateCareerRoadmapProgress();
-
     }, this.careerRoadmapInterval);
-
   }
-
 
   /* =========================================================
      09. STOP AUTOMATIC SLIDER
   ========================================================= */
 
   stopCareerRoadmapAutoplay(): void {
-
     if (this.careerRoadmapTimer !== null) {
-
       clearInterval(this.careerRoadmapTimer);
 
       this.careerRoadmapTimer = null;
-
     }
-
   }
-
 
   /* =========================================================
      10. PLAY / PAUSE AUTOMATIC SLIDER
   ========================================================= */
 
   toggleCareerRoadmapAutoplay(): void {
-
-    this.isCareerRoadmapPlaying =
-      !this.isCareerRoadmapPlaying;
+    this.isCareerRoadmapPlaying = !this.isCareerRoadmapPlaying;
 
     if (this.isCareerRoadmapPlaying) {
-
       this.startCareerRoadmapAutoplay();
-
     } else {
-
       this.stopCareerRoadmapAutoplay();
-
     }
   }
 }
-
 
 /* constructor(private route: ActivatedRoute) { }
    

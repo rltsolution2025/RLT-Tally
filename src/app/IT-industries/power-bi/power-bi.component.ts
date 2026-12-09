@@ -1,17 +1,23 @@
-import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  Inject,
+  OnDestroy,
+  PLATFORM_ID,
+  ViewChild,
+} from '@angular/core';
+
 import { Router, RouterLink } from '@angular/router';
 import { EnrollComponent } from '../../component/enroll/enroll.component';
 
 interface Testimonial {
   initials: string;
-
   name: string;
-
   course: string;
-
   review: string;
-
   date: string;
 }
 
@@ -22,15 +28,25 @@ interface Testimonial {
   templateUrl: './power-bi.component.html',
   styleUrl: './power-bi.component.css',
 })
-export class PowerBIComponent implements AfterViewInit {
-  constructor(private router: Router) { }
-  goThankYou() {
+export class PowerBIComponent implements AfterViewInit, OnDestroy {
+  private intersectionObserver?: IntersectionObserver;
+
+  private countersStarted = false;
+
+  constructor(
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: object,
+  ) {}
+
+  // Navigate to thank-you page
+  goThankYou(): void {
     this.router.navigate(['/thank-you']);
   }
 
   @ViewChild('careerStats')
-  careerStats!: ElementRef;
+  careerStats!: ElementRef<HTMLElement>;
 
+  // Career statistics counters
   counters = [
     {
       target: 25,
@@ -50,25 +66,56 @@ export class PowerBIComponent implements AfterViewInit {
     },
   ];
 
-  ngAfterViewInit() {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          this.startCounter();
+  // Initialize IntersectionObserver after view initialization
+  ngAfterViewInit(): void {
+    // Prevent browser-specific code from executing during SSR
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
 
-          observer.disconnect();
-        }
-      });
-    });
+    // Check browser support
+    if (typeof IntersectionObserver === 'undefined') {
+      console.warn('IntersectionObserver is not supported by this browser.');
+      return;
+    }
 
-    observer.observe(this.careerStats.nativeElement);
+    // Check whether the career stats element exists
+    if (!this.careerStats?.nativeElement) {
+      return;
+    }
+
+    this.intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !this.countersStarted) {
+            this.countersStarted = true;
+
+            this.startCounter();
+
+            // Stop observing after counters start
+            this.intersectionObserver?.disconnect();
+          }
+        });
+      },
+      {
+        threshold: 0.3,
+      },
+    );
+
+    this.intersectionObserver.observe(this.careerStats.nativeElement);
   }
 
-  startCounter() {
+  // Animate career statistics counters
+  startCounter(): void {
+    // Run only in browser
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     this.counters.forEach((counter) => {
       const speed = 25;
 
-      const update = () => {
+      const update = (): void => {
         if (counter.value < counter.target) {
           counter.value += Math.ceil(counter.target / speed);
 
@@ -84,15 +131,18 @@ export class PowerBIComponent implements AfterViewInit {
     });
   }
 
-
+  // Modal properties
   modalTitle = 'Enroll for the Course';
 
   showEnrollModal = false;
 
   showSyllabusModal = false;
 
-
+  // Open enrollment modal
   openEnrollModal(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
 
     this.modalTitle = 'Enroll for the Course';
 
@@ -103,8 +153,11 @@ export class PowerBIComponent implements AfterViewInit {
     document.body.classList.add('modal-open');
   }
 
-
+  // Open syllabus modal
   openSyllabusModal(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
 
     this.modalTitle = 'Get the Course Syllabus';
 
@@ -115,20 +168,34 @@ export class PowerBIComponent implements AfterViewInit {
     document.body.classList.add('modal-open');
   }
 
-
+  // Close enrollment or syllabus modal
   closeEnrollModal(): void {
-
     this.showEnrollModal = false;
 
     this.showSyllabusModal = false;
 
-    document.body.classList.remove('modal-open');
+    if (isPlatformBrowser(this.platformId)) {
+      document.body.classList.remove('modal-open');
+    }
   }
 
+  // Cleanup when component is destroyed
+  ngOnDestroy(): void {
+    // Disconnect IntersectionObserver
+    this.intersectionObserver?.disconnect();
+
+    // Remove modal-open class if component is destroyed
+    if (isPlatformBrowser(this.platformId)) {
+      document.body.classList.remove('modal-open');
+    }
+  }
+
+  // Review ratings
   overallRating = 4.9;
 
   totalReviews = 250;
 
+  // Student testimonials
   testimonials: Testimonial[] = [
     {
       initials: 'SK',

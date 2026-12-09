@@ -147,6 +147,7 @@ import { TallyprimeEditLogHowItWorks } from './blogs/tallyprime-edit-log-how-it-
 import { TallyprimeDataSecurityBackupAccessControlEditLog } from './blogs/tallyprime-data-security-backup-access-control-edit-log/tallyprime-data-security-backup-access-control-edit-log';
 import { SamplePage } from './page/sample-page/sample-page';
 import { SamplePage2 } from './page/sample-page-2/sample-page-2';
+import { AiemProgram } from './specail-programs/aiem-program/aiem-program';
 
 
 export const routes: Routes = [
@@ -326,9 +327,6 @@ export const routes: Routes = [
   { path: 'generative-ai-course', component: GenAI },
   { path: 'drone-technology-course', component: DroneTechnologies },
 
-  // Kids Programs
-  { path: 'future-tech-programs-for-kids', component: KidsProgram },
-
   //landing pages
   { path: 'tally-landing-page', component: TallyLandingPage },
   { path: 'sample-page', component: SamplePage },
@@ -337,5 +335,9 @@ export const routes: Routes = [
 
   //Interships
   { path: 'internship-for-college-students-in-chennai', component: PaidInternshipsComponent },
-  { path: 'courses', component: OurCourses }
+  { path: 'courses', component: OurCourses },
+
+  //Special Programs
+  { path: 'future-tech-programs-for-kids', component: KidsProgram },
+  { path: 'aiem-program', component: AiemProgram },
 ];
