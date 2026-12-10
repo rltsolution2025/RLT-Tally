@@ -1615,172 +1615,133 @@
 <!-- =====================================================
      RLT EDZARO | CAREER PATHWAY ROADMAP
 ====================================================== -->
+<!-- here need to be added -->
 
-<section class="industry-network" aria-labelledby="industry-network-title">
-  <div class="industry-network__container">
-    <!-- TOP INTRO -->
-    <div class="network-header">
-      <div class="network-heading">
-        <div class="network-eyebrow">
-          <span class="network-eyebrow__line"></span>
-          <span>BEYOND THE CLASSROOM</span>
-          <span class="network-eyebrow__dot"></span>
-          INDUSTRY CONNECTIONS
-        </div>
 
-        <h2 id="industry-network-title" class="network-title">
-          Learning builds skills.
-          <span>Industry builds connections.</span>
+<!--<section class="partner-showcase" aria-labelledby="partner-title">
+  <div class="partner-showcase__container">
+
+  
+    <header class="partner-header">
+      <div class="partner-header__content">
+        <span class="partner-tag">
+          <span class="partner-tag__dot"></span>
+          OUR INDUSTRY NETWORK
+        </span>
+
+        <h2 id="partner-title">
+          Connected to industry.
+          <span>Focused on your future.</span>
         </h2>
 
-        <p class="network-description">
-          Career development goes beyond learning software and technical concepts. Industry
-          connections help bring learners closer to workplace expectations and professional
-          opportunities. Explore the organisations featured in our hiring partner network.
+        <p>
+          We believe practical education should connect with real-world
+          opportunities. Explore organisations featured in our industry
+          network and hiring partner ecosystem.
         </p>
       </div>
 
-      <!-- PARTNER COUNTER -->
-      <div class="network-counter">
-        <span class="network-counter__label"> OUR NETWORK </span>
-
-        <div class="network-counter__number">{{ hiringPartners.length }}<span>+</span></div>
-
-        <span class="network-counter__caption"> ORGANISATIONS LISTED </span>
-
-        <div class="network-counter__decoration"></div>
-      </div>
-    </div>
-
-    <!-- DIVIDER -->
-    <div class="network-divider">
-      <span>01</span>
-      <div></div>
-      <span>PARTNER SHOWCASE</span>
-      <div></div>
-      <span>CONTINUOUS NETWORK</span>
-    </div>
-
-    <!-- MARQUEE AREA -->
-    <div class="network-marquee" [class.network-marquee--paused]="isPaused">
-      <!-- FIRST ROW: LEFT MOVEMENT -->
-      <div class="network-lane">
-        <div class="network-lane__label">
-          <span class="network-lane__number">01</span>
-          <span class="network-lane__direction"> MOVING LEFT </span>
-          <span class="network-lane__arrow">←</span>
+      <div class="partner-stat">
+        <span class="partner-stat__label">NETWORK ORGANISATIONS</span>
+        <div class="partner-stat__value">
+          {{ hiringPartners.length }}<span>+</span>
         </div>
+        <span class="partner-stat__bottom">AND GROWING</span>
+      </div>
+    </header>
 
-        <div class="network-viewport">
-          <div class="network-track network-track--left" [style.--track-duration]="leftRowDuration">
-            <!-- FIRST SET -->
-            <div class="network-logo-group">
-              @for (partner of leftMovingPartners; track partner.name) {
-                <article class="network-logo-card">
-                  <div class="network-logo-card__inner">
-                    <img
-                      [src]="partner.logo"
-                      [alt]="partner.name + ' logo'"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </article>
-              }
-            </div>
+   
+    <div class="partner-showcase__body">
 
-            <!-- DUPLICATED SET -->
-            <div class="network-logo-group" aria-hidden="true">
-              @for (partner of leftMovingPartners; track $index) {
-                <article class="network-logo-card">
-                  <div class="network-logo-card__inner">
-                    <img [src]="partner.logo" alt="" loading="lazy" decoding="async" />
-                  </div>
-                </article>
-              }
-            </div>
+      
+      <div class="partner-row">
+        <div
+          class="partner-track partner-track--left"
+          [style.--track-duration]="leftRowDuration"
+        >
+          <div class="partner-group">
+            @for (partner of leftMovingPartners; track partner.name) {
+              <div class="partner-card">
+                <img
+                  [src]="partner.logo"
+                  [alt]="partner.name + ' logo'"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            }
+          </div>
+
+          <div class="partner-group" aria-hidden="true">
+            @for (partner of leftMovingPartners; track $index) {
+              <div class="partner-card">
+                <img
+                  [src]="partner.logo"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            }
           </div>
         </div>
       </div>
 
-      <!-- SECOND ROW: RIGHT MOVEMENT -->
-      <div class="network-lane network-lane--reverse">
-        <div class="network-lane__label">
-          <span class="network-lane__number">02</span>
-          <span class="network-lane__direction"> MOVING RIGHT </span>
-          <span class="network-lane__arrow">→</span>
-        </div>
+      
+      <div class="partner-row">
+        <div
+          class="partner-track partner-track--right"
+          [style.--track-duration]="rightRowDuration"
+        >
+          <div class="partner-group">
+            @for (partner of rightMovingPartners; track partner.name) {
+              <div class="partner-card">
+                <img
+                  [src]="partner.logo"
+                  [alt]="partner.name + ' logo'"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            }
+          </div>
 
-        <div class="network-viewport">
-          <div
-            class="network-track network-track--right"
-            [style.--track-duration]="rightRowDuration"
-          >
-            <!-- FIRST SET -->
-            <div class="network-logo-group">
-              @for (partner of rightMovingPartners; track partner.name) {
-                <article class="network-logo-card">
-                  <div class="network-logo-card__inner">
-                    <img
-                      [src]="partner.logo"
-                      [alt]="partner.name + ' logo'"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </article>
-              }
-            </div>
-
-            <!-- DUPLICATED SET -->
-            <div class="network-logo-group" aria-hidden="true">
-              @for (partner of rightMovingPartners; track $index) {
-                <article class="network-logo-card">
-                  <div class="network-logo-card__inner">
-                    <img [src]="partner.logo" alt="" loading="lazy" decoding="async" />
-                  </div>
-                </article>
-              }
-            </div>
+          <div class="partner-group" aria-hidden="true">
+            @for (partner of rightMovingPartners; track $index) {
+              <div class="partner-card">
+                <img
+                  [src]="partner.logo"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            }
           </div>
         </div>
       </div>
+
     </div>
 
-    <!-- NETWORK CONTROL -->
-    <div class="network-control">
-      <div class="network-control__left">
-        <span class="network-status-dot"></span>
-
-        <span>
-          {{ isPaused ? 'NETWORK DISPLAY PAUSED' : 'NETWORK DISPLAY ACTIVE' }}
-        </span>
+    
+    <footer class="partner-footer">
+      <div class="partner-footer__brand">
+        RLT<span>.</span>
       </div>
 
-      <button
-        type="button"
-        class="network-pause-button"
-        (click)="toggleAnimation()"
-        [attr.aria-pressed]="isPaused"
-      >
-        <span class="network-pause-button__icon">
-          {{ isPaused ? '▶' : 'Ⅱ' }}
-        </span>
+      <div class="partner-footer__message">
+        Building skills that connect with industry.
+      </div>
 
-        {{ isPaused ? 'Resume' : 'Pause' }}
-      </button>
-    </div>
+      <div class="partner-footer__status">
+        <span class="partner-footer__indicator"></span>
+        INDUSTRY NETWORK
+      </div>
+    </footer>
 
-    <!-- BOTTOM STATEMENT -->
-    <div class="network-footer">
-      <div class="network-footer__mark">RLT<span>.</span></div>
-
-      <p>Practical learning. Professional connections. New possibilities.</p>
-
-      <div class="network-footer__index">RLT EDZARO / INDUSTRY NETWORK</div>
-    </div>
   </div>
-</section>
+</section> -->
+
 
 <section class="career-roadmap" aria-labelledby="career-roadmap-title">
   <div class="career-roadmap__container">
@@ -2202,369 +2163,3 @@
   </section>
 </div>
 
-<!--<div id="homeCarousel" class="carousel slide home-carousel" data-bs-ride="carousel" data-bs-interval="4000"
-  data-bs-pause="false" data-bs-wrap="true">
-
-  
-  <div class="carousel-indicators">
-    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active"></button>
-    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1"></button>
-    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2"></button>
-    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="3"></button>
-    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="4"></button>
-  </div>
-
-  <div class="carousel-inner">
-
-    <div class="carousel-item active">
-      <img src="IT Course/Data Science Course.jpeg" class="d-block w-100"
-        alt="Data Science with Artificial Intelligence Course">
-      <div class="carousel-caption">
-        <h2>Data Science with GenAI</h2>
-        <p>Learn data science and artificial intelligence skills</p>
-        <a routerLink="/data-science-with-ai-course" class="btn btn-primary">
-          Explore Data Science Program
-        </a>
-      </div>
-    </div>
-
-    <div class="carousel-item">
-      <img src="IT Course/AI Course.jpeg" class="d-block w-100"
-        alt="Artificial Intelligence and Machine Learning Course">
-      <div class="carousel-caption">
-        <h2>AI & Machine Learning</h2>
-        <p>Build Skills for an Artificial Intelligence Career</p>
-        <a routerLink="/artificial-intelligence-machine-learning-course" class="btn btn-primary">
-          Explore AI Program
-        </a>
-      </div>
-    </div>
-
-    <div class="carousel-item">
-      <img src="IT Course/Python Course.jpeg" class="d-block w-100" alt="Python Full Stack Developer Course">
-      <div class="carousel-caption">
-        <h2>Python Full Stack Developer</h2>
-        <p>Build your future with Python skills</p>
-        <a routerLink="/python-full-stack-developer-course" class="btn btn-primary">
-          Explore Python Program
-        </a>
-      </div>
-    </div>
-
-    <div class="carousel-item">
-      <img src="Home-page/Master-Tally-and-Accounting.jpeg" class="d-block w-100" alt="Tally Training">
-      <div class="carousel-caption">
-        <h2>Master Tally & Accounting</h2>
-        <p>Industry-ready training with real-time practice</p>
-        <a routerLink="/master-accountant" class="btn btn-primary">
-          Explore Courses
-        </a>
-      </div>
-    </div>
-
-    <div class="carousel-item">
-      <img src="Home-page/Build-your-career-in-accounting.jpeg" class="d-block w-100" alt="Career Growth">
-      <div class="carousel-caption">
-        <h2>Learn. Practice. Build Your Career.</h2>
-        <p>100% practical learning with placement Assistance</p>
-        <a routerLink="/contact" class="btn btn-primary">
-          Enquire Now
-        </a>
-      </div>
-    </div>
-
-  </div>
-
-  <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon"></span>
-  </button>
-
-  <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
-    <span class="carousel-control-next-icon"></span>
-  </button>
-
-</div> -->
-
-<!--<section class="industry-partner-section" aria-labelledby="industry-partner-title">
-  <div class="container industry-container">
-
-
-    <header class="industry-heading">
-
-      <span class="industry-badge">
-        <i class="fa-solid fa-handshake-angle" aria-hidden="true"></i>
-        RLT EDZARO × AITRA COLLABORATION
-      </span>
-
-      <h2 id="industry-partner-title">
-        Advancing <span>Technology Education</span>
-      </h2>
-
-      <p>
-        RLT Edzaro in association with AITRA – Robotics and AI Research Lab,
-        connecting IT training with emerging technologies and innovation.
-      </p>
-
-    </header>
-
-    <div class="industry-partner-card">
-
-      <div class="industry-visual">
-
-        <div class="visual-image-wrap">
-
-          <img src="partnered-image/RLT%20Edzaro%20X%20Aitra%20Collab%20Creative.jpg.jpeg"
-            alt="RLT Edzaro in association with AITRA Robotics and AI Research Lab, presented as an authorised IT training institute"
-            class="industry-main-image" width="2437" height="1500" loading="lazy" decoding="async">
-
-        </div>
-
-        <div class="visual-image-caption">
-          <span class="caption-indicator"></span>
-          <span>COLLABORATION FOR FUTURE TECHNOLOGIES</span>
-        </div>
-
-      </div>
-
-      <div class="industry-content">
-
-        <span class="industry-label">
-          <span class="label-line"></span>
-          TECHNOLOGY &amp; RESEARCH COLLABORATION
-        </span>
-
-        <h3>
-          RLT Edzaro
-          <span class="industry-heading-highlight">
-            In Association With AITRA
-          </span>
-        </h3>
-
-        <p class="industry-description">
-          RLT Edzaro is associated with AITRA – Robotics and AI Research Lab.
-          The partnership represents a shared focus on technology education,
-          Robotics, Artificial Intelligence and innovation. The creative also
-          presents RLT Edzaro as an authorised IT training institute.
-        </p>
-
-        <article class="industry-feature">
-
-          <div class="feature-icon" aria-hidden="true">
-            <i class="fa-solid fa-robot"></i>
-          </div>
-
-          <div class="feature-content">
-            <h4>Robotics &amp; Automation</h4>
-
-            <p>
-              Discover robotics concepts, automated systems and the technology
-              behind intelligent machines.
-            </p>
-          </div>
-
-          <span class="feature-number">01</span>
-
-        </article>
-
-
-        <article class="industry-feature">
-
-          <div class="feature-icon" aria-hidden="true">
-            <i class="fa-solid fa-brain"></i>
-          </div>
-
-          <div class="feature-content">
-            <h4>Artificial Intelligence</h4>
-
-            <p>
-              Explore AI concepts, research-led technology themes and emerging
-              applications of intelligent systems.
-            </p>
-          </div>
-
-          <span class="feature-number">02</span>
-
-        </article>
-
-        <article class="industry-feature">
-
-          <div class="feature-icon" aria-hidden="true">
-            <i class="fa-solid fa-graduation-cap"></i>
-          </div>
-
-          <div class="feature-content">
-            <h4>IT Training &amp; Technology Education</h4>
-
-            <p>
-              Focus on technology learning, practical exploration and
-              understanding modern digital technologies.
-            </p>
-          </div>
-
-          <span class="feature-number">03</span>
-
-        </article>
-
-        <div class="industry-partner-identity">
-
-          <div class="partner-identity-mark" aria-hidden="true">
-            <i class="fa-solid fa-link"></i>
-          </div>
-
-          <div class="partner-identity-content">
-            <strong>RLT Edzaro × AITRA</strong>
-
-            <span>
-              Robotics and AI Research Lab
-            </span>
-          </div>
-
-          <div class="partner-identity-symbol" aria-hidden="true">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </div>
-
-        </div>
-
-        <div class="industry-partner-actions">
-
-          <a routerLink="/contact" class="industry-partner-btn">
-            Explore Our Programs
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-
-          <span class="industry-action-note">
-            Learn more about RLT Edzaro
-          </span>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="industry-bottom-note">
-      <span class="bottom-note-line"></span>
-
-      <p>
-        <strong>RLT EDZARO</strong>
-        <span>×</span>
-        <strong>AITRA</strong>
-        <span class="bottom-note-description">
-          Technology Education · Robotics · Artificial Intelligence
-        </span>
-      </p>
-
-      <span class="bottom-note-line"></span>
-    </div>
-
-  </div>
-</section>-->
-
-<!--<section class="explore-alt-section py-5" id="explore-alt-section">
-
-
-  <div class="container text-center mb-5">
-    <h2 class="alt-title">Explore Our Programs</h2>
-    <p class="alt-subtitle">
-      Choose the right learning path designed for every stage of your career
-    </p>
-  </div>
-
-
-  <div class="container mb-5">
-    <div class="program-tabs">
-      <button *ngFor="let category of categories" class="tab-btn" [class.active]="activeCategory === category"
-        (click)="selectCategory(category)">
-        {{ category }}
-      </button>
-    </div>
-  </div>
-  <div class="container">
-    <div class="row justify-content-center">
-
-      <div class="col-lg-4 col-md-6 mb-4" *ngFor="let program of filteredPrograms">
-
-        <div class="program-card-modern">
-
-  
-          <div class="program-image-box">
-            <img src="{{ program.image }}" alt="{{ program.name }}">
-            <span class="program-tag">{{ program.category }}</span>
-          </div>
-
-
-          <div class="program-content">
-
-            <h3 class="program-name">
-              {{ program.name }}
-            </h3>
-
-            <p class="program-desc">
-              {{ program.description }}
-            </p>
-            <div class="program-actions">
-
-              <a [routerLink]="program.link" class="program-btn primary-btn">
-                View Program
-                <span>→</span>
-              </a>
-
-              <a [routerLink]="program.link" fragment="enroll" class="program-btn secondary-btn">
-                Enquiry Now
-                <span>→</span>
-              </a>
-
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  </div>
-</section> -->
-
-<!--<section class="certification-section py-5">
-  <div class="container">
-    <div class="row align-items-center">
-
-
-      <div class="col-lg-6 mb-4 mb-lg-0">
-        <div class="cert-image">
-          <img src="Cert/tally-authorised-certificate.jpg" alt="Certification" class="img-fluid">
-        </div>
-      </div>
-
-      <div class="col-lg-6">
-
-        <h2 class="cert-title">
-          <span>Certification & Career Advancement</span>
-        </h2>
-
-        <p class="cert-desc">
-          At RLT Edzaro Tally Academy, our programs are designed to provide not just knowledge, but
-          industry-recognized certifications that validate your skills in accounting, taxation, and financial
-          management.
-          These certifications enhance your professional credibility and open doors to diverse career opportunities.
-        </p>
-
-        <p class="cert-desc">
-          We also offer dedicated career support including resume building, interview preparation,
-          and placement assistance to help you confidently step into the job market. Our goal is to
-          ensure every learner is equipped with practical expertise and career-ready skills.
-        </p>
-
-        <div class="cert-points">
-          <div><i class="fa-solid fa-certificate"></i> Industry-Recognized Certification</div>
-          <div><i class="fa-solid fa-briefcase"></i> Placement Assistance</div>
-          <div><i class="fa-solid fa-user-tie"></i> Career Guidance & Mentorship</div>
-          <div><i class="fa-solid fa-chart-line"></i> Skill-Based Practical Training</div>
-        </div>
-
-      </div>
-
-    </div>
-  </div>
-</section>
-<app-google-reviews></app-google-reviews> -->

@@ -27,7 +27,7 @@ export class Home implements AfterViewInit, OnDestroy {
   // =====================================================
   // CONTACT POPUP STATE
   // =====================================================
-  isPaused = false;
+
   showContactPopup = false;
 
   private previousBodyOverflow = '';
@@ -341,52 +341,67 @@ export class Home implements AfterViewInit, OnDestroy {
 
   readonly hiringPartners: HiringPartner[] = [
     {
-      name: 'Partner Name 1',
-      logo: '/assets/partners/partner-1.webp',
+      name: 'Partner 1',
+      logo: 'assets/partners/partner-1.webp',
     },
     {
-      name: 'Partner Name 2',
-      logo: '/assets/partners/partner-2.webp',
+      name: 'Partner 2',
+      logo: 'assets/partners/partner-2.webp',
     },
     {
-      name: 'Partner Name 3',
-      logo: '/assets/partners/partner-3.webp',
+      name: 'Partner 3',
+      logo: 'assets/partners/partner-3.webp',
     },
     {
-      name: 'Partner Name 4',
-      logo: '/assets/partners/partner-4.webp',
+      name: 'Partner 4',
+      logo: 'assets/partners/partner-4.webp',
     },
     {
-      name: 'Partner Name 5',
-      logo: '/assets/partners/partner-5.webp',
+      name: 'Partner 5',
+      logo: 'assets/partners/partner-5.webp',
     },
     {
-      name: 'Partner Name 6',
-      logo: '/assets/partners/partner-6.webp',
+      name: 'Partner 6',
+      logo: 'assets/partners/partner-6.webp',
     },
-
-    // Add all your remaining hiring partners here.
+    {
+      name: 'Partner 7',
+      logo: 'assets/partners/partner-7.webp',
+    },
+    {
+      name: 'Partner 8',
+      logo: 'assets/partners/partner-8.webp',
+    },
+    {
+      name: 'Partner 9',
+      logo: 'assets/partners/partner-9.webp',
+    },
+    {
+      name: 'Partner 10',
+      logo: 'assets/partners/partner-10.webp',
+    },
   ];
 
+  // First row: even-indexed partners
   get leftMovingPartners(): HiringPartner[] {
     return this.hiringPartners.filter((_, index) => index % 2 === 0);
   }
 
+  // Second row: odd-indexed partners
   get rightMovingPartners(): HiringPartner[] {
     return this.hiringPartners.filter((_, index) => index % 2 !== 0);
   }
 
+  // Animation duration for first row
   get leftRowDuration(): string {
-    return `${Math.max(35, this.leftMovingPartners.length * 2.8)}s`;
+    return `${Math.max(35, this.leftMovingPartners.length * 10)}s`;
   }
 
+  // Animation duration for second row
   get rightRowDuration(): string {
-    return `${Math.max(35, this.rightMovingPartners.length * 2.8)}s`;
+    return `${Math.max(35, this.rightMovingPartners.length * 10)}s`;
   }
 
-  toggleAnimation(): void {
-    this.isPaused = !this.isPaused;
-  }
   /* =========================================================
      CAROUSEL STATE
   ========================================================= */
