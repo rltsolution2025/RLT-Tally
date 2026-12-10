@@ -1,21 +1,22 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, withInMemoryScrolling, UrlSerializer } from '@angular/router';
 
 import { provideHttpClient, withFetch } from '@angular/common/http';
 
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 
-import { routes } from './app.routes';
+import { routes, TrailingSlashUrlSerializer } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    // Browser error listeners
     provideBrowserGlobalErrorListeners(),
 
-    // Enable Fetch API for SSR compatibility
+    // HTTP client with Fetch support
     provideHttpClient(withFetch()),
 
-    // Router configuration
+    // Angular routing and scroll configuration
     provideRouter(
       routes,
       withInMemoryScrolling({
@@ -24,7 +25,13 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
 
-    // Enable hydration
+    // Server-side rendering hydration
     provideClientHydration(withEventReplay()),
+
+    // Global trailing slash configuration
+    {
+      provide: UrlSerializer,
+      useClass: TrailingSlashUrlSerializer,
+    },
   ],
 };

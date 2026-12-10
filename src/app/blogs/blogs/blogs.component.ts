@@ -812,15 +812,6 @@ export class BlogsComponent {
       category: 'Tally & Finance',
       date: 'November 25, 2026',
       readTime: '10 min read',
-      url: '/tallyprime-skills-for-accounting-jobs/'
-    },
-    {
-      title: 'TallyPrime Skills That Can Help You Get an Accounting Job',
-      description: 'Discover 13 essential TallyPrime skills for accounting jobs, including GST, voucher entry, bank reconciliation, financial reports, inventory management, and Excel.',
-      image: 'blogs-image/tallyprime-skills-for-accounting-jobs.png',
-      category: 'Tally & Finance',
-      date: 'November 25, 2026',
-      readTime: '10 min read',
       url: '/essential-tallyprime-skills-for-accounting-careers/'
     },
     {

@@ -146,7 +146,7 @@
 
         <!-- Read Article -->
 
-        <a [routerLink]="featuredBlog.url" class="read-more">
+        <a [routerLink]="featuredBlog.url" class="read-more" target="_blank" rel="noopener noreferrer">
           Read Full Article
 
           <i class="fa-solid fa-arrow-right"></i>
@@ -276,7 +276,12 @@
 
           <!-- Read More -->
 
-          <a [routerLink]="blog.url" class="card-read-more">
+          <a
+            [routerLink]="blog.url"
+            class="card-read-more"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Read More
 
             <i class="fa-solid fa-arrow-right"></i>
@@ -407,7 +412,7 @@
 
       <!-- CTA Button -->
 
-      <a routerLink="/" class="cta-button">
+      <a routerLink="/courses" class="cta-button">
         Explore Courses
 
         <i class="fa-solid fa-arrow-right"></i>

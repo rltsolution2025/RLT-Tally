@@ -1,5 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+
 import { Meta, Title } from '@angular/platform-browser';
+
 import { Router, RouterLink } from '@angular/router';
 
 @Component({
@@ -19,18 +23,39 @@ export class TallyprimeVsExcelComponent implements OnInit {
   private readonly metaDescription =
     'TallyPrime vs Excel for accounting: compare accounting workflows, inventory, GST, payroll, reporting, data analysis and career value. Learn which is better for students and professionals.';
 
-  private readonly canonicalUrl =
-    'https://www.rltedzaro.com/blog/tallyprime-vs-excel-for-accounting';
+  /*
+   * Your app.routes.ts currently defines this page at:
+   * /tallyprime-vs-excel-for-accounting
+   *
+   * Therefore, the canonical URL below follows that route
+   * and includes the trailing slash.
+   */
+  private readonly canonicalUrl = 'https://www.rltedzaro.com/tallyprime-vs-excel-for-accounting/';
 
-  private readonly pageUrl = 'https://www.rltedzaro.com/blog/tallyprime-vs-excel-for-accounting';
+  private readonly pageUrl = 'https://www.rltedzaro.com/tallyprime-vs-excel-for-accounting/';
 
   private readonly imageUrl = 'https://www.rltedzaro.com/assets/blog/tallyprime-vs-excel.jpg';
 
+  // =========================================================
+  // CONSTRUCTOR
+  // =========================================================
+
   constructor(
-    private titleService: Title,
-    private metaService: Meta,
-    private router: Router,
+    private readonly titleService: Title,
+    private readonly metaService: Meta,
+    private readonly router: Router,
+
+    // SSR-safe document injection
+    @Inject(DOCUMENT)
+    private readonly document: Document,
+
+    @Inject(PLATFORM_ID)
+    private readonly platformId: object,
   ) {}
+
+  // =========================================================
+  // INITIALIZATION
+  // =========================================================
 
   ngOnInit(): void {
     this.setSeoMeta();
@@ -160,20 +185,23 @@ export class TallyprimeVsExcelComponent implements OnInit {
   }
 
   // =========================================================
-  // CANONICAL
+  // CANONICAL URL
   // =========================================================
 
   private updateCanonical(url: string): void {
-    let link: HTMLLinkElement | null = document.querySelector('link[rel="canonical"]');
+    // Use injected Document instead of global document
+    let link = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
 
+    // Create canonical element if it doesn't exist
     if (!link) {
-      link = document.createElement('link');
+      link = this.document.createElement('link');
 
       link.setAttribute('rel', 'canonical');
 
-      document.head.appendChild(link);
+      this.document.head.appendChild(link);
     }
 
+    // Update canonical URL
     link.setAttribute('href', url);
   }
 
@@ -182,9 +210,16 @@ export class TallyprimeVsExcelComponent implements OnInit {
   // =========================================================
 
   scrollToSection(sectionId: string): void {
-    const element = document.getElementById(sectionId);
+    // Browser-only operation
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
 
-    if (!element) {
+    const element = this.document.getElementById(sectionId);
+
+    const browserWindow = this.document.defaultView;
+
+    if (!element || !browserWindow) {
       return;
     }
 
@@ -192,11 +227,10 @@ export class TallyprimeVsExcelComponent implements OnInit {
 
     const elementPosition = element.getBoundingClientRect().top;
 
-    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    const offsetPosition = elementPosition + browserWindow.scrollY - headerOffset;
 
-    window.scrollTo({
+    browserWindow.scrollTo({
       top: offsetPosition,
-
       behavior: 'smooth',
     });
   }
@@ -206,6 +240,6 @@ export class TallyprimeVsExcelComponent implements OnInit {
   // =========================================================
 
   goToBlogs(): void {
-    this.router.navigate(['/blogs']);
+    this.router.navigate(['/blogs/']);
   }
 }

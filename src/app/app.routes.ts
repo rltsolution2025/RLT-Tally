@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { Injectable } from '@angular/core';
+import { DefaultUrlSerializer, Routes, UrlSerializer, UrlTree } from '@angular/router';
 import { Home } from './component/home/home';
 import { Header } from './component/header/header';
 import { Footer } from './component/footer/footer';
@@ -148,13 +149,12 @@ import { TallyprimeDataSecurityBackupAccessControlEditLog } from './blogs/tallyp
 import { SamplePage } from './page/sample-page/sample-page';
 import { SamplePage2 } from './page/sample-page-2/sample-page-2';
 import { AiemProgram } from './specail-programs/aiem-program/aiem-program';
-
+import { TallyprimeSkillsForAccountingJobs } from './blogs/tallyprime-skills-for-accounting-jobs/tallyprime-skills-for-accounting-jobs';
 
 export const routes: Routes = [
-  { path: '', component: Home },
+  { path: '', component: Home, pathMatch: 'full' },
   { path: 'header', component: Header },
   { path: 'footer', component: Footer },
-  { path: '', redirectTo: '', pathMatch: 'full' },
   { path: 'about', component: About },
   { path: 'contact', component: Contact },
   { path: 'career', component: Career },
@@ -194,11 +194,23 @@ export const routes: Routes = [
   { path: 'how-to-create-company-in-tallyprime', component: HowToCreateCompanyInTallyprime },
   { path: 'how-to-create-ledgers-in-tallyprime', component: HowToCreateLedgersInTallyprime },
   { path: 'how-to-create-masters-in-tallyprime', component: HowToCreateMastersInTallyprime },
-  { path: 'tallyprime-tips-to-reduce-manual-accounting-work', component: TallyprimeTipsToReduceManualAccountingWork },
+  {
+    path: 'tallyprime-tips-to-reduce-manual-accounting-work',
+    component: TallyprimeTipsToReduceManualAccountingWork,
+  },
   { path: 'how-to-customize-reports-in-tallyprime', component: HowToCustomizeReportsInTallyprime },
-  { path: 'how-to-use-filters-in-tallyprime-reports', component: HowToUseFiltersInTallyprimeReports },
-  { path: 'how-to-export-tallyprime-reports-to-excel-and-pdf', component: HowToExportTallyprimeReportsToExcelAndPdf },
-  { path: 'how-to-create-proforma-invoice-in-tallyprime', component: HowToCreateProformaInvoiceInTallyprime },
+  {
+    path: 'how-to-use-filters-in-tallyprime-reports',
+    component: HowToUseFiltersInTallyprimeReports,
+  },
+  {
+    path: 'how-to-export-tallyprime-reports-to-excel-and-pdf',
+    component: HowToExportTallyprimeReportsToExcelAndPdf,
+  },
+  {
+    path: 'how-to-create-proforma-invoice-in-tallyprime',
+    component: HowToCreateProformaInvoiceInTallyprime,
+  },
 
   //District
   { path: 'tally-course-in-madurai', component: TallyMaduraiComponent },
@@ -250,76 +262,194 @@ export const routes: Routes = [
 
   { path: 'google-review', component: GoogleReviews },
   { path: 'tally-with-gst-training-what-will-you-learn', component: TallyWithGstTraining },
-  { path: 'tallyprime-accounting-entries-beginners-should-practice', component: TallyprimeForEveryBeginners },
-  { path: 'tallyprime-voucher-types-explained-with-examples', component: TallyprimeVoucherTypesExplainedWithExamples },
-  { path: 'tallyprime-practical-test-questions-accountant-jobs', component: TallyprimePracticalTestQuestionsAccountantJobs },
-  { path: 'tallyprime-payroll-manage-employee-salaries', component: TallyprimePayrollManageEmployeeSalaries },
+  {
+    path: 'tallyprime-accounting-entries-beginners-should-practice',
+    component: TallyprimeForEveryBeginners,
+  },
+  {
+    path: 'tallyprime-voucher-types-explained-with-examples',
+    component: TallyprimeVoucherTypesExplainedWithExamples,
+  },
+  {
+    path: 'tallyprime-practical-test-questions-accountant-jobs',
+    component: TallyprimePracticalTestQuestionsAccountantJobs,
+  },
+  {
+    path: 'tallyprime-payroll-manage-employee-salaries',
+    component: TallyprimePayrollManageEmployeeSalaries,
+  },
   { path: 'tallyprime-shortcut-keys', component: TallyprimeShortcutKeys },
-  { path: 'tallyprime-sales-purchase-shortcut-keys', component: TallyprimeSalesPurchaseShortcutKeys },
+  {
+    path: 'tallyprime-sales-purchase-shortcut-keys',
+    component: TallyprimeSalesPurchaseShortcutKeys,
+  },
   { path: 'how-to-use-go-to-search-in-tallyprime', component: HowToUseGoToSearchInTallyprime },
   { path: 'how-to-create-masters-in-tallyprime', component: HowToCreateMastersInTallyprime },
-  { path: 'how-to-create-proforma-invoice-in-tallyprime', component: HowToCreateProformaInvoiceInTallyprime },
+  {
+    path: 'how-to-create-proforma-invoice-in-tallyprime',
+    component: HowToCreateProformaInvoiceInTallyprime,
+  },
   { path: 'how-to-delete-a-company-in-tallyprime', component: HowToDeleteACompanyInTallyprime },
-  { path: 'how-to-delete-unused-ledger-in-tallyprime', component: HowToDeleteUnusedLedgerInTallyprime },
+  {
+    path: 'how-to-delete-unused-ledger-in-tallyprime',
+    component: HowToDeleteUnusedLedgerInTallyprime,
+  },
   { path: 'how-to-make-credit-note-in-tallyprime', component: HowToMakeCreditNoteInTallyprime },
   { path: 'generate-trial-balance-in-tallyprime', component: GenerateTrialBalanceInTallyprime },
-  { path: 'how-to-read-profit-and-loss-statement-in-tallyprime', component: HowToReadProfitAndLossStatementInTallyprime },
+  {
+    path: 'how-to-read-profit-and-loss-statement-in-tallyprime',
+    component: HowToReadProfitAndLossStatementInTallyprime,
+  },
   { path: 'how-to-view-balance-sheet-in-tallyprime', component: HowToViewBalanceSheetInTallyprime },
   { path: 'how-to-check-cash-flow-in-tallyprime', component: HowToCheckCashFlowInTallyprime },
-  { path: 'track-receivables-and-payables-in-tallyprime', component: TrackReceivablesAndPayablesInTallyprime },
+  {
+    path: 'track-receivables-and-payables-in-tallyprime',
+    component: TrackReceivablesAndPayablesInTallyprime,
+  },
   { path: 'how-to-check-day-book-in-tallyprime', component: HowToCheckDayBookInTallyprime },
-  { path: 'how-to-view-ledger-reports-in-tallyprime', component: HowToViewLedgerReportsInTallyprime },
-  { path: 'track-expenses-using-cost-centres-in-tallyprime', component: TrackExpensesUsingCostCentresInTallyprime },
-  { path: 'ratio-analysis-in-tallyprime-business-reporting', component: RatioAnalysisInTallyprimeBusinessReporting },
+  {
+    path: 'how-to-view-ledger-reports-in-tallyprime',
+    component: HowToViewLedgerReportsInTallyprime,
+  },
+  {
+    path: 'track-expenses-using-cost-centres-in-tallyprime',
+    component: TrackExpensesUsingCostCentresInTallyprime,
+  },
+  {
+    path: 'ratio-analysis-in-tallyprime-business-reporting',
+    component: RatioAnalysisInTallyprimeBusinessReporting,
+  },
   { path: 'create-stock-items-in-tallyprime', component: CreateStockItemsInTallyprime },
-  { path: 'how-to-create-stock-groups-and-categories-in-tallyprime', component: HowToCreateStockGroupsAndCategoriesInTallyprime },
-  { path: 'how-to-manage-multiple-godowns-in-tallyprime', component: HowToManageMultipleGodownsInTallyprime },
-  { path: 'how-to-track-stock-movement-in-tallyprime', component: HowToTrackStockMovementInTallyprime },
-  { path: 'how-to-check-stock-summary-in-tallyprime', component: HowToCheckStockSummaryInTallyprime },
-  { path: 'how-to-manage-batch-wise-inventory-in-tallyprime', component: HowToManageBatchWiseInventoryInTallyprime },
+  {
+    path: 'how-to-create-stock-groups-and-categories-in-tallyprime',
+    component: HowToCreateStockGroupsAndCategoriesInTallyprime,
+  },
+  {
+    path: 'how-to-manage-multiple-godowns-in-tallyprime',
+    component: HowToManageMultipleGodownsInTallyprime,
+  },
+  {
+    path: 'how-to-track-stock-movement-in-tallyprime',
+    component: HowToTrackStockMovementInTallyprime,
+  },
+  {
+    path: 'how-to-check-stock-summary-in-tallyprime',
+    component: HowToCheckStockSummaryInTallyprime,
+  },
+  {
+    path: 'how-to-manage-batch-wise-inventory-in-tallyprime',
+    component: HowToManageBatchWiseInventoryInTallyprime,
+  },
   { path: 'how-to-set-reorder-levels-in-tallyprime', component: HowToSetReorderLevelsInTallyprime },
   { path: 'how-to-track-stock-ageing-in-tallyprime', component: HowToTrackStockAgeingInTallyprime },
-  { path: 'stock-transfer-between-godowns-in-tallyprime', component: StockTransferBetweenGodownsInTallyprime },
-  { path: 'how-to-calculate-stock-valuation-in-tallyprime', component: HowToCalculateStockValuationInTallyprime },
+  {
+    path: 'stock-transfer-between-godowns-in-tallyprime',
+    component: StockTransferBetweenGodownsInTallyprime,
+  },
+  {
+    path: 'how-to-calculate-stock-valuation-in-tallyprime',
+    component: HowToCalculateStockValuationInTallyprime,
+  },
   { path: 'bank-reconciliation-in-tallyprime', component: BankReconciliationInTallyprime },
-  { path: 'how-to-import-bank-statements-in-tallyprime', component: HowToImportBankStatementsInTallyprime },
-  { path: 'bank-reconciliation-tallyprime-errors-solutions', component: BankReconciliationTallyprimeErrorsSolutions },
-  { path: 'how-to-record-bank-transactions-in-tallyprime', component: HowToRecordBankTransactionsInTallyprime },
+  {
+    path: 'how-to-import-bank-statements-in-tallyprime',
+    component: HowToImportBankStatementsInTallyprime,
+  },
+  {
+    path: 'bank-reconciliation-tallyprime-errors-solutions',
+    component: BankReconciliationTallyprimeErrorsSolutions,
+  },
+  {
+    path: 'how-to-record-bank-transactions-in-tallyprime',
+    component: HowToRecordBankTransactionsInTallyprime,
+  },
   { path: 'how-to-check-bank-book-in-tallyprime', component: HowToCheckBankBookInTallyprime },
-  { path: 'match-bank-transactions-with-tallyprime-entries', component: MatchBankTransactionsWithTallyprimeEntries },
-  { path: 'tallyprime-banking-features-for-accountants', component: TallyprimeBankingFeaturesForAccountants },
-  { path: 'track-receivables-and-payments-through-banking-reports', component: TrackReceivablesAndPaymentsThroughBankingReports },
-  { path: 'how-connected-banking-works-in-tallyprime', component: HowConnectedBankingWorksInTallyprime },
-  { path: 'tallyprime-bank-reconciliation-practical-example', component: TallyprimeBankReconciliationPracticalExample },
+  {
+    path: 'match-bank-transactions-with-tallyprime-entries',
+    component: MatchBankTransactionsWithTallyprimeEntries,
+  },
+  {
+    path: 'tallyprime-banking-features-for-accountants',
+    component: TallyprimeBankingFeaturesForAccountants,
+  },
+  {
+    path: 'track-receivables-and-payments-through-banking-reports',
+    component: TrackReceivablesAndPaymentsThroughBankingReports,
+  },
+  {
+    path: 'how-connected-banking-works-in-tallyprime',
+    component: HowConnectedBankingWorksInTallyprime,
+  },
+  {
+    path: 'tallyprime-bank-reconciliation-practical-example',
+    component: TallyprimeBankReconciliationPracticalExample,
+  },
   { path: 'how-to-enable-gst-in-tallyprime', component: HowToEnableGstInTallyprime },
   { path: 'create-gst-ledgers-in-tallyprime', component: CreateGstLedgersInTallyprime },
-  { path: 'how-to-record-gst-sales-entries-in-tallyprime', component: HowToRecordGstSalesEntriesInTallyprime },
-  { path: 'how-to-record-gst-purchase-entries-in-tallyprime', component: HowToRecordGstPurchaseEntriesInTallyprime },
+  {
+    path: 'how-to-record-gst-sales-entries-in-tallyprime',
+    component: HowToRecordGstSalesEntriesInTallyprime,
+  },
+  {
+    path: 'how-to-record-gst-purchase-entries-in-tallyprime',
+    component: HowToRecordGstPurchaseEntriesInTallyprime,
+  },
   { path: 'how-to-check-gst-reports-in-tallyprime', component: HowToCheckGstReportsInTallyprime },
   { path: 'how-to-correct-gst-errors-in-tallyprime', component: HowToCorrectGstErrorsInTallyprime },
   { path: 'tallyprime-gst-invoice-format', component: TallyprimeGstInvoiceFormat },
-  { path: 'how-to-record-reverse-charge-entries-in-tallyprime', component: HowToRecordReverseChargeEntriesInTallyprime },
-  { path: 'how-to-handle-input-tax-credit-in-tallyprime', component: HowToHandleInputTaxCreditInTallyprime },
+  {
+    path: 'how-to-record-reverse-charge-entries-in-tallyprime',
+    component: HowToRecordReverseChargeEntriesInTallyprime,
+  },
+  {
+    path: 'how-to-handle-input-tax-credit-in-tallyprime',
+    component: HowToHandleInputTaxCreditInTallyprime,
+  },
   { path: 'tallyprime-gst-practical-questions', component: TallyprimeGstPracticalQuestions },
-  { path: 'tallyprime-skills-employers-look-for-in-freshers', component: TallyprimeSkillsEmployersLookForInFreshers },
-  { path: 'what-should-a-fresher-know-before-applying-for-a-tally-accountant-job', component: WhatShouldAFresherKnowBeforeApplyingForATallyAccountantJob },
-  { path: 'tally-accountant-interview-questions-and-answers-for-freshers', component: TallyAccountantInterviewQuestionsAndAnswersForFreshers },
-  { path: 'accounting-skills-to-learn-along-with-tallyprime', component: AccountingSkillsToLearnAlongWithTallyprime },
-  { path: 'essential-tallyprime-skills-for-accounting-careers', component: EssentialTallyprimeSkillsForAccountingCareers },
+  {
+    path: 'tallyprime-skills-employers-look-for-in-freshers',
+    component: TallyprimeSkillsEmployersLookForInFreshers,
+  },
+  {
+    path: 'what-should-a-fresher-know-before-applying-for-a-tally-accountant-job',
+    component: WhatShouldAFresherKnowBeforeApplyingForATallyAccountantJob,
+  },
+  {
+    path: 'tally-accountant-interview-questions-and-answers-for-freshers',
+    component: TallyAccountantInterviewQuestionsAndAnswersForFreshers,
+  },
+  {
+    path: 'accounting-skills-to-learn-along-with-tallyprime',
+    component: AccountingSkillsToLearnAlongWithTallyprime,
+  },
+  {
+    path: 'essential-tallyprime-skills-for-accounting-careers',
+    component: EssentialTallyprimeSkillsForAccountingCareers,
+  },
   { path: 'what-does-a-tally-accountant-do-daily', component: WhatDoesATallyAccountantDoDaily },
   { path: 'tally-operator-vs-accountant', component: TallyOperatorVsAccountant },
   { path: 'tally-accountant-vs-accounts-executive', component: TallyAccountantVsAccountsExecutive },
-  { path: 'tally-accountant-interview-preparation', component: TallyAccountantInterviewPreparation },
-  { path: 'how-to-create-employees-and-pay-heads-in-tallyprime', component: HowToCreateEmployeesAndPayHeadsInTallyprime },
+  {
+    path: 'tally-accountant-interview-preparation',
+    component: TallyAccountantInterviewPreparation,
+  },
+  {
+    path: 'how-to-create-employees-and-pay-heads-in-tallyprime',
+    component: HowToCreateEmployeesAndPayHeadsInTallyprime,
+  },
   { path: 'generate-payslips-in-tallyprime', component: GeneratePayslipsInTallyprime },
   { path: 'import-excel-data-into-tallyprime', component: ImportExcelDataIntoTallyprime },
-  { path: 'how-to-backup-and-restore-company-data-in-tallyprime', component: HowToBackupAndRestoreCompanyDataInTallyprime },
+  {
+    path: 'how-to-backup-and-restore-company-data-in-tallyprime',
+    component: HowToBackupAndRestoreCompanyDataInTallyprime,
+  },
   { path: 'how-to-split-company-data-in-tallyprime', component: HowToSplitCompanyDataInTallyprime },
   { path: 'how-to-use-tallyprime-remote-access', component: HowToUseTallyprimeRemoteAccess },
   { path: 'tallyprime-edit-log-how-it-works', component: TallyprimeEditLogHowItWorks },
-  { path: 'tallyprime-data-security-backup-access-control-edit-log', component: TallyprimeDataSecurityBackupAccessControlEditLog },
-
-
+  {
+    path: 'tallyprime-data-security-backup-access-control-edit-log',
+    component: TallyprimeDataSecurityBackupAccessControlEditLog,
+  },
 
   //Emerging Technologies
   { path: 'robitics-course', component: Robotics },
@@ -332,7 +462,6 @@ export const routes: Routes = [
   { path: 'sample-page', component: SamplePage },
   { path: 'sample-page-2', component: SamplePage2 },
 
-
   //Interships
   { path: 'internship-for-college-students-in-chennai', component: PaidInternshipsComponent },
   { path: 'courses', component: OurCourses },
@@ -341,3 +470,40 @@ export const routes: Routes = [
   { path: 'future-tech-programs-for-kids', component: KidsProgram },
   { path: 'aiem-program', component: AiemProgram },
 ];
+
+/**
+ * Serializes Angular Router URLs with a trailing slash.
+ * Examples:
+ *   /about       -> /about/
+ *   /blogs?p=1   -> /blogs/?p=1
+ *   /about#team  -> /about/#team
+ *   /            -> /
+ *
+ * This makes the generated anchor href correct, including for Ctrl+Click,
+ * Shift+Click and opening a link in a new tab.
+ */
+@Injectable()
+export class TrailingSlashUrlSerializer extends DefaultUrlSerializer implements UrlSerializer {
+  override serialize(tree: UrlTree): string {
+    const serializedUrl = super.serialize(tree);
+
+    // Keep the fragment separate so the slash is added before #fragment.
+    const hashIndex = serializedUrl.indexOf('#');
+    const urlWithoutFragment = hashIndex >= 0 ? serializedUrl.slice(0, hashIndex) : serializedUrl;
+    const fragment = hashIndex >= 0 ? serializedUrl.slice(hashIndex) : '';
+
+    // Keep query parameters separate so the slash is added before ?query.
+    const queryIndex = urlWithoutFragment.indexOf('?');
+    let pathname = queryIndex >= 0 ? urlWithoutFragment.slice(0, queryIndex) : urlWithoutFragment;
+    const query = queryIndex >= 0 ? urlWithoutFragment.slice(queryIndex) : '';
+
+    // Keep the homepage as a single slash.
+    if (!pathname || pathname === '/') {
+      pathname = '/';
+    } else if (!pathname.endsWith('/')) {
+      pathname += '/';
+    }
+
+    return `${pathname}${query}${fragment}`;
+  }
+}
