@@ -1,0 +1,1979 @@
+/* =========================================================
+   RLT EDZARO - REGISTER / CAREER SECTION
+   PREMIUM BLUE THEME
+   ========================================================= */
+
+:host {
+
+  --register-primary: #2563eb;
+  --register-primary-dark: #1d4ed8;
+  --register-primary-deep: #1e3a8a;
+
+  --register-primary-light: #eff6ff;
+  --register-blue-soft: #dbeafe;
+  --register-blue-medium: #60a5fa;
+  --register-blue-border: #bfdbfe;
+
+  --register-text: #0f172a;
+  --register-text-soft: #475569;
+  --register-text-muted: #64748b;
+
+  --register-white: #ffffff;
+  --register-background: #f8fbff;
+
+  --register-danger: #dc2626;
+  --register-danger-bg: #fef2f2;
+  --register-danger-border: #fecaca;
+
+  --register-success: #1d4ed8;
+  --register-success-bg: #eff6ff;
+  --register-success-border: #bfdbfe;
+
+  --register-shadow-sm:
+    0 6px 20px rgba(30, 64, 175, 0.08);
+
+  --register-shadow-md:
+    0 18px 50px rgba(30, 64, 175, 0.12);
+
+  --register-shadow-lg:
+    0 30px 80px rgba(30, 64, 175, 0.18);
+}
+
+
+/* =========================================================
+   MAIN SECTION
+   ========================================================= */
+
+.register-modern {
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 100px 0;
+
+  background:
+    radial-gradient(circle at 10% 20%,
+      rgba(96, 165, 250, 0.15),
+      transparent 25%),
+    radial-gradient(circle at 90% 80%,
+      rgba(37, 99, 235, 0.10),
+      transparent 28%),
+    linear-gradient(135deg,
+      #f5f9ff 0%,
+      #ffffff 45%,
+      #eef5ff 100%);
+}
+
+
+.register-modern::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  top: -180px;
+  left: -140px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle,
+      rgba(96, 165, 250, 0.15) 0%,
+      rgba(96, 165, 250, 0.05) 42%,
+      transparent 72%);
+
+  pointer-events: none;
+}
+
+
+.register-modern::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  right: -200px;
+  bottom: -250px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle,
+      rgba(37, 99, 235, 0.12) 0%,
+      rgba(37, 99, 235, 0.04) 45%,
+      transparent 72%);
+
+  pointer-events: none;
+}
+
+
+.register-modern .container {
+
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   LEFT CONTENT
+   ========================================================= */
+
+.register-content {
+
+  position: relative;
+
+  padding-right: 30px;
+}
+
+
+.register-tag {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 9px 16px;
+
+  border: 1px solid rgba(37, 99, 235, 0.18);
+
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.78);
+
+  color: var(--register-primary-dark);
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.1px;
+
+  text-transform: uppercase;
+
+  box-shadow:
+    0 8px 24px rgba(37, 99, 235, 0.08);
+}
+
+
+.register-tag i {
+
+  color: var(--register-primary);
+
+  font-size: 14px;
+}
+
+
+.register-heading {
+
+  margin: 23px 0 20px;
+
+  max-width: 620px;
+
+  color: var(--register-text);
+
+  font-size: clamp(38px, 5vw, 62px);
+
+  font-weight: 800;
+
+  line-height: 1.08;
+
+  letter-spacing: -1.8px;
+}
+
+
+.register-heading span {
+
+  display: block;
+
+  margin-top: 4px;
+
+  background:
+    linear-gradient(90deg,
+      #1d4ed8 0%,
+      #2563eb 45%,
+      #3b82f6 100%);
+
+  -webkit-background-clip: text;
+
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  color: transparent;
+}
+
+
+.register-desc {
+
+  max-width: 610px;
+
+  margin: 0 0 32px;
+
+  color: var(--register-text-soft);
+
+  font-size: 17px;
+
+  line-height: 1.85;
+}
+
+
+/* =========================================================
+   BENEFITS
+   ========================================================= */
+
+.register-points {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+
+.register-point {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 15px;
+
+  max-width: 610px;
+
+  padding: 8px 0;
+}
+
+
+.point-icon {
+
+  flex: 0 0 48px;
+
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(135deg,
+      #dbeafe,
+      #eff6ff);
+
+  color: var(--register-primary);
+
+  font-size: 17px;
+}
+
+
+.register-point h5 {
+
+  margin: 1px 0 5px;
+
+  color: var(--register-text);
+
+  font-size: 17px;
+
+  font-weight: 750;
+}
+
+
+.register-point p {
+
+  margin: 0;
+
+  color: var(--register-text-muted);
+
+  font-size: 14px;
+
+  line-height: 1.65;
+}
+
+
+/* =========================================================
+   INFORMATION STRIP
+   ========================================================= */
+
+.register-info-strip {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  max-width: 600px;
+
+  margin-top: 34px;
+
+  padding: 15px 17px;
+
+  border:
+    1px solid rgba(37, 99, 235, 0.12);
+
+  border-radius: 16px;
+
+  background:
+    rgba(255, 255, 255, 0.76);
+
+  box-shadow:
+    0 12px 30px rgba(30, 64, 175, 0.07);
+}
+
+
+.info-strip-icon {
+
+  flex: 0 0 42px;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(135deg,
+      #2563eb,
+      #1d4ed8);
+
+  color: #ffffff;
+
+  font-size: 15px;
+}
+
+
+.register-info-strip strong {
+
+  display: block;
+
+  color: var(--register-text);
+
+  font-size: 14px;
+
+  font-weight: 750;
+}
+
+
+.register-info-strip span {
+
+  display: block;
+
+  margin-top: 2px;
+
+  color: var(--register-text-muted);
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   FORM CARD
+   ========================================================= */
+
+.register-form-card {
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 38px;
+
+  border:
+    1px solid rgba(147, 197, 253, 0.45);
+
+  border-radius: 28px;
+
+  background:
+    rgba(255, 255, 255, 0.96);
+
+  box-shadow:
+    var(--register-shadow-lg);
+}
+
+
+.register-form-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 5px;
+
+  background:
+    linear-gradient(90deg,
+      #1d4ed8,
+      #2563eb,
+      #60a5fa);
+}
+
+
+.register-form-card::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 170px;
+  height: 170px;
+
+  top: -100px;
+  right: -90px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle,
+      rgba(96, 165, 250, 0.17),
+      transparent 68%);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   FORM HEADER
+   ========================================================= */
+
+.register-form-header {
+
+  position: relative;
+
+  z-index: 2;
+
+  margin-bottom: 28px;
+}
+
+
+.register-form-label {
+
+  display: inline-block;
+
+  margin-bottom: 10px;
+
+  color: var(--register-primary);
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.6px;
+
+  text-transform: uppercase;
+}
+
+
+.register-form-header h3 {
+
+  margin: 0 0 8px;
+
+  color: var(--register-text);
+
+  font-size: 31px;
+
+  font-weight: 800;
+}
+
+
+.register-form-header p {
+
+  margin: 0;
+
+  color: var(--register-text-muted);
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.register-form-card form {
+
+  position: relative;
+
+  z-index: 2;
+}
+
+
+.register-form-card label {
+
+  display: block;
+
+  margin: 0 0 8px;
+
+  color: #1e293b;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   NORMAL INPUT
+   ========================================================= */
+
+.register-input {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  min-height: 52px;
+
+  border:
+    1px solid #dbe4f0;
+
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.register-input:focus-within {
+
+  border-color:
+    var(--register-primary);
+
+  box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.10);
+}
+
+
+.register-input>i {
+
+  flex: 0 0 44px;
+
+  width: 44px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+
+.register-input:focus-within>i {
+
+  color: var(--register-primary);
+}
+
+
+.register-input input {
+
+  width: 100%;
+
+  height: 50px;
+
+  padding: 0 15px 0 0;
+
+  border: 0;
+
+  outline: 0;
+
+  background: transparent;
+
+  color: var(--register-text);
+
+  font-family: inherit;
+
+  font-size: 14px;
+}
+
+
+.register-input input::placeholder {
+
+  color: #94a3b8;
+}
+
+
+/* =========================================================
+   TEXTAREA
+   ========================================================= */
+
+.textarea-input {
+
+  align-items: flex-start;
+
+  min-height: 110px;
+}
+
+
+.textarea-input>i {
+
+  padding-top: 18px;
+}
+
+
+.textarea-input textarea {
+
+  width: 100%;
+
+  min-height: 104px;
+
+  padding:
+    15px 15px 15px 0;
+
+  border: 0;
+
+  outline: 0;
+
+  resize: vertical;
+
+  background: transparent;
+
+  color: var(--register-text);
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  line-height: 1.65;
+}
+
+
+.textarea-input textarea::placeholder {
+
+  color: #94a3b8;
+}
+
+
+/* =========================================================
+   INPUT VALID
+   ========================================================= */
+
+.register-input.valid {
+
+  border-color:
+    #93c5fd;
+}
+
+
+.register-input.valid>i {
+
+  color:
+    var(--register-primary);
+}
+
+
+/* =========================================================
+   INPUT INVALID
+   ========================================================= */
+
+.register-input.invalid {
+
+  border-color:
+    var(--register-danger);
+
+  background:
+    #fffafa;
+}
+
+
+.register-input.invalid>i {
+
+  color:
+    var(--register-danger);
+}
+
+
+/* =========================================================
+   NEW SELECT DROPDOWN
+   ========================================================= */
+
+.register-select {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  min-height: 52px;
+
+  border:
+    1px solid #dbe4f0;
+
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.register-select:hover {
+
+  border-color:
+    #bfdbfe;
+}
+
+
+.register-select:focus-within {
+
+  border-color:
+    var(--register-primary);
+
+  box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.10);
+}
+
+
+.register-select>i:first-child {
+
+  flex: 0 0 44px;
+
+  width: 44px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  pointer-events: none;
+}
+
+
+.register-select:focus-within>i:first-child {
+
+  color:
+    var(--register-primary);
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.register-select select {
+
+  width: 100%;
+
+  height: 50px;
+
+  min-width: 0;
+
+  padding:
+    0 38px 0 0;
+
+  border: 0;
+
+  outline: 0;
+
+  appearance: none;
+
+  -webkit-appearance: none;
+
+  background: transparent;
+
+  color: var(--register-text);
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+
+.register-select select:invalid {
+
+  color:
+    #94a3b8;
+}
+
+
+.register-select select:disabled {
+
+  color:
+    #94a3b8;
+
+  cursor:
+    not-allowed;
+}
+
+
+/* =========================================================
+   SELECT ARROW
+   ========================================================= */
+
+.register-select .select-arrow {
+
+  position: absolute;
+
+  right: 15px;
+
+  top: 50%;
+
+  width: auto;
+
+  margin: 0;
+
+  transform:
+    translateY(-50%);
+
+  color:
+    #64748b;
+
+  font-size:
+    11px;
+
+  pointer-events:
+    none;
+
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+
+.register-select:focus-within .select-arrow {
+
+  color:
+    var(--register-primary);
+
+  transform:
+    translateY(-50%) rotate(180deg);
+}
+
+
+/* =========================================================
+   DISABLED SELECT
+   ========================================================= */
+
+.register-select.disabled {
+
+  background:
+    #f8fafc;
+
+  border-color:
+    #e2e8f0;
+}
+
+
+.register-select.disabled>i:first-child {
+
+  color:
+    #94a3b8;
+}
+
+
+/* =========================================================
+   SELECT VALID
+   ========================================================= */
+
+.register-select.valid {
+
+  border-color:
+    #93c5fd;
+}
+
+
+.register-select.valid>i:first-child {
+
+  color:
+    var(--register-primary);
+}
+
+
+/* =========================================================
+   SELECT INVALID
+   ========================================================= */
+
+.register-select.invalid {
+
+  border-color:
+    var(--register-danger);
+
+  background:
+    #fffafa;
+}
+
+
+.register-select.invalid>i:first-child {
+
+  color:
+    var(--register-danger);
+}
+
+
+/* =========================================================
+   SELECTED PROGRAM
+   ========================================================= */
+
+.selected-program {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding:
+    13px 15px;
+
+  border:
+    1px solid #93c5fd;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(110deg,
+      #eff6ff,
+      #ffffff);
+
+  box-shadow:
+    0 10px 24px rgba(37, 99, 235, 0.08);
+
+  animation:
+    selectedProgramIn 0.3s ease both;
+}
+
+
+.selected-program::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  bottom: 0;
+
+  width: 4px;
+
+  border-radius:
+    14px 0 0 14px;
+
+  background:
+    linear-gradient(180deg,
+      #1d4ed8,
+      #60a5fa);
+}
+
+
+.selected-program-icon {
+
+  flex: 0 0 38px;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background:
+    linear-gradient(135deg,
+      #1d4ed8,
+      #2563eb);
+
+  color: #ffffff;
+
+  font-size: 14px;
+}
+
+
+.selected-program-content {
+
+  min-width: 0;
+}
+
+
+.selected-program-content span {
+
+  display: block;
+
+  margin-bottom: 2px;
+
+  color:
+    #64748b;
+
+  font-size:
+    8px;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    1.3px;
+
+  text-transform:
+    uppercase;
+}
+
+
+.selected-program-content strong {
+
+  display: block;
+
+  color:
+    #1d4ed8;
+
+  font-size:
+    12px;
+
+  font-weight:
+    800;
+
+  line-height:
+    1.4;
+}
+
+
+.selected-program-content small {
+
+  display: block;
+
+  margin-top:
+    2px;
+
+  color:
+    #475569;
+
+  font-size:
+    11px;
+
+  line-height:
+    1.4;
+}
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.validation-message {
+
+  margin-top:
+    6px;
+
+  min-height:
+    17px;
+
+  color:
+    var(--register-danger);
+
+  font-size:
+    11.5px;
+
+  line-height:
+    1.5;
+}
+
+
+.validation-message span {
+
+  display:
+    inline-flex;
+
+  align-items:
+    flex-start;
+
+  gap:
+    5px;
+}
+
+
+.validation-message i {
+
+  margin-top:
+    2px;
+
+  font-size:
+    10px;
+}
+
+
+/* =========================================================
+   MESSAGE COUNTER
+   ========================================================= */
+
+.message-counter {
+
+  display:
+    flex;
+
+  justify-content:
+    flex-end;
+
+  margin-top:
+    5px;
+
+  color:
+    #94a3b8;
+
+  font-size:
+    10.5px;
+
+  font-weight:
+    600;
+}
+
+
+/* =========================================================
+   FORM ALERT
+   ========================================================= */
+
+.form-alert {
+
+  display:
+    flex;
+
+  align-items:
+    flex-start;
+
+  gap:
+    10px;
+
+  padding:
+    13px 14px;
+
+  border-radius:
+    12px;
+
+  font-size:
+    12.5px;
+
+  line-height:
+    1.6;
+}
+
+
+.error-alert {
+
+  border:
+    1px solid var(--register-danger-border);
+
+  background:
+    var(--register-danger-bg);
+
+  color:
+    #b91c1c;
+}
+
+
+.success-alert {
+
+  border:
+    1px solid var(--register-success-border);
+
+  background:
+    var(--register-success-bg);
+
+  color:
+    var(--register-success);
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+   ========================================================= */
+
+.register-submit-btn {
+
+  position: relative;
+
+  width: 100%;
+
+  min-height:
+    56px;
+
+  margin-top:
+    8px;
+
+  border:
+    0;
+
+  border-radius:
+    14px;
+
+  background:
+    linear-gradient(135deg,
+      #1d4ed8,
+      #2563eb,
+      #3b82f6);
+
+  color:
+    #ffffff;
+
+  font-family:
+    inherit;
+
+  font-size:
+    14px;
+
+  font-weight:
+    800;
+
+  cursor:
+    pointer;
+
+  box-shadow:
+    0 13px 28px rgba(37, 99, 235, 0.24);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.register-submit-btn:hover:not(:disabled) {
+
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 18px 36px rgba(37, 99, 235, 0.30);
+}
+
+
+.register-submit-btn:disabled {
+
+  opacity:
+    0.72;
+
+  cursor:
+    not-allowed;
+}
+
+
+.register-submit-btn span {
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    9px;
+}
+
+
+/* =========================================================
+   LOADING OVERLAY
+   ========================================================= */
+
+.register-loading-overlay {
+
+  position:
+    fixed;
+
+  inset:
+    0;
+
+  z-index:
+    99999;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  padding:
+    24px;
+
+  background:
+    rgba(8, 25, 55, 0.70);
+
+  backdrop-filter:
+    blur(9px);
+
+  animation:
+    registerOverlayIn 0.25s ease both;
+}
+
+
+.register-loading-popup {
+
+  position:
+    relative;
+
+  width:
+    min(430px, 100%);
+
+  padding:
+    38px 32px 30px;
+
+  border:
+    1px solid rgba(147, 197, 253, 0.60);
+
+  border-radius:
+    24px;
+
+  background:
+    rgba(255, 255, 255, 0.98);
+
+  text-align:
+    center;
+
+  box-shadow:
+    0 35px 100px rgba(15, 23, 42, 0.28);
+
+  animation:
+    registerPopupIn 0.35s ease both;
+}
+
+
+/* =========================================================
+   LOADING ICON
+   ========================================================= */
+
+.register-loading-icon-wrapper {
+
+  position:
+    relative;
+
+  width:
+    86px;
+
+  height:
+    86px;
+
+  margin:
+    0 auto 23px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+}
+
+
+.register-loading-spinner {
+
+  position:
+    absolute;
+
+  inset:
+    0;
+
+  border:
+    4px solid #dbeafe;
+
+  border-top-color:
+    var(--register-primary);
+
+  border-right-color:
+    #60a5fa;
+
+  border-radius:
+    50%;
+
+  animation:
+    registerSpin 1s linear infinite;
+}
+
+
+.register-loading-icon {
+
+  width:
+    56px;
+
+  height:
+    56px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  border-radius:
+    18px;
+
+  background:
+    linear-gradient(135deg,
+      #1d4ed8,
+      #2563eb);
+
+  color:
+    #ffffff;
+
+  font-size:
+    19px;
+}
+
+
+.register-loading-popup h3 {
+
+  margin:
+    0 0 8px;
+
+  color:
+    var(--register-text);
+
+  font-size:
+    26px;
+
+  font-weight:
+    800;
+}
+
+
+.register-loading-popup p {
+
+  margin:
+    0;
+
+  color:
+    var(--register-text-muted);
+
+  font-size:
+    14px;
+
+  line-height:
+    1.65;
+}
+
+
+.loading-note {
+
+  display:
+    block;
+
+  margin-top:
+    12px;
+
+  color:
+    #94a3b8;
+
+  font-size:
+    11.5px;
+}
+
+
+.loading-progress {
+
+  position:
+    relative;
+
+  overflow:
+    hidden;
+
+  width:
+    100%;
+
+  height:
+    5px;
+
+  margin-top:
+    22px;
+
+  border-radius:
+    999px;
+
+  background:
+    #dbeafe;
+}
+
+
+.loading-progress span {
+
+  display:
+    block;
+
+  width:
+    40%;
+
+  height:
+    100%;
+
+  border-radius:
+    inherit;
+
+  background:
+    linear-gradient(90deg,
+      #1d4ed8,
+      #2563eb,
+      #60a5fa);
+
+  animation:
+    registerLoadingProgress 1.5s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes selectedProgramIn {
+
+  from {
+
+    opacity:
+      0;
+
+    transform:
+      translateY(-6px);
+  }
+
+  to {
+
+    opacity:
+      1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+
+@keyframes registerOverlayIn {
+
+  from {
+
+    opacity:
+      0;
+  }
+
+  to {
+
+    opacity:
+      1;
+  }
+}
+
+
+@keyframes registerPopupIn {
+
+  from {
+
+    opacity:
+      0;
+
+    transform:
+      translateY(20px) scale(0.96);
+  }
+
+  to {
+
+    opacity:
+      1;
+
+    transform:
+      translateY(0) scale(1);
+  }
+}
+
+
+@keyframes registerSpin {
+
+  to {
+
+    transform:
+      rotate(360deg);
+  }
+}
+
+
+@keyframes registerLoadingProgress {
+
+  0% {
+
+    transform:
+      translateX(-120%);
+  }
+
+  50% {
+
+    transform:
+      translateX(120%);
+  }
+
+  100% {
+
+    transform:
+      translateX(280%);
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+
+  .register-modern {
+
+    padding:
+      75px 0;
+  }
+
+
+  .register-content {
+
+    padding-right:
+      0;
+  }
+
+
+  .register-heading {
+
+    font-size:
+      46px;
+  }
+
+
+  .register-form-card {
+
+    margin-top:
+      10px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+
+  .register-modern {
+
+    padding:
+      60px 0;
+  }
+
+
+  .register-heading {
+
+    font-size:
+      38px;
+
+    letter-spacing:
+      -1px;
+  }
+
+
+  .register-desc {
+
+    font-size:
+      15px;
+  }
+
+
+  .register-point {
+
+    gap:
+      12px;
+  }
+
+
+  .point-icon {
+
+    flex:
+      0 0 43px;
+
+    width:
+      43px;
+
+    height:
+      43px;
+  }
+
+
+  .register-form-card {
+
+    padding:
+      27px 20px;
+
+    border-radius:
+      22px;
+  }
+
+
+  .register-form-header h3 {
+
+    font-size:
+      27px;
+  }
+
+
+  .register-input,
+  .register-select {
+
+    min-height:
+      50px;
+  }
+
+
+  .register-input input,
+  .register-select select {
+
+    height:
+      48px;
+
+    font-size:
+      13px;
+  }
+
+
+  .selected-program-content strong {
+
+    font-size:
+      11.5px;
+  }
+
+
+  .register-submit-btn {
+
+    min-height:
+      54px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 575.98px) {
+
+  .register-modern {
+
+    padding:
+      50px 0;
+  }
+
+
+  .register-heading {
+
+    font-size:
+      33px;
+  }
+
+
+  .register-form-card {
+
+    padding:
+      24px 16px;
+
+    border-radius:
+      19px;
+  }
+
+
+  .register-form-header h3 {
+
+    font-size:
+      25px;
+  }
+
+
+  .register-form-card label {
+
+    font-size:
+      12px;
+  }
+
+
+  .register-input>i,
+  .register-select>i:first-child {
+
+    flex:
+      0 0 40px;
+
+    width:
+      40px;
+  }
+
+
+  .register-input input,
+  .register-select select {
+
+    font-size:
+      12.5px;
+  }
+
+
+  .register-select .select-arrow {
+
+    right:
+      12px;
+  }
+
+
+  .selected-program {
+
+    padding:
+      10px;
+  }
+
+
+  .selected-program-icon {
+
+    flex:
+      0 0 31px;
+
+    width:
+      31px;
+
+    height:
+      31px;
+  }
+
+
+  .selected-program-content strong {
+
+    font-size:
+      10.5px;
+  }
+
+
+  .selected-program-content small {
+
+    font-size:
+      10px;
+  }
+
+
+  .register-submit-btn {
+
+    min-height:
+      52px;
+
+    font-size:
+      13px;
+  }
+
+
+  .register-loading-overlay {
+
+    padding:
+      16px;
+  }
+
+
+  .register-loading-popup {
+
+    padding:
+      30px 18px 25px;
+
+    border-radius:
+      20px;
+  }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation:
+      none !important;
+
+    transition:
+      none !important;
+  }
+
+}
+
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+
+  .register-modern {
+
+    padding:
+      30px 0;
+
+    background:
+      #ffffff;
+  }
+
+
+  .register-loading-overlay {
+
+    display:
+      none !important;
+  }
+
+
+  .register-form-card {
+
+    box-shadow:
+      none;
+  }
+
+}

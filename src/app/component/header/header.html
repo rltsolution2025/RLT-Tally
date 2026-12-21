@@ -1,0 +1,198 @@
+<!-- Welcome Top Bar -->
+<nav class="navbar welcome-navbar">
+  <div class="container-fluid welcome-wrapper">
+    <!-- Left: Gradient Style News Ticker -->
+    <div class="professional-ticker">
+      <div class="ticker-track gradient-text">
+        <!-- Original -->
+        <span>Welcome to RLT Edzaro – Certified Tally Training for Future Accountants</span>
+        <span>Enroll Now for Expert Tally Training and Career Success.</span>
+        <span>
+          For Your Assistance:
+          <a href="tel:+919600681581">+91 96006 81581</a> /
+          <a href="tel:+918925500513">+91 89255 00513</a> |
+          <a href="mailto:contact@rltedzaro.com">contact@rltedzaro.com</a>
+        </span>
+
+        <!-- Duplicate (required for mobile) -->
+        <span>Welcome to RLT Edzaro – Certified Tally Training for Future Accountants</span>
+        <span>Enroll Now for Expert Tally Training and Career Success.</span>
+        <span>
+          For Your Assistance:
+          <a href="tel:+919600681581">+91 96006 81581</a> /
+          <a href="tel:+918925500513">+91 89255 00513</a> |
+          <a href="mailto:contact@rltedzaro.com">contact@rltedzaro.com</a>
+        </span>
+      </div>
+    </div>
+    <div class="register-link">
+      <a class="nav-link-2" routerLink="/register" routerLinkActive="active">Register Now <i
+          class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </div>
+
+    <!-- Right: Social Icons -->
+    <div class="welcome-social">
+      <a href="https://www.facebook.com/profile.php?id=61587292501752" target="_blank"><i
+          class="fa-brands fa-facebook"></i></a>
+      <a href="https://www.instagram.com/tallyrltedzaro/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/company/rlt-edzaro-tally-academy" target="_blank"><i
+          class="fa-brands fa-linkedin"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- Secondary Navbar -->
+<nav class="navbar navbar-expand-lg main-navbar">
+  <div class="container-fluid">
+    <!-- Logo (Left) -->
+    <a routerLink="/" class="navbar-brand logo-link">
+      <img src="Logo/RLT-Logo-Final.png" alt="RLT Edzaro Logo" class="logo-1" />
+    </a>
+
+    <!-- Menu (Right) -->
+    <div class="collapse navbar-collapse justify-content" id="mainNavbar">
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active">About Us</a>
+        </li>
+
+
+
+        
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            IT Courses
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item" routerLink="/python-full-stack-developer-course" routerLinkActive="active">Python
+                Full Stack Development Program</a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/java-full-stack-developer-course" routerLinkActive="active">Java
+                Full Stack Development Program</a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" routerLink="/dotnet-full-stack-developer-course" routerLinkActive="active">.Net
+                Full Stack Development Program</a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" routerLink="/cloud-computing-course" routerLinkActive="active">Cloud Computing
+                and Database Management Program</a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" routerLink="/data-science-with-ai-course" routerLinkActive="active">Data Science
+                with Artificial Intelligence Program</a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" routerLink="/artificial-intelligence-machine-learning-course"
+                routerLinkActive="active">Artificial Intelligence & Machine Learning Program</a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" routerLink="/digital-marketing-course" routerLinkActive="active">Digital
+                Marketing & Business Development Program</a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" routerLink="/ui-ux-design-course" routerLinkActive="active">UI & UX Design
+                Program</a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" routerLink="/ccna-networking-course" routerLinkActive="active">CCNA, Networking &
+                Server Management Program</a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" routerLink="/power-bi-tableau-course" routerLinkActive="active">Power BI &
+                Tableau Program</a>
+            </li>
+          </ul>
+        </li> 
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Tally Courses
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-submenu">
+              <a class="dropdown-item dropdown-toggle">Popular Courses</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" routerLink="/tally-essential" routerLinkActive="active">Tally Essential
+                    comprehensive</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" routerLink="/tally-professional" routerLinkActive="active">Tally
+                    Professional</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" routerLink="/tally-prime" routerLinkActive="active">GST Using TallyPrime</a>
+                </li>
+              </ul>
+            </li>
+            <li class="dropdown-submenu">
+              <a class="dropdown-item dropdown-toggle">Add-On Courses</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" routerLink="/gst-simulation" routerLinkActive="active">GST Simulation</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" routerLink="/office-automation" routerLinkActive="active">Office
+                    Automation</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" routerLink="/payroll-and-income-tax" routerLinkActive="active">Payroll &
+                    Income Tax</a>
+                </li>
+              </ul>
+            </li>
+            <li class="dropdown-submenu">
+              <a class="dropdown-item dropdown-toggle">Premium Courses</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" routerLink="/master-accountant" routerLinkActive="active">Master Accountant
+                    Using Tally</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" routerLink="/tdl-essential" routerLinkActive="active">TDL Essential</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" routerLink="/complete-guide-to-inventory-management"
+                    routerLinkActive="active">Complete Guide to Inventory Management</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Other Links -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/career" routerLinkActive="active">Career</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/platform" routerLinkActive="active">Platform</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/blogs" routerLinkActive="active">Our Blogs</a>
+        </li>
+      </ul>
+    </div>
+    <app-mobile-header></app-mobile-header>
+  </div>
+</nav>

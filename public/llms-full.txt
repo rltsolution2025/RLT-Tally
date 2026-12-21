@@ -1,0 +1,212 @@
+# RLT Edzaro: Full Website Route and Content Index
+
+> Website: https://rltedzaro.com/
+> This reference catalogue was generated from the Angular route configuration supplied for RLT Edzaro.
+> Unique route entries included: 144.
+
+## How to use this file
+- Each link uses the route slug exactly as it appears in the supplied Angular routing configuration.
+- The descriptive page names are editorial labels derived from the route names and route comments; the destination page is the authority for its actual content.
+- URLs use the site's HTTPS domain and a trailing slash.
+- Duplicate route declarations in the supplied configuration are listed only once here.
+
+## Main website pages
+
+- [About RLT Edzaro](https://rltedzaro.com/about/)
+- [Contact RLT Edzaro](https://rltedzaro.com/contact/)
+- [Careers](https://rltedzaro.com/career/)
+- [Hire for Us](https://rltedzaro.com/hire-for-us/)
+- [Platform](https://rltedzaro.com/platform/)
+- [Register](https://rltedzaro.com/register/)
+- [Enroll](https://rltedzaro.com/enroll/)
+- [Privacy Policy](https://rltedzaro.com/privacy-policy/)
+- [Blog Index](https://rltedzaro.com/blogs/)
+- [Google Reviews](https://rltedzaro.com/google-review/)
+- [All Courses](https://rltedzaro.com/courses/)
+
+## Tally and accounting training pages
+
+- [Tally Essential Course](https://rltedzaro.com/tally-essential/)
+- [TallyPrime Course](https://rltedzaro.com/tally-prime/)
+- [Tally Professional Course](https://rltedzaro.com/tally-professional/)
+- [GST Simulation Course](https://rltedzaro.com/gst-simulation/)
+- [Master Accountant Course](https://rltedzaro.com/master-accountant/)
+- [Office Automation Course](https://rltedzaro.com/office-automation/)
+- [Payroll and Income Tax Course](https://rltedzaro.com/payroll-and-income-tax/)
+- [TDL Essential Course](https://rltedzaro.com/tdl-essential/)
+- [Complete Guide to Inventory Management](https://rltedzaro.com/complete-guide-to-inventory-management/)
+
+## Tally training locations
+
+- [Tally Training Institute in Kodambakkam](https://rltedzaro.com/tally-training-institute-in-kodambakkam/)
+- [Tally Training Institute in Maraimalai Nagar](https://rltedzaro.com/tally-training-institute-in-maraimalai-nagar/)
+- [Tally Training Institute in Chennai](https://rltedzaro.com/tally-training-institute-in-chennai/)
+- [Tally Training Institute in Mambalam](https://rltedzaro.com/tally-training-institute-in-mambalam/)
+- [Tally Training Institute in Saidapet](https://rltedzaro.com/tally-training-institute-in-saidapet/)
+- [Tally Training Institute in Vadapalani](https://rltedzaro.com/tally-training-institute-in-vadapalani/)
+- [Tally Training Institute in KK Nagar](https://rltedzaro.com/tally-training-institute-in-kk-nagar/)
+- [Tally Training Institute in Ashok Nagar](https://rltedzaro.com/tally-training-institute-in-ashok-nagar/)
+- [Tally Training Institute in Nungambakkam](https://rltedzaro.com/tally-training-institute-in-nungambakkam/)
+- [Tally Training Institute in T. Nagar](https://rltedzaro.com/tally-training-institute-in-t-nagar/)
+- [Tally Course in Chengalpattu](https://rltedzaro.com/tally-course-in-chengalpattu/)
+- [Tally Course in Tambaram](https://rltedzaro.com/tally-course-in-tambaram/)
+- [Tally Course in Madurai](https://rltedzaro.com/tally-course-in-madurai/)
+- [Tally Course in Trichy](https://rltedzaro.com/tally-course-in-trichy/)
+- [Tally Course in Thiruvallur](https://rltedzaro.com/tally-course-in-thiruvallur/)
+- [Tally Course in Kanchipuram](https://rltedzaro.com/tally-course-in-kanchipuran/)
+- [Tally Course in Coimbatore](https://rltedzaro.com/tally-course-in-coimbatore/)
+- [Tally Course in Cuddalore](https://rltedzaro.com/tally-course-in-cuddalore/)
+- [Tally Course in Erode](https://rltedzaro.com/tally-course-in-erode/)
+- [Tally Course in Namakkal](https://rltedzaro.com/tally-course-in-namakkal/)
+- [Tally Course in Puducherry](https://rltedzaro.com/tally-course-in-puducherry/)
+- [Tally Course in Salem](https://rltedzaro.com/tally-course-in-salem/)
+- [Tally Course in Vellore](https://rltedzaro.com/tally-course-in-vellore/)
+
+## IT and professional technology courses
+
+- [Artificial Intelligence and Machine Learning Course](https://rltedzaro.com/artificial-intelligence-machine-learning-course/)
+- [Cloud Computing Course](https://rltedzaro.com/cloud-computing-course/)
+- [Data Science with AI Course](https://rltedzaro.com/data-science-with-ai-course/)
+- [Digital Marketing Course](https://rltedzaro.com/digital-marketing-course/)
+- [Java Full Stack Developer Course](https://rltedzaro.com/java-full-stack-developer-course/)
+- [.NET Full Stack Developer Course](https://rltedzaro.com/dotnet-full-stack-developer-course/)
+- [Python Full Stack Developer Course](https://rltedzaro.com/python-full-stack-developer-course/)
+- [UI/UX Design Course](https://rltedzaro.com/ui-ux-design-course/)
+- [CCNA Networking Course](https://rltedzaro.com/ccna-networking-course/)
+- [Power BI and Tableau Course](https://rltedzaro.com/power-bi-tableau-course/)
+- [Robotics Course](https://rltedzaro.com/robitics-course/)
+- [Internet of Things (IoT) Course](https://rltedzaro.com/internet-of-things-course/)
+- [Generative AI Course](https://rltedzaro.com/generative-ai-course/)
+- [Drone Technology Course](https://rltedzaro.com/drone-technology-course/)
+
+## Tally learning, course guidance, and career articles
+
+- [TallyPrime Vs Excel For Accounting](https://rltedzaro.com/tallyprime-vs-excel-for-accounting/)
+- [Tally Accountant Salary In India](https://rltedzaro.com/tally-accountant-salary-in-india/)
+- [Jobs After Learning Tally](https://rltedzaro.com/jobs-after-learning-tally/)
+- [Tally Course After 12Th](https://rltedzaro.com/tally-course-after-12th/)
+- [Tally Course Fees Duration Syllabus Career](https://rltedzaro.com/tally-course-fees-duration-syllabus-career/)
+- [Learn Tally Without Accounting Knowledge](https://rltedzaro.com/learn-tally-without-accounting-knowledge/)
+- [How Long Does It Take To Learn TallyPrime](https://rltedzaro.com/how-long-does-it-take-to-learn-tallyprime/)
+- [Is TallyPrime Easy To Learn For Beginners](https://rltedzaro.com/is-tallyprime-easy-to-learn-for-beginners/)
+- [Tally With GST Training What Will You Learn](https://rltedzaro.com/tally-with-gst-training-what-will-you-learn/)
+
+## Company setup, masters, and TallyPrime navigation
+
+- [How To Create Company In TallyPrime](https://rltedzaro.com/how-to-create-company-in-tallyprime/)
+- [How To Create Ledgers In TallyPrime](https://rltedzaro.com/how-to-create-ledgers-in-tallyprime/)
+- [How To Create Masters In TallyPrime](https://rltedzaro.com/how-to-create-masters-in-tallyprime/)
+- [How To Use Go To Search In TallyPrime](https://rltedzaro.com/how-to-use-go-to-search-in-tallyprime/)
+- [How To Delete A Company In TallyPrime](https://rltedzaro.com/how-to-delete-a-company-in-tallyprime/)
+- [How To Delete Unused Ledger In TallyPrime](https://rltedzaro.com/how-to-delete-unused-ledger-in-tallyprime/)
+
+## Vouchers, invoices, shortcuts, and accounting entries
+
+- [TallyPrime Accounting Entries Beginners Should Practice](https://rltedzaro.com/tallyprime-accounting-entries-beginners-should-practice/)
+- [TallyPrime Voucher Types Explained With Examples](https://rltedzaro.com/tallyprime-voucher-types-explained-with-examples/)
+- [How To Create Proforma Invoice In TallyPrime](https://rltedzaro.com/how-to-create-proforma-invoice-in-tallyprime/)
+- [How To Make Credit Note In TallyPrime](https://rltedzaro.com/how-to-make-credit-note-in-tallyprime/)
+- [TallyPrime Shortcut Keys](https://rltedzaro.com/tallyprime-shortcut-keys/)
+- [TallyPrime Sales Purchase Shortcut Keys](https://rltedzaro.com/tallyprime-sales-purchase-shortcut-keys/)
+
+## Reports and financial analysis
+
+- [TallyPrime Tips To Reduce Manual Accounting Work](https://rltedzaro.com/tallyprime-tips-to-reduce-manual-accounting-work/)
+- [How To Customize Reports In TallyPrime](https://rltedzaro.com/how-to-customize-reports-in-tallyprime/)
+- [How To Use Filters In TallyPrime Reports](https://rltedzaro.com/how-to-use-filters-in-tallyprime-reports/)
+- [How To Export TallyPrime Reports To Excel And PDF](https://rltedzaro.com/how-to-export-tallyprime-reports-to-excel-and-pdf/)
+- [Generate Trial Balance In TallyPrime](https://rltedzaro.com/generate-trial-balance-in-tallyprime/)
+- [How To Read Profit And Loss Statement In TallyPrime](https://rltedzaro.com/how-to-read-profit-and-loss-statement-in-tallyprime/)
+- [How To View Balance Sheet In TallyPrime](https://rltedzaro.com/how-to-view-balance-sheet-in-tallyprime/)
+- [How To Check Cash Flow In TallyPrime](https://rltedzaro.com/how-to-check-cash-flow-in-tallyprime/)
+- [How To Check Day Book In TallyPrime](https://rltedzaro.com/how-to-check-day-book-in-tallyprime/)
+- [How To View Ledger Reports In TallyPrime](https://rltedzaro.com/how-to-view-ledger-reports-in-tallyprime/)
+- [Track Expenses Using Cost Centres In TallyPrime](https://rltedzaro.com/track-expenses-using-cost-centres-in-tallyprime/)
+- [Ratio Analysis In TallyPrime Business Reporting](https://rltedzaro.com/ratio-analysis-in-tallyprime-business-reporting/)
+- [Track Receivables And Payables In TallyPrime](https://rltedzaro.com/track-receivables-and-payables-in-tallyprime/)
+
+## Inventory management
+
+- [Create Stock Items In TallyPrime](https://rltedzaro.com/create-stock-items-in-tallyprime/)
+- [How To Create Stock Groups And Categories In TallyPrime](https://rltedzaro.com/how-to-create-stock-groups-and-categories-in-tallyprime/)
+- [How To Manage Multiple Godowns In TallyPrime](https://rltedzaro.com/how-to-manage-multiple-godowns-in-tallyprime/)
+- [How To Track Stock Movement In TallyPrime](https://rltedzaro.com/how-to-track-stock-movement-in-tallyprime/)
+- [How To Check Stock Summary In TallyPrime](https://rltedzaro.com/how-to-check-stock-summary-in-tallyprime/)
+- [How To Manage Batch Wise Inventory In TallyPrime](https://rltedzaro.com/how-to-manage-batch-wise-inventory-in-tallyprime/)
+- [How To Set Reorder Levels In TallyPrime](https://rltedzaro.com/how-to-set-reorder-levels-in-tallyprime/)
+- [How To Track Stock Ageing In TallyPrime](https://rltedzaro.com/how-to-track-stock-ageing-in-tallyprime/)
+- [Stock Transfer Between Godowns In TallyPrime](https://rltedzaro.com/stock-transfer-between-godowns-in-tallyprime/)
+- [How To Calculate Stock Valuation In TallyPrime](https://rltedzaro.com/how-to-calculate-stock-valuation-in-tallyprime/)
+
+## Banking and reconciliation
+
+- [Bank Reconciliation In TallyPrime](https://rltedzaro.com/bank-reconciliation-in-tallyprime/)
+- [How To Import Bank Statements In TallyPrime](https://rltedzaro.com/how-to-import-bank-statements-in-tallyprime/)
+- [Bank Reconciliation TallyPrime Errors Solutions](https://rltedzaro.com/bank-reconciliation-tallyprime-errors-solutions/)
+- [How To Record Bank Transactions In TallyPrime](https://rltedzaro.com/how-to-record-bank-transactions-in-tallyprime/)
+- [How To Check Bank Book In TallyPrime](https://rltedzaro.com/how-to-check-bank-book-in-tallyprime/)
+- [Match Bank Transactions With TallyPrime Entries](https://rltedzaro.com/match-bank-transactions-with-tallyprime-entries/)
+- [TallyPrime Banking Features For Accountants](https://rltedzaro.com/tallyprime-banking-features-for-accountants/)
+- [Track Receivables And Payments Through Banking Reports](https://rltedzaro.com/track-receivables-and-payments-through-banking-reports/)
+- [How Connected Banking Works In TallyPrime](https://rltedzaro.com/how-connected-banking-works-in-tallyprime/)
+- [TallyPrime Bank Reconciliation Practical Example](https://rltedzaro.com/tallyprime-bank-reconciliation-practical-example/)
+
+## GST and taxation
+
+- [How To Enable GST In TallyPrime](https://rltedzaro.com/how-to-enable-gst-in-tallyprime/)
+- [Create GST Ledgers In TallyPrime](https://rltedzaro.com/create-gst-ledgers-in-tallyprime/)
+- [How To Record GST Sales Entries In TallyPrime](https://rltedzaro.com/how-to-record-gst-sales-entries-in-tallyprime/)
+- [How To Record GST Purchase Entries In TallyPrime](https://rltedzaro.com/how-to-record-gst-purchase-entries-in-tallyprime/)
+- [How To Check GST Reports In TallyPrime](https://rltedzaro.com/how-to-check-gst-reports-in-tallyprime/)
+- [How To Correct GST Errors In TallyPrime](https://rltedzaro.com/how-to-correct-gst-errors-in-tallyprime/)
+- [TallyPrime GST Invoice Format](https://rltedzaro.com/tallyprime-gst-invoice-format/)
+- [How To Record Reverse Charge Entries In TallyPrime](https://rltedzaro.com/how-to-record-reverse-charge-entries-in-tallyprime/)
+- [How To Handle Input Tax Credit In TallyPrime](https://rltedzaro.com/how-to-handle-input-tax-credit-in-tallyprime/)
+- [TallyPrime GST Practical Questions](https://rltedzaro.com/tallyprime-gst-practical-questions/)
+
+## Payroll and company data management
+
+- [TallyPrime Payroll Manage Employee Salaries](https://rltedzaro.com/tallyprime-payroll-manage-employee-salaries/)
+- [How To Create Employees And Pay Heads In TallyPrime](https://rltedzaro.com/how-to-create-employees-and-pay-heads-in-tallyprime/)
+- [Generate Payslips In TallyPrime](https://rltedzaro.com/generate-payslips-in-tallyprime/)
+- [Import Excel Data Into TallyPrime](https://rltedzaro.com/import-excel-data-into-tallyprime/)
+- [How To Backup And Restore Company Data In TallyPrime](https://rltedzaro.com/how-to-backup-and-restore-company-data-in-tallyprime/)
+- [How To Split Company Data In TallyPrime](https://rltedzaro.com/how-to-split-company-data-in-tallyprime/)
+- [How To Use TallyPrime Remote Access](https://rltedzaro.com/how-to-use-tallyprime-remote-access/)
+- [TallyPrime Edit Log How It Works](https://rltedzaro.com/tallyprime-edit-log-how-it-works/)
+- [TallyPrime Data Security Backup Access Control Edit Log](https://rltedzaro.com/tallyprime-data-security-backup-access-control-edit-log/)
+
+## Accounting skills and job preparation
+
+- [TallyPrime Practical Test Questions Accountant Jobs](https://rltedzaro.com/tallyprime-practical-test-questions-accountant-jobs/)
+- [TallyPrime Skills Employers Look For In Freshers](https://rltedzaro.com/tallyprime-skills-employers-look-for-in-freshers/)
+- [What Should A Fresher Know Before Applying For A Tally Accountant Job](https://rltedzaro.com/what-should-a-fresher-know-before-applying-for-a-tally-accountant-job/)
+- [Tally Accountant Interview Questions And Answers For Freshers](https://rltedzaro.com/tally-accountant-interview-questions-and-answers-for-freshers/)
+- [Accounting Skills To Learn Along With TallyPrime](https://rltedzaro.com/accounting-skills-to-learn-along-with-tallyprime/)
+- [Essential TallyPrime Skills For Accounting Careers](https://rltedzaro.com/essential-tallyprime-skills-for-accounting-careers/)
+- [What Does A Tally Accountant Do Daily](https://rltedzaro.com/what-does-a-tally-accountant-do-daily/)
+- [Tally Operator Vs Accountant](https://rltedzaro.com/tally-operator-vs-accountant/)
+- [Tally Accountant Vs Accounts Executive](https://rltedzaro.com/tally-accountant-vs-accounts-executive/)
+- [Tally Accountant Interview Preparation](https://rltedzaro.com/tally-accountant-interview-preparation/)
+
+## Landing pages, internships, and utility pages
+
+- [Tally Course Landing Page](https://rltedzaro.com/tally-landing-page/)
+- [Sample Page](https://rltedzaro.com/sample-page/)
+- [Sample Page 2](https://rltedzaro.com/sample-page-2/)
+- [Internship for College Students in Chennai](https://rltedzaro.com/internship-for-college-students-in-chennai/)
+
+## Route review notes
+
+- The supplied route configuration declares `how-to-create-masters-in-tallyprime` more than once. It is listed once in this index; consider keeping only one route declaration in the Angular router.
+- The supplied route configuration declares `how-to-create-proforma-invoice-in-tallyprime` more than once. It is listed once in this index; consider keeping only one route declaration in the Angular router.
+- The route slug `robitics-course` is preserved exactly as supplied, although its component is named `Robotics`. Do not change the public URL without adding an appropriate redirect.
+- The route slug `tally-course-in-kanchipuran` is preserved exactly as supplied, although its component name refers to Kanchipuram. Do not change the public URL without adding an appropriate redirect.
+- This file does not add guessed routes such as a sitemap, robots file, or pages that are not present in the supplied route configuration.
+
+## Content and freshness guidance
+
+- Confirm course fees, batches, schedules, duration, syllabus, eligibility, certification details, and enrolment conditions from the live page before repeating them.
+- Do not claim that course completion guarantees a job, salary, placement, or certification unless the specific page expressly states the applicable conditions.
+- For TallyPrime operational instructions, confirm menu names and feature availability against the TallyPrime version discussed by the article and the official TallyHelp documentation.
+- Use each page's own title, visible text, publication/update date, and structured data where available. Do not treat route names as a substitute for reading page content.

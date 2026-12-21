@@ -1,0 +1,984 @@
+<!-- =========================================================
+  RLT EDZARO | HOW TO CREATE GST LEDGERS IN TALLYPRIME
+  Angular component template
+========================================================= -->
+<div class="ledger-blog-page" id="top">
+    <!-- HERO -->
+    <section class="article-hero" aria-labelledby="article-title">
+        <div class="container">
+            <div class="article-hero-content">
+                <button type="button" class="back-to-blog" (click)="goToBlogs()">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    Back to Blog
+                </button>
+
+                <div class="article-category">
+                    <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+                    Tally &amp; Finance
+                </div>
+
+                <h1 id="article-title">How to Create <span>GST Ledgers</span> in TallyPrime</h1>
+                <p class="article-intro">
+                    Learn how to create CGST, SGST, UTGST, IGST and GST Cess ledgers in TallyPrime. Follow the setup
+                    steps,
+                    understand the correct ledger group and tax types, and practise with simple GST calculation
+                    examples.
+                </p>
+
+                <div class="article-meta" aria-label="Article information">
+                    <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 10–12 min read</span>
+                    <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Beginner guide</span>
+                    <span><i class="fa-solid fa-list-check" aria-hidden="true"></i> GST ledger setup</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLE BODY -->
+    <section class="article-section">
+        <div class="container article-layout">
+            <article class="article-content">
+                <!-- QUICK ANSWER -->
+                <section class="quick-answer" id="quick-answer">
+                    <div class="quick-answer-label"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick Answer
+                    </div>
+                    <h2>How do you create a GST ledger in TallyPrime?</h2>
+                    <p>
+                        Open the company in TallyPrime, press <strong>Alt+G</strong>, select <strong>Create
+                            Master</strong>, and choose
+                        <strong>Ledger</strong>. Enter the tax ledger name, select <strong>Duties &amp; Taxes</strong>
+                        under the Under field,
+                        set Type of Duty/Tax to <strong>GST</strong>, choose the correct tax type such as Central Tax,
+                        State Tax or
+                        Integrated Tax, review the remaining details and press <strong>Ctrl+A</strong> to save.
+                    </p>
+                    <div class="quick-answer-footer">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        Create only the tax ledgers your business requires. The correct tax treatment depends on the
+                        nature and place of supply and applicable GST rules.
+                    </div>
+                </section>
+
+                <!-- INTRODUCTION -->
+                <section class="article-block" id="introduction">
+                    <div class="section-number">01 / GETTING STARTED</div>
+                    <h2>How to Create GST Ledgers in TallyPrime</h2>
+                    <p>
+                        Creating GST ledgers in TallyPrime is an essential step in setting up accounting for businesses
+                        registered under
+                        Goods and Services Tax (GST) in India. These ledgers help record tax amounts on sales and
+                        purchases, organise
+                        GST transactions and maintain accurate accounting records.
+                    </p>
+                    <p>
+                        If you are learning TallyPrime for the first time or preparing to work as an accountant,
+                        understanding how to
+                        create CGST, SGST and IGST ledgers will help you record GST transactions more confidently.
+                    </p>
+                    <p>
+                        This guide explains how to create GST tax ledgers, configure the required settings, understand
+                        the difference
+                        between tax ledgers and sales or purchase ledgers, and practise using simple examples.
+                    </p>
+                    <div class="quote-box">
+                        <span class="quote-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                        <strong>GST tax ledgers record the tax amount. Sales and purchase ledgers record the value of
+                            the underlying transaction. Both have different accounting purposes.</strong>
+                    </div>
+                </section>
+
+                <!-- GST LEDGER BASICS -->
+                <section class="article-block" id="what-is-gst-ledger">
+                    <div class="section-number">02 / UNDERSTAND THE BASICS</div>
+                    <h2>What Is a GST Ledger in TallyPrime?</h2>
+                    <p>
+                        A GST ledger is an account used to record GST amounts associated with business transactions. In
+                        TallyPrime,
+                        GST tax ledgers are generally created under the <strong>Duties &amp; Taxes</strong> group. The
+                        ledger type and
+                        tax type determine whether the ledger represents Central Tax, State Tax or Integrated Tax.
+                    </p>
+                    <div class="concept-grid">
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-landmark"
+                                    aria-hidden="true"></i></span><strong>CGST Ledger</strong>
+                            <p>Records Central Goods and Services Tax on applicable transactions.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-building-columns"
+                                    aria-hidden="true"></i></span><strong>SGST Ledger</strong>
+                            <p>Records State Goods and Services Tax on applicable transactions.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-map-location-dot"
+                                    aria-hidden="true"></i></span><strong>UTGST Ledger</strong>
+                            <p>Used for Union Territory Tax where applicable instead of SGST.</p>
+                        </div>
+                        <div class="concept-card"><span class="concept-icon"><i class="fa-solid fa-globe"
+                                    aria-hidden="true"></i></span><strong>IGST Ledger</strong>
+                            <p>Records Integrated Goods and Services Tax on applicable inter-state supplies.</p>
+                        </div>
+                    </div>
+                    <div class="example-callout">
+                        <span class="callout-label">Other tax ledger</span>
+                        <p><strong>GST Cess</strong> may be used for specified goods or transactions where cess applies.
+                            The GST ledgers required depend on the business's transactions and applicable tax
+                            requirements.</p>
+                    </div>
+                </section>
+
+                <!-- IMPORTANCE -->
+                <section class="article-block" id="why-gst-ledgers">
+                    <div class="section-number">03 / WHY THEY MATTER</div>
+                    <h2>Why Are GST Ledgers Important in TallyPrime?</h2>
+                    <p>GST ledgers help businesses record tax amounts separately from the value of goods or services
+                        sold and purchased.</p>
+                    <div class="steps-list">
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Accurate GST accounting</strong>
+                                <p>Record tax amounts in the appropriate accounts.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Organised transactions</strong>
+                                <p>Separate Central, State and Integrated Tax amounts.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Simplified invoice entry</strong>
+                                <p>Use the appropriate tax ledgers when recording eligible sales and purchase
+                                    transactions.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Better reporting</strong>
+                                <p>Maintain accounting information needed for GST-related reports and return
+                                    preparation.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            <div><strong>Practical accounting experience</strong>
+                                <p>Understand how GST transactions are recorded in real business situations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TYPES -->
+                <section class="article-block" id="gst-ledger-types">
+                    <div class="section-number">04 / LEDGER TYPES</div>
+                    <h2>Types of GST Ledgers in TallyPrime</h2>
+                    <p>Before creating GST ledgers, understand when each type is generally used.</p>
+                    <div class="table-responsive">
+                        <table class="article-table">
+                            <thead>
+                                <tr>
+                                    <th>GST Ledger</th>
+                                    <th>General Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>CGST</strong></td>
+                                    <td>Central Tax on applicable intra-state supplies.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SGST</strong></td>
+                                    <td>State Tax on applicable intra-state supplies.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>UTGST</strong></td>
+                                    <td>Union Territory Tax where applicable instead of SGST.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>IGST</strong></td>
+                                    <td>Integrated Tax on applicable inter-state supplies.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GST Cess</strong></td>
+                                    <td>Cess on specified supplies where applicable.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="gst-ledger-pills">
+                        <span>CGST</span><span>SGST</span><span>UTGST</span><span>IGST</span><span>GST Cess</span>
+                    </div>
+                    <div class="warning-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <p>For a typical intra-state taxable sale, CGST and SGST generally apply together. For a typical
+                            inter-state taxable sale, IGST generally applies. The correct treatment depends on the
+                            nature of supply, place of supply, registration details and applicable GST rules.</p>
+                    </div>
+                </section>
+
+                <!-- PREREQUISITES -->
+                <section class="article-block" id="prerequisites">
+                    <div class="section-number">05 / BEFORE YOU START</div>
+                    <h2>Prerequisites Before Creating GST Ledgers</h2>
+                    <p>Before creating tax ledgers in TallyPrime, check that the following details are available:</p>
+                    <div class="practice-checklist">
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Your company has been created
+                            in TallyPrime.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> GST has been enabled in the
+                            company.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Company State and GST
+                            registration details are correct.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Required tax ledgers have
+                            been identified.</label>
+                        <label><i class="fa-solid fa-circle-check" aria-hidden="true"></i> You know whether each ledger
+                            is Central, State, Integrated Tax or Cess.</label>
+                    </div>
+                    <div class="step-tip"><i class="fa-solid fa-link" aria-hidden="true"></i><span>If GST has not yet
+                            been enabled, first read <a routerLink="/how-to-enable-gst-in-tallyprime">How to Enable GST
+                                in TallyPrime</a>. You can also refer to the official <a
+                                href="https://help.tallysolutions.com/setting-up-gst-in-tallyprime/" target="_blank"
+                                rel="noopener noreferrer">TallyHelp GST setup guide</a>.</span></div>
+                    <div class="warning-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <p>Enabling GST features in TallyPrime does not itself register a business under GST. GST
+                            registration is a separate legal process. Do not enter a fictitious GSTIN.</p>
+                    </div>
+                </section>
+
+                <!-- STEP OVERVIEW -->
+                <section class="article-block" id="creation-overview">
+                    <div class="section-number">06 / QUICK PROCESS</div>
+                    <h2>How to Create GST Ledgers in TallyPrime</h2>
+                    <p>Here is a quick overview of the GST tax ledger creation process.</p>
+                    <div class="steps-list">
+                        <div class="step-summary"><span>01</span>
+                            <div><strong>Open your company</strong>
+                                <p>Select the company for which you want to create GST ledgers.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>02</span>
+                            <div><strong>Open Ledger Creation</strong>
+                                <p>Use Alt+G, choose Create Master and then Ledger.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>03</span>
+                            <div><strong>Enter the ledger name</strong>
+                                <p>Use a clear name such as CGST, SGST or IGST.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>04</span>
+                            <div><strong>Select Duties &amp; Taxes</strong>
+                                <p>Choose the appropriate group in the Under field.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>05</span>
+                            <div><strong>Set GST and tax type</strong>
+                                <p>Choose GST under Type of Duty/Tax and select the relevant tax type.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>06</span>
+                            <div><strong>Review and save</strong>
+                                <p>Check the details and press Ctrl+A in the standard creation screen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DETAILED STEPS -->
+                <section class="article-block" id="step-by-step">
+                    <div class="section-number">07 / CREATE YOUR TAX LEDGER</div>
+                    <h2>Detailed Steps to Create a GST Ledger</h2>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-number">01</span>
+                            <div class="timeline-content"><span class="timeline-label">Step 1</span>
+                                <h3>Open Your Company</h3>
+                                <p>Start TallyPrime and select the company for which you want to create GST ledgers.
+                                    Verify that you are working with the correct company and its GST registration
+                                    details.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">02</span>
+                            <div class="timeline-content"><span class="timeline-label">Step 2</span>
+                                <h3>Open the Ledger Creation Screen</h3>
+                                <p>You can create a ledger using either of these navigation options:</p>
+                                <ul>
+                                    <li>Press <strong>Alt+G</strong> and select <strong>Create Master</strong>, then
+                                        choose <strong>Ledger</strong>.</li>
+                                    <li>Alternatively, go to Gateway of Tally and select <strong>Create &gt;
+                                            Ledger</strong>.</li>
+                                </ul>
+                                <p>The Ledger Creation screen will open. Menu labels can vary slightly by release.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">03</span>
+                            <div class="timeline-content"><span class="timeline-label">Step 3</span>
+                                <h3>Enter the Ledger Name</h3>
+                                <p>Enter a suitable name for your GST ledger. Examples include <strong>CGST</strong>,
+                                    <strong>SGST</strong>, <strong>UTGST</strong>, <strong>IGST</strong> and <strong>GST
+                                        Cess</strong>.
+                                </p>
+                                <p>Use clear and consistent names so the ledgers are easy to identify while recording
+                                    transactions.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">04</span>
+                            <div class="timeline-content"><span class="timeline-label">Step 4</span>
+                                <h3>Select the Under Group</h3>
+                                <p>In the <strong>Under</strong> field, select <strong>Duties &amp; Taxes</strong>. This
+                                    is the appropriate group for GST tax ledgers in TallyPrime.</p>
+                                <div class="step-tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Do
+                                        not create CGST, SGST or IGST tax ledgers under Sales Accounts, Purchase
+                                        Accounts or Indirect Expenses.</span></div>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">05</span>
+                            <div class="timeline-content"><span class="timeline-label">Step 5</span>
+                                <h3>Set the Type of Duty/Tax</h3>
+                                <p>In the GST tax ledger configuration, set <strong>Type of Duty/Tax</strong> to
+                                    <strong>GST</strong>. This identifies the ledger as a GST tax ledger.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">06</span>
+                            <div class="timeline-content"><span class="timeline-label">Step 6</span>
+                                <h3>Select the Tax Type</h3>
+                                <p>Choose the tax type corresponding to the ledger you are creating.</p>
+                                <ul>
+                                    <li>CGST: select <strong>Central Tax</strong>.</li>
+                                    <li>SGST: select <strong>State Tax</strong>.</li>
+                                    <li>UTGST: select the appropriate Union Territory Tax option where available.</li>
+                                    <li>IGST: select <strong>Integrated Tax</strong>.</li>
+                                    <li>GST Cess: select the relevant Cess option where applicable.</li>
+                                </ul>
+                                <p>The available fields may vary depending on the selected tax type and TallyPrime
+                                    version.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">07</span>
+                            <div class="timeline-content"><span class="timeline-label">Step 7</span>
+                                <h3>Configure Rounding and Other Details</h3>
+                                <p>If required, configure the rounding method and rounding limit according to your
+                                    accounting requirements. Review the remaining fields and ensure that the
+                                    configuration is appropriate for the ledger's intended use.</p>
+                                <div class="warning-note"><i class="fa-solid fa-triangle-exclamation"
+                                        aria-hidden="true"></i>
+                                    <p>Do not enter a GST rate in a tax ledger simply because you want that rate to
+                                        apply to every transaction. GST rates and applicability may be configured at the
+                                        appropriate company, stock item, service, or sales/purchase ledger level.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">08</span>
+                            <div class="timeline-content"><span class="timeline-label">Step 8</span>
+                                <h3>Save the GST Ledger</h3>
+                                <p>After checking the details, press <strong>Ctrl+A</strong> to save the ledger. Repeat
+                                    the process for each GST tax ledger your business requires.</p>
+                                <div class="step-tip"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>For
+                                        official instructions, see <a
+                                            href="https://help.tallysolutions.com/set-up-tax-ledgers-for-gst/"
+                                            target="_blank" rel="noopener noreferrer">TallyHelp: Set Up Tax Ledgers for
+                                            GST</a>.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CGST AND SGST EXAMPLE -->
+                <section class="article-block" id="cgst-sgst-example">
+                    <div class="section-number">08 / PRACTICAL EXAMPLE</div>
+                    <h2>Practical Example: Creating CGST and SGST Ledgers</h2>
+                    <p>Let's consider ABC Traders, a business that records eligible intra-state taxable sales. ABC
+                        Traders needs to create two GST tax ledgers: <strong>CGST</strong> and <strong>SGST</strong>.
+                    </p>
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">01</span>
+                            <div><span class="example-kicker">CGST LEDGER</span>
+                                <h3>Create the Central Tax Ledger</h3>
+                            </div>
+                        </div>
+                        <div class="field-pills"><span><small>Ledger
+                                    Name</small><strong>CGST</strong></span><span><small>Under</small><strong>Duties
+                                    &amp; Taxes</strong></span><span><small>Type of
+                                    Duty/Tax</small><strong>GST</strong></span><span><small>Tax
+                                    Type</small><strong>Central Tax</strong></span></div>
+                        <p>Save the ledger after checking that the group, Type of Duty/Tax and tax type are correct.</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-heading"><span class="example-number">02</span>
+                            <div><span class="example-kicker">SGST LEDGER</span>
+                                <h3>Create the State Tax Ledger</h3>
+                            </div>
+                        </div>
+                        <div class="field-pills"><span><small>Ledger
+                                    Name</small><strong>SGST</strong></span><span><small>Under</small><strong>Duties
+                                    &amp; Taxes</strong></span><span><small>Type of
+                                    Duty/Tax</small><strong>GST</strong></span><span><small>Tax
+                                    Type</small><strong>State Tax</strong></span></div>
+                        <p>Save the ledger after verifying the configuration. Both ledgers are now available for
+                            relevant transactions, subject to the company's GST configuration and the transaction's tax
+                            treatment.</p>
+                    </div>
+                    <h3>Example of GST Calculation</h3>
+                    <p>Assume ABC Traders sells eligible taxable goods worth <strong>₹10,000</strong> to a customer in
+                        the same state. For this illustration, assume the applicable total GST rate is 18%, split
+                        equally between CGST and SGST.</p>
+                    <div class="table-responsive">
+                        <table class="article-table">
+                            <thead>
+                                <tr>
+                                    <th>Particulars</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Taxable value</td>
+                                    <td>₹10,000</td>
+                                </tr>
+                                <tr>
+                                    <td>CGST at 9%</td>
+                                    <td>₹900</td>
+                                </tr>
+                                <tr>
+                                    <td>SGST at 9%</td>
+                                    <td>₹900</td>
+                                </tr>
+                                <tr>
+                                    <td>Total GST</td>
+                                    <td>₹1,800</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total invoice value</strong></td>
+                                    <td><strong>₹11,800</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tax-result">
+                        <div><small>Taxable value</small><strong>₹10,000</strong></div>
+                        <div><small>Total GST</small><strong>₹1,800</strong></div>
+                        <div><small>Invoice total</small><strong>₹11,800</strong></div>
+                    </div>
+                    <div class="warning-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <p>The rates are illustrative only. Always verify the actual GST rate and tax treatment
+                            applicable to the goods or services and transaction.</p>
+                    </div>
+                </section>
+
+                <!-- IGST -->
+                <section class="article-block" id="create-igst">
+                    <div class="section-number">09 / INTER-STATE TAX</div>
+                    <h2>How to Create an IGST Ledger in TallyPrime</h2>
+                    <p>IGST is generally applicable to taxable inter-state supplies, subject to the relevant GST rules.
+                    </p>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-number">01</span>
+                            <div class="timeline-content">
+                                <h3>Open Create Ledger</h3>
+                                <p>Open the Ledger Creation screen in TallyPrime.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">02</span>
+                            <div class="timeline-content">
+                                <h3>Enter the Ledger Name</h3>
+                                <p>Enter <strong>IGST</strong> as the ledger name.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">03</span>
+                            <div class="timeline-content">
+                                <h3>Select the Group and Duty Type</h3>
+                                <p>Select <strong>Duties &amp; Taxes</strong> in the Under field and set Type of
+                                    Duty/Tax to <strong>GST</strong>.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">04</span>
+                            <div class="timeline-content">
+                                <h3>Choose Integrated Tax</h3>
+                                <p>Select <strong>Integrated Tax</strong> as the tax type and review the remaining
+                                    settings.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">05</span>
+                            <div class="timeline-content">
+                                <h3>Save the Ledger</h3>
+                                <p>Press <strong>Ctrl+A</strong> to save in the standard ledger creation screen.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h3>Example of IGST Calculation</h3>
+                    <p>Assume a business makes an eligible inter-state taxable sale worth ₹10,000. For illustration, the
+                        applicable IGST rate is assumed to be 18%.</p>
+                    <div class="table-responsive">
+                        <table class="article-table">
+                            <thead>
+                                <tr>
+                                    <th>Particulars</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Taxable value</td>
+                                    <td>₹10,000</td>
+                                </tr>
+                                <tr>
+                                    <td>IGST at 18%</td>
+                                    <td>₹1,800</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total invoice value</strong></td>
+                                    <td><strong>₹11,800</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="step-tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Whether a
+                            transaction is intra-state or inter-state should be determined from the applicable GST
+                            rules, including the supplier's location and place of supply. Do not decide the tax type
+                            based only on the customer's name or address.</span></div>
+                </section>
+
+                <!-- LEDGER DIFFERENCES -->
+                <section class="article-block" id="ledger-differences">
+                    <div class="section-number">10 / UNDERSTAND THE DIFFERENCE</div>
+                    <h2>Difference Between GST Tax Ledgers and Sales or Purchase Ledgers</h2>
+                    <p>Beginners often confuse GST tax ledgers with sales and purchase ledgers. They serve different
+                        purposes.</p>
+                    <div class="table-responsive">
+                        <table class="article-table">
+                            <thead>
+                                <tr>
+                                    <th>Ledger Type</th>
+                                    <th>Purpose</th>
+                                    <th>Typical Group</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Sales ledger</strong></td>
+                                    <td>Records sales value.</td>
+                                    <td>Sales Accounts</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Purchase ledger</strong></td>
+                                    <td>Records purchase value.</td>
+                                    <td>Purchase Accounts</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CGST ledger</strong></td>
+                                    <td>Records Central Tax.</td>
+                                    <td>Duties &amp; Taxes</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SGST ledger</strong></td>
+                                    <td>Records State Tax.</td>
+                                    <td>Duties &amp; Taxes</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>IGST ledger</strong></td>
+                                    <td>Records Integrated Tax.</td>
+                                    <td>Duties &amp; Taxes</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Supplier ledger</strong></td>
+                                    <td>Records amounts payable to suppliers.</td>
+                                    <td>Sundry Creditors</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Customer ledger</strong></td>
+                                    <td>Records amounts receivable from customers.</td>
+                                    <td>Sundry Debtors</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="comparison-box">
+                        <div class="comparison-item"><span class="comparison-label">SALES OR PURCHASE LEDGER</span>
+                            <h3>Underlying transaction value</h3>
+                            <p>Records the value of the goods or services sold or purchased.</p>
+                            <div class="comparison-example"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                                Example: Sales Account</div>
+                        </div>
+                        <div class="comparison-item"><span class="comparison-label">GST TAX LEDGER</span>
+                            <h3>Tax amount</h3>
+                            <p>Records the applicable GST amount separately from the transaction value.</p>
+                            <div class="comparison-example"><i class="fa-solid fa-percent" aria-hidden="true"></i>
+                                Example: CGST</div>
+                        </div>
+                    </div>
+                    <p>For example, when recording a taxable sale, the sales ledger records the value of the sale, while
+                        the appropriate GST tax ledger records the applicable tax amount.</p>
+                    <div class="step-tip"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>The sales or
+                            purchase ledger may also need its own GST applicability settings. See the official <a
+                                href="https://help.tallysolutions.com/set-up-sales-purchase-ledgers-for-gst/"
+                                target="_blank" rel="noopener noreferrer">TallyHelp guide to setting up sales and
+                                purchase ledgers for GST</a>.</span></div>
+                </section>
+
+                <!-- SALES VOUCHER -->
+                <section class="article-block" id="sales-voucher">
+                    <div class="section-number">11 / USE THE GST LEDGERS</div>
+                    <h2>How to Use GST Ledgers in a Sales Voucher</h2>
+                    <p>Once the required ledgers are configured, you can use them while recording eligible GST sales.
+                    </p>
+                    <div class="steps-list">
+                        <div class="step-summary"><span>01</span>
+                            <div><strong>Open Create Voucher</strong>
+                                <p>Press Alt+G and select Create Voucher.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>02</span>
+                            <div><strong>Choose Sales Voucher</strong>
+                                <p>Select the Sales voucher using F8.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>03</span>
+                            <div><strong>Select the party and sales ledger</strong>
+                                <p>Choose the customer or party ledger and the appropriate sales ledger.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>04</span>
+                            <div><strong>Enter stock item or service details</strong>
+                                <p>Enter the relevant item or service details and taxable value.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>05</span>
+                            <div><strong>Verify GST calculation</strong>
+                                <p>Select or verify the applicable tax ledgers and review the tax breakdown.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span>06</span>
+                            <div><strong>Review and save</strong>
+                                <p>Check the invoice total and save the voucher using Ctrl+A.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="warning-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <p>TallyPrime's tax calculation depends on the company, party, item or service, ledger and
+                            transaction details. Always review the tax analysis before saving the voucher. For more,
+                            read <a routerLink="/tallyprime-voucher-types-explained-with-examples">TallyPrime Voucher
+                                Types Explained</a>.</p>
+                    </div>
+                </section>
+
+                <!-- COMMON MISTAKES -->
+                <section class="article-block" id="common-mistakes">
+                    <div class="section-number">12 / AVOID THESE ERRORS</div>
+                    <h2>Common Mistakes to Avoid When Creating GST Ledgers</h2>
+                    <div class="mistake-list">
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-folder"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>1. Selecting the Wrong Group</h3>
+                                <p>GST tax ledgers should generally be created under <strong>Duties &amp;
+                                        Taxes</strong>. Verify the Under field before saving the ledger.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-sliders"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>2. Selecting the Wrong Tax Type</h3>
+                                <p>Selecting Central Tax instead of Integrated Tax, for example, can result in incorrect
+                                    tax treatment if the ledger is used in the wrong transaction. Check whether the
+                                    ledger is intended for CGST, SGST/UTGST, IGST or Cess.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-list-check"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>3. Assuming Tax Ledgers Complete the GST Setup</h3>
+                                <p>Creating CGST, SGST and IGST ledgers does not automatically configure every part of
+                                    GST accounting. Verify company details, party masters, sales and purchase ledgers,
+                                    stock items or services and tax settings.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-percent"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>4. Applying the Wrong GST Rate</h3>
+                                <p>Different goods and services may have different applicable rates or tax treatments.
+                                    Verify the applicable rate and taxability before recording the transaction.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-map-location-dot"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>5. Using CGST and SGST for an Inter-State Supply</h3>
+                                <p>Eligible inter-state taxable supplies generally use IGST rather than separate CGST
+                                    and SGST. Verify the supplier's location, place of supply and applicable GST rules.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-icon"><i class="fa-solid fa-file-invoice"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <h3>6. Forgetting to Review the Invoice Tax Calculation</h3>
+                                <p>A ledger can exist in TallyPrime while a voucher still has incorrect tax details.
+                                    Review the tax analysis and invoice total before saving.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ -->
+                <section class="article-block faq-section" id="faqs">
+                    <div class="section-number">13 / COMMON QUESTIONS</div>
+                    <h2>Frequently Asked Questions About GST Ledgers in TallyPrime</h2>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>1. How do I create a GST ledger in TallyPrime?</summary>
+                            <p>Press Alt+G, select Create Master, and open Ledger. Enter the ledger name, select Duties
+                                &amp; Taxes as the group, set Type of Duty/Tax to GST, choose the appropriate tax type,
+                                and save using Ctrl+A.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>2. Under which group should GST ledgers be created?</summary>
+                            <p>GST tax ledgers such as CGST, SGST and IGST are generally created under the Duties &amp;
+                                Taxes group.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>3. What is the difference between CGST, SGST, and IGST?</summary>
+                            <p>CGST is Central Tax, SGST is State Tax, and IGST is Integrated Tax. CGST and SGST/UTGST
+                                generally apply to eligible intra-state supplies, while IGST generally applies to
+                                eligible inter-state supplies.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>4. Do I need separate CGST, SGST, and IGST ledgers?</summary>
+                            <p>Create the tax ledgers required for your business transactions and configuration.
+                                Businesses that record both intra-state and inter-state supplies commonly configure
+                                CGST, SGST/UTGST, and IGST ledgers as applicable.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>5. Can I create GST ledgers in TallyPrime without enabling GST?</summary>
+                            <p>You should configure the company's GST details before setting up and recording GST
+                                transactions. Complete the company GST setup first so the relevant GST features and
+                                details are available.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>6. Why is GST not calculating in TallyPrime even after creating the ledgers?
+                            </summary>
+                            <p>Possible reasons include incorrect company GST settings, missing GST details in party
+                                masters, incorrect sales or purchase ledger settings, missing tax rates in item or
+                                service masters, or incorrect transaction details.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>7. Is a GST tax ledger the same as a sales ledger?</summary>
+                            <p>No. A sales ledger records the sales value, while a GST tax ledger records the applicable
+                                GST amount. Both may be needed to record a taxable sales transaction correctly.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>8. Can I change a GST ledger after creating it?</summary>
+                            <p>You can generally alter ledger details, subject to TallyPrime's available options and the
+                                effect on existing transactions. Review existing vouchers and reports before changing
+                                settings that affect GST accounting.</p>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- CONCLUSION -->
+                <section class="article-block final-thoughts" id="conclusion">
+                    <div class="section-number">14 / FINAL THOUGHTS</div>
+                    <h2>Create GST Ledgers Correctly in TallyPrime</h2>
+                    <p>Creating GST ledgers is an important part of setting up practical GST accounting in TallyPrime.
+                        The process includes selecting the Duties &amp; Taxes group, setting Type of Duty/Tax to GST,
+                        choosing the appropriate tax type and reviewing the configuration before saving.</p>
+                    <p>Remember that tax ledgers alone do not complete the entire GST setup. Correct company details,
+                        party masters, sales and purchase ledgers, stock items or service details, applicable rates and
+                        transaction treatment also need to be checked.</p>
+                    <div class="skill-combination"><span>GST Ledgers</span><i class="fa-solid fa-plus"
+                            aria-hidden="true"></i><span>Voucher Entry</span><i class="fa-solid fa-plus"
+                            aria-hidden="true"></i><span>GST Reports</span></div>
+                </section>
+
+                <!-- RELATED ARTICLES -->
+                <section class="article-block related-articles-section" id="related-articles">
+                    <div class="section-number">15 / KEEP LEARNING</div>
+                    <h2>Related Articles to Build Your TallyPrime GST Skills</h2>
+                    <p>Continue learning with these practical guides on GST configuration, invoices, ledgers and
+                        accounting reports.</p>
+                    <div class="related-articles-grid">
+                        <a class="related-article-card" routerLink="/how-to-enable-gst-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-toggle-on"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">GST SETUP</span>
+                            <h3>How to Enable GST in TallyPrime</h3>
+                            <p>Set up company-level GST details before configuring tax ledgers and recording GST
+                                transactions.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/tallyprime-gst-invoice-format">
+                            <span class="related-article-icon"><i class="fa-solid fa-file-invoice"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">GST INVOICING</span>
+                            <h3>TallyPrime GST Invoice Format: Complete Guide</h3>
+                            <p>Understand GST invoice information and the tax details shown on a sales invoice.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/tallyprime-voucher-types-explained-with-examples">
+                            <span class="related-article-icon"><i class="fa-solid fa-receipt"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">VOUCHER GUIDE</span>
+                            <h3>TallyPrime Voucher Types Explained With Examples</h3>
+                            <p>Learn how sales, purchase, payment, receipt and other vouchers are used in accounting.
+                            </p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/how-to-create-ledgers-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-book"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">LEDGER BASICS</span>
+                            <h3>How to Create Ledgers in TallyPrime</h3>
+                            <p>Review ledger groups and create customer, supplier, income, expense and bank ledgers.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/generate-trial-balance-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-scale-balanced"
+                                    aria-hidden="true"></i></span>
+                            <span class="related-article-category">ACCOUNTING REPORTS</span>
+                            <h3>How to Generate a Trial Balance in TallyPrime</h3>
+                            <p>Learn how ledger balances are brought together for an accounting review.</p>
+                            <span class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- CTA -->
+                <section class="training-cta" id="rlt-edzaro-training">
+                    <div class="training-cta-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+                    <div class="training-cta-content">
+                        <span>Learn with RLT Edzaro</span>
+                        <h2>Build Your Practical GST and TallyPrime Skills</h2>
+                        <p>Explore Tally training to strengthen your understanding of GST configuration, ledger
+                            creation, voucher entry, invoicing and accounting reports.</p>
+                        <a class="training-button" href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                            target="_blank" rel="noopener noreferrer">Explore Tally Training <i
+                                class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </section>
+
+                <div class="article-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <p><strong>Learning and compliance note:</strong> The tax rates shown are illustrative. Confirm the
+                        applicable tax rate, classification, place of supply and tax treatment for each real
+                        transaction. Creating GST ledgers in TallyPrime is a software configuration task and does not
+                        itself register a business under GST. Verify menu labels against the TallyPrime release used by
+                        your learners.</p>
+                </div>
+                <a class="back-to-top" href="#top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Back to
+                    top</a>
+            </article>
+
+            <!-- SIDEBAR -->
+            <aside class="article-sidebar" aria-label="Article navigation and related information">
+                <div class="sidebar-card">
+                    <div class="sidebar-heading">
+                        <div class="sidebar-heading-icon"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></div>
+                        <div><span>IN THIS ARTICLE</span>
+                            <h3>Contents</h3>
+                        </div>
+                    </div>
+                    <nav class="article-toc" aria-label="Table of contents">
+
+                        <a href="#introduction" (click)="scrollToSection($event, 'introduction')">
+                            <span>01</span><strong>Introduction</strong>
+                        </a>
+
+                        <a href="#what-is-gst-ledger" (click)="scrollToSection($event, 'what-is-gst-ledger')">
+                            <span>02</span><strong>What Is a GST Ledger?</strong>
+                        </a>
+
+                        <a href="#why-gst-ledgers" (click)="scrollToSection($event, 'why-gst-ledgers')">
+                            <span>03</span><strong>Why GST Ledgers Matter</strong>
+                        </a>
+
+                        <a href="#gst-ledger-types" (click)="scrollToSection($event, 'gst-ledger-types')">
+                            <span>04</span><strong>Types of GST Ledgers</strong>
+                        </a>
+
+                        <a href="#prerequisites" (click)="scrollToSection($event, 'prerequisites')">
+                            <span>05</span><strong>Prerequisites</strong>
+                        </a>
+
+                        <a href="#creation-overview" (click)="scrollToSection($event, 'creation-overview')">
+                            <span>06</span><strong>Quick Creation Steps</strong>
+                        </a>
+
+                        <a href="#step-by-step" (click)="scrollToSection($event, 'step-by-step')">
+                            <span>07</span><strong>Detailed Creation Steps</strong>
+                        </a>
+
+                        <a href="#cgst-sgst-example" (click)="scrollToSection($event, 'cgst-sgst-example')">
+                            <span>08</span><strong>CGST and SGST Example</strong>
+                        </a>
+
+                        <a href="#create-igst" (click)="scrollToSection($event, 'create-igst')">
+                            <span>09</span><strong>Create IGST Ledger</strong>
+                        </a>
+
+                        <a href="#ledger-differences" (click)="scrollToSection($event, 'ledger-differences')">
+                            <span>10</span><strong>Ledger Differences</strong>
+                        </a>
+
+                        <a href="#sales-voucher" (click)="scrollToSection($event, 'sales-voucher')">
+                            <span>11</span><strong>Use in Sales Voucher</strong>
+                        </a>
+
+                        <a href="#common-mistakes" (click)="scrollToSection($event, 'common-mistakes')">
+                            <span>12</span><strong>Common Mistakes</strong>
+                        </a>
+
+                        <a href="#faqs" (click)="scrollToSection($event, 'faqs')">
+                            <span>13</span><strong>FAQs</strong>
+                        </a>
+
+                        <a href="#conclusion" (click)="scrollToSection($event, 'conclusion')">
+                            <span>14</span><strong>Conclusion</strong>
+                        </a>
+
+                        <a href="#related-articles" (click)="scrollToSection($event, 'related-articles')">
+                            <span>15</span><strong>Related Articles</strong>
+                        </a>
+
+                    </nav>
+                </div>
+
+                <div class="sidebar-card article-info-card">
+                    <span class="sidebar-label">ARTICLE DETAILS</span>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-regular fa-clock"
+                                aria-hidden="true"></i></span>
+                        <div><small>Reading time</small><strong>10–12 minutes</strong></div>
+                    </div>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-solid fa-user-graduate"
+                                aria-hidden="true"></i></span>
+                        <div><small>Level</small><strong>Beginner-friendly</strong></div>
+                    </div>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-solid fa-book-open"
+                                aria-hidden="true"></i></span>
+                        <div><small>Topic</small><strong>GST ledger configuration</strong></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card sidebar-course">
+                    <div class="sidebar-course-icon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></div>
+                    <span class="course-label">TALLY ESSENTIAL</span>
+                    <h3>Build Skills With Tally Essential</h3>
+                    <p>Explore essential accounting and TallyPrime skills through structured learning and practical
+                        examples.</p>
+                    <div class="course-points">
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> GST setup</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> Ledger creation</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> Voucher entry</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> GST reports</div>
+                    </div>
+                    <a class="sidebar-button" href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                        target="_blank" rel="noopener noreferrer">Explore Tally Training <i
+                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="sidebar-card related-topics">
+                    <span class="sidebar-label">RELATED TOPICS</span>
+                    <div class="topic-tags">
+                        <span>TallyPrime</span><span>GST</span><span>CGST</span><span>SGST</span><span>IGST</span><span>Ledgers</span>
+                    </div>
+                </div>
+                <button type="button" class="sidebar-back" (click)="goToBlogs()"><i class="fa-solid fa-arrow-left"
+                        aria-hidden="true"></i> Back to all blogs</button>
+            </aside>
+        </div>
+    </section>
+</div>

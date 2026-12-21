@@ -1,0 +1,100 @@
+# RLT Edzaro
+
+> Public website index for [RLT Edzaro](https://rltedzaro.com/). This file is based on the Angular route list supplied for the website.
+
+RLT Edzaro's public website includes Tally and accounting education pages, regional Tally course pages, IT and technology course pages, career information, and TallyPrime learning articles.
+
+## Main website pages
+- [About RLT Edzaro](https://rltedzaro.com/about/)
+- [Contact RLT Edzaro](https://rltedzaro.com/contact/)
+- [Careers](https://rltedzaro.com/career/)
+- [Hire for Us](https://rltedzaro.com/hire-for-us/)
+- [Platform](https://rltedzaro.com/platform/)
+- [Register](https://rltedzaro.com/register/)
+- [Enroll](https://rltedzaro.com/enroll/)
+- [Privacy Policy](https://rltedzaro.com/privacy-policy/)
+- [Blog Index](https://rltedzaro.com/blogs/)
+- [All Courses](https://rltedzaro.com/courses/)
+
+## Tally and accounting courses
+- [Tally Essential Course](https://rltedzaro.com/tally-essential/)
+- [TallyPrime Course](https://rltedzaro.com/tally-prime/)
+- [Tally Professional Course](https://rltedzaro.com/tally-professional/)
+- [GST Simulation Course](https://rltedzaro.com/gst-simulation/)
+- [Master Accountant Course](https://rltedzaro.com/master-accountant/)
+- [Office Automation Course](https://rltedzaro.com/office-automation/)
+- [Payroll and Income Tax Course](https://rltedzaro.com/payroll-and-income-tax/)
+- [TDL Essential Course](https://rltedzaro.com/tdl-essential/)
+- [Complete Guide to Inventory Management](https://rltedzaro.com/complete-guide-to-inventory-management/)
+
+## Tally course locations
+- [Tally Training Institute in Kodambakkam](https://rltedzaro.com/tally-training-institute-in-kodambakkam/)
+- [Tally Training Institute in Maraimalai Nagar](https://rltedzaro.com/tally-training-institute-in-maraimalai-nagar/)
+- [Tally Training Institute in Chennai](https://rltedzaro.com/tally-training-institute-in-chennai/)
+- [Tally Training Institute in Mambalam](https://rltedzaro.com/tally-training-institute-in-mambalam/)
+- [Tally Training Institute in Saidapet](https://rltedzaro.com/tally-training-institute-in-saidapet/)
+- [Tally Training Institute in Vadapalani](https://rltedzaro.com/tally-training-institute-in-vadapalani/)
+- [Tally Training Institute in KK Nagar](https://rltedzaro.com/tally-training-institute-in-kk-nagar/)
+- [Tally Training Institute in Ashok Nagar](https://rltedzaro.com/tally-training-institute-in-ashok-nagar/)
+- [Tally Training Institute in Nungambakkam](https://rltedzaro.com/tally-training-institute-in-nungambakkam/)
+- [Tally Training Institute in T. Nagar](https://rltedzaro.com/tally-training-institute-in-t-nagar/)
+- [Tally Course in Chengalpattu](https://rltedzaro.com/tally-course-in-chengalpattu/)
+- [Tally Course in Tambaram](https://rltedzaro.com/tally-course-in-tambaram/)
+- [Tally Course in Madurai](https://rltedzaro.com/tally-course-in-madurai/)
+- [Tally Course in Trichy](https://rltedzaro.com/tally-course-in-trichy/)
+- [Tally Course in Thiruvallur](https://rltedzaro.com/tally-course-in-thiruvallur/)
+- [Tally Course in Kanchipuram](https://rltedzaro.com/tally-course-in-kanchipuran/)
+- [Tally Course in Coimbatore](https://rltedzaro.com/tally-course-in-coimbatore/)
+- [Tally Course in Cuddalore](https://rltedzaro.com/tally-course-in-cuddalore/)
+- [Tally Course in Erode](https://rltedzaro.com/tally-course-in-erode/)
+- [Tally Course in Namakkal](https://rltedzaro.com/tally-course-in-namakkal/)
+- [Tally Course in Puducherry](https://rltedzaro.com/tally-course-in-puducherry/)
+- [Tally Course in Salem](https://rltedzaro.com/tally-course-in-salem/)
+- [Tally Course in Vellore](https://rltedzaro.com/tally-course-in-vellore/)
+
+## IT and technology courses
+- [Artificial Intelligence and Machine Learning Course](https://rltedzaro.com/artificial-intelligence-machine-learning-course/)
+- [Cloud Computing Course](https://rltedzaro.com/cloud-computing-course/)
+- [Data Science with AI Course](https://rltedzaro.com/data-science-with-ai-course/)
+- [Digital Marketing Course](https://rltedzaro.com/digital-marketing-course/)
+- [Java Full Stack Developer Course](https://rltedzaro.com/java-full-stack-developer-course/)
+- [.NET Full Stack Developer Course](https://rltedzaro.com/dotnet-full-stack-developer-course/)
+- [Python Full Stack Developer Course](https://rltedzaro.com/python-full-stack-developer-course/)
+- [UI/UX Design Course](https://rltedzaro.com/ui-ux-design-course/)
+- [CCNA Networking Course](https://rltedzaro.com/ccna-networking-course/)
+- [Power BI and Tableau Course](https://rltedzaro.com/power-bi-tableau-course/)
+- [Robotics Course](https://rltedzaro.com/robitics-course/)
+- [Internet of Things (IoT) Course](https://rltedzaro.com/internet-of-things-course/)
+- [Generative AI Course](https://rltedzaro.com/generative-ai-course/)
+- [Drone Technology Course](https://rltedzaro.com/drone-technology-course/)
+
+## Selected TallyPrime learning resources
+- [How To Create Company In TallyPrime](https://rltedzaro.com/how-to-create-company-in-tallyprime/)
+- [How To Create Ledgers In TallyPrime](https://rltedzaro.com/how-to-create-ledgers-in-tallyprime/)
+- [TallyPrime Voucher Types Explained With Examples](https://rltedzaro.com/tallyprime-voucher-types-explained-with-examples/)
+- [Generate Trial Balance In TallyPrime](https://rltedzaro.com/generate-trial-balance-in-tallyprime/)
+- [Bank Reconciliation In TallyPrime](https://rltedzaro.com/bank-reconciliation-in-tallyprime/)
+- [How To Enable GST In TallyPrime](https://rltedzaro.com/how-to-enable-gst-in-tallyprime/)
+- [Create Stock Items In TallyPrime](https://rltedzaro.com/create-stock-items-in-tallyprime/)
+- [TallyPrime Payroll Manage Employee Salaries](https://rltedzaro.com/tallyprime-payroll-manage-employee-salaries/)
+- [Import Excel Data Into TallyPrime](https://rltedzaro.com/import-excel-data-into-tallyprime/)
+- [How To Backup And Restore Company Data In TallyPrime](https://rltedzaro.com/how-to-backup-and-restore-company-data-in-tallyprime/)
+- [How To Use TallyPrime Remote Access](https://rltedzaro.com/how-to-use-tallyprime-remote-access/)
+- [TallyPrime Edit Log How It Works](https://rltedzaro.com/tallyprime-edit-log-how-it-works/)
+
+## Career and accounting job resources
+- [Tally Accountant Salary In India](https://rltedzaro.com/tally-accountant-salary-in-india/)
+- [Jobs After Learning Tally](https://rltedzaro.com/jobs-after-learning-tally/)
+- [TallyPrime Practical Test Questions Accountant Jobs](https://rltedzaro.com/tallyprime-practical-test-questions-accountant-jobs/)
+- [TallyPrime Skills Employers Look For In Freshers](https://rltedzaro.com/tallyprime-skills-employers-look-for-in-freshers/)
+- [What Should A Fresher Know Before Applying For A Tally Accountant Job](https://rltedzaro.com/what-should-a-fresher-know-before-applying-for-a-tally-accountant-job/)
+- [Tally Accountant Interview Questions And Answers For Freshers](https://rltedzaro.com/tally-accountant-interview-questions-and-answers-for-freshers/)
+
+## Complete route catalogue
+- [llms-full.txt](https://rltedzaro.com/llms-full.txt): Full index of the public page routes listed in the supplied Angular routing configuration.
+
+## Information and accuracy notes
+- Use the linked page itself as the source for its current course details, eligibility, fees, duration, schedules, contact information, and policies.
+- Do not infer current prices, guarantees, placement outcomes, certifications, or course availability from a URL slug.
+- TallyPrime tutorials are educational resources. Version-specific menus and features should be checked against the relevant TallyPrime release and official documentation.
+- The route catalogue reflects routes supplied by the website owner; it is not a guarantee that every page is indexed by search engines or currently returns a successful response.

@@ -1,0 +1,722 @@
+<div class="rcm-blog-page" id="top">
+    <header class="rcm-hero">
+        <div class="rcm-hero-inner">
+            <div class="rcm-breadcrumbs">
+                <a routerLink="/">Home</a><span>/</span><a routerLink="/blogs">Blogs</a><span>/</span><span>Reverse
+                    Charge Entries</span>
+            </div>
+            <span class="hero-kicker">TALLYPRIME • GST ACCOUNTING</span>
+            <h1>How to Record Reverse Charge Entries in TallyPrime: Step-by-Step Guide</h1>
+            <p class="hero-description">Understand Reverse Charge Mechanism (RCM), set up the required ledgers, record
+                GST liability and payment, and review eligible input tax credit with practical examples.</p>
+            <div class="hero-meta">
+                <span><i class="meta-dot"></i> Beginner-friendly guide</span>
+                <span><i class="meta-dot"></i> Practical GST accounting</span>
+                <span><i class="meta-dot"></i> TallyPrime tutorial</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="rcm-article-container">
+        <div class="rcm-article-grid">
+            <aside class="article-sidebar">
+                <div class="toc-card">
+                    <div class="toc-heading"><span class="toc-heading-icon">☰</span>
+                        <div><small>ON THIS PAGE</small>
+                            <h2>Contents</h2>
+                        </div>
+                    </div>
+                    <nav class="article-toc" aria-label="Table of contents">
+                        <a href="#introduction"
+                            (click)="scrollToSection($event, 'introduction')"><span>01</span><strong>Introduction</strong></a>
+                        <a href="#what-is-rcm"
+                            (click)="scrollToSection($event, 'what-is-rcm')"><span>02</span><strong>What Is
+                                RCM?</strong></a>
+                        <a href="#why-rcm" (click)="scrollToSection($event, 'why-rcm')"><span>03</span><strong>Why RCM
+                                Accounting Matters</strong></a>
+                        <a href="#prerequisites"
+                            (click)="scrollToSection($event, 'prerequisites')"><span>04</span><strong>Prerequisites</strong></a>
+                        <a href="#record-rcm-entries"
+                            (click)="scrollToSection($event, 'record-rcm-entries')"><span>05</span><strong>Record RCM
+                                Entries</strong></a>
+                        <a href="#practical-example"
+                            (click)="scrollToSection($event, 'practical-example')"><span>06</span><strong>Practical RCM
+                                Example</strong></a>
+                        <a href="#common-mistakes"
+                            (click)="scrollToSection($event, 'common-mistakes')"><span>07</span><strong>Common
+                                Mistakes</strong></a>
+                        <a href="#faqs" (click)="scrollToSection($event, 'faqs')"><span>08</span><strong>Frequently
+                                Asked Questions</strong></a>
+                        <a href="#conclusion"
+                            (click)="scrollToSection($event, 'conclusion')"><span>09</span><strong>Conclusion</strong></a>
+                        <a href="#related-articles"
+                            (click)="scrollToSection($event, 'related-articles')"><span>10</span><strong>Related
+                                Articles</strong></a>
+                    </nav>
+                </div>
+                <div class="sidebar-cta">
+                    <span class="sidebar-cta-label">LEARN BY PRACTISING</span>
+                    <h3>Build your GST accounting skills</h3>
+                    <p>Practise purchase accounting, RCM liability, GST payment and eligible ITC workflows in
+                        TallyPrime.</p>
+                    <a href="https://rltedzaro.com/tally-training-institute-in-chennai" target="_blank"
+                        rel="noopener">Explore Tally Training <span>↗</span></a>
+                </div>
+            </aside>
+
+            <main class="article-content">
+                <section class="article-block" id="introduction">
+                    <span class="section-eyebrow">01 / GETTING STARTED</span>
+                    <h2>Introduction</h2>
+                    <p>Understanding how to record Reverse Charge Mechanism (RCM) entries in TallyPrime is an important
+                        skill for accounting students, GST practitioners, and aspiring accountants. Unlike regular GST
+                        transactions, where the supplier generally pays the applicable tax, the reverse charge mechanism
+                        requires the recipient to pay GST when the transaction falls under the applicable RCM
+                        provisions.</p>
+                    <p>Businesses need to identify eligible transactions, record purchases correctly, calculate the
+                        applicable GST liability, and maintain accurate accounting records. TallyPrime helps businesses
+                        manage GST-related accounting entries and reports when the company and ledger configurations are
+                        set up correctly.</p>
+                    <p>In this guide, you will learn what RCM means, how to create the necessary ledgers, how to record
+                        reverse charge entries in TallyPrime, and how to practise with a real-world accounting example.
+                    </p>
+                    <div class="article-highlight"><strong>What you will learn</strong>
+                        <p>Identify an eligible RCM transaction, configure the required ledgers, record the purchase or
+                            expense, recognise and pay the tax liability, review eligible input tax credit, and verify
+                            GST reports.</p>
+                    </div>
+                </section>
+
+                <section class="article-block" id="what-is-rcm">
+                    <span class="section-eyebrow">02 / RCM BASICS</span>
+                    <h2>What Is Reverse Charge Mechanism (RCM) in GST?</h2>
+                    <p>The Reverse Charge Mechanism is a GST provision under which the recipient of goods or services is
+                        responsible for paying GST instead of the supplier, where applicable under the law.</p>
+                    <p>Under a regular GST transaction, the supplier generally collects GST from the customer and pays
+                        it to the government. Under RCM, the recipient is responsible for discharging the applicable GST
+                        liability.</p>
+                    <h3>Example of RCM</h3>
+                    <p>Suppose a business receives a service worth ₹10,000 from a supplier, and the transaction is
+                        subject to GST under RCM at an illustrative rate of 18%.</p>
+                    <div class="table-wrap">
+                        <table class="article-table compact-table">
+                            <thead>
+                                <tr>
+                                    <th>Particulars</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Value of service</td>
+                                    <td>₹10,000</td>
+                                </tr>
+                                <tr>
+                                    <td>GST rate</td>
+                                    <td>18%</td>
+                                </tr>
+                                <tr>
+                                    <td>GST payable under RCM</td>
+                                    <td>₹1,800</td>
+                                </tr>
+                                <tr class="total-row">
+                                    <td>Total amount payable to supplier, assuming no other charges</td>
+                                    <td>₹10,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>The business pays ₹10,000 to the supplier and separately accounts for the ₹1,800 GST liability
+                        payable to the government. The GST amount may be eligible for input tax credit, subject to
+                        applicable GST conditions and the business's eligibility.</p>
+                    <div class="notice-box"><strong>Important</strong>
+                        <p>RCM does not apply to every purchase or service. It applies only to transactions covered by
+                            the relevant GST provisions and notifications. Verify RCM applicability before classifying a
+                            transaction.</p>
+                    </div>
+                </section>
+
+                <section class="article-block" id="why-rcm">
+                    <span class="section-eyebrow">03 / ACCOUNTING IMPORTANCE</span>
+                    <h2>Why Is RCM Accounting Important in TallyPrime?</h2>
+                    <p>Recording RCM transactions correctly helps businesses maintain accurate GST records and avoid
+                        accounting discrepancies.</p>
+                    <div class="benefit-grid">
+                        <div class="benefit-card"><span>01</span>
+                            <h3>Accurate GST liability</h3>
+                            <p>Record the tax liability for transactions that fall under reverse charge.</p>
+                        </div>
+                        <div class="benefit-card"><span>02</span>
+                            <h3>Purchase classification</h3>
+                            <p>Maintain correct purchase and expense records.</p>
+                        </div>
+                        <div class="benefit-card"><span>03</span>
+                            <h3>ITC tracking</h3>
+                            <p>Maintain records of input tax credit where the business is eligible.</p>
+                        </div>
+                        <div class="benefit-card"><span>04</span>
+                            <h3>GST reconciliation</h3>
+                            <p>Support review of accounting records and relevant GST return information.</p>
+                        </div>
+                        <div class="benefit-card"><span>05</span>
+                            <h3>Compliance review</h3>
+                            <p>Make GST audits and compliance reviews easier to prepare for.</p>
+                        </div>
+                        <div class="benefit-card"><span>06</span>
+                            <h3>Practical accounting skills</h3>
+                            <p>Understand how purchase accounting, tax liability and payment work together.</p>
+                        </div>
+                    </div>
+                    <p>For accounting students, practising RCM entries in TallyPrime is useful for understanding
+                        purchase accounting, GST liability, and tax payments.</p>
+                    <p>To understand the underlying voucher options, see <a class="inline-link"
+                            routerLink="/tallyprime-voucher-types-explained-with-examples">TallyPrime Voucher Types
+                            Explained</a>.</p>
+                </section>
+
+                <section class="article-block" id="prerequisites">
+                    <span class="section-eyebrow">04 / BEFORE YOU START</span>
+                    <h2>Prerequisites Before Recording RCM Entries in TallyPrime</h2>
+                    <p>Before recording an RCM transaction, make sure the following settings and details are available.
+                    </p>
+                    <div class="steps-list">
+                        <article class="step-card"><span class="step-index">01</span>
+                            <div>
+                                <h3>Enable GST in TallyPrime</h3>
+                                <ol>
+                                    <li>Open the required company.</li>
+                                    <li>Navigate to the company GST details or statutory settings.</li>
+                                    <li>Enable GST, if it is not already enabled.</li>
+                                    <li>Enter the applicable GST registration details.</li>
+                                    <li>Verify the state, registration type, and other required information.</li>
+                                    <li>Save the configuration.</li>
+                                </ol>
+                                <p>The exact menu names and navigation may differ depending on your TallyPrime release.
+                                    See <a class="inline-link" routerLink="/how-to-enable-gst-in-tallyprime">How to
+                                        Enable GST in TallyPrime</a>.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">02</span>
+                            <div>
+                                <h3>Identify the Transaction Subject to RCM</h3>
+                                <p>Check whether the goods or services purchased fall under the applicable reverse
+                                    charge provisions. Verify the nature of the supply, supplier details, place of
+                                    supply, applicable tax rate, and other relevant conditions before recording the
+                                    transaction.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">03</span>
+                            <div>
+                                <h3>Collect the Required Invoice Details</h3>
+                                <ul>
+                                    <li>Supplier name and GSTIN, where applicable.</li>
+                                    <li>Invoice number and date.</li>
+                                    <li>Description of goods or services.</li>
+                                    <li>Taxable value and applicable GST rate.</li>
+                                    <li>Whether CGST and SGST or IGST applies.</li>
+                                    <li>Relevant RCM classification and supporting documents.</li>
+                                </ul>
+                                <p>These details help ensure that the transaction is recorded accurately.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="article-block" id="record-rcm-entries">
+                    <span class="section-eyebrow">05 / STEP-BY-STEP WORKFLOW</span>
+                    <h2>Step-by-Step Guide to Record Reverse Charge Entries in TallyPrime</h2>
+                    <p>Let us understand the process using a practical example. ABC Enterprises receives an eligible
+                        service worth ₹10,000 that attracts RCM at an illustrative GST rate of 18%. Assume the
+                        transaction is an intra-state supply, with 9% CGST and 9% SGST.</p>
+                    <div class="steps-list">
+                        <article class="step-card"><span class="step-index">01</span>
+                            <div>
+                                <h3>Create the Required Ledgers</h3>
+                                <p>You may need the following ledgers, depending on your company's existing
+                                    configuration and TallyPrime GST settings.</p>
+                                <div class="table-wrap">
+                                    <table class="article-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Ledger Name</th>
+                                                <th>Suggested Group</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Service Expense</td>
+                                                <td>Indirect Expenses or the appropriate expense group</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Supplier Name</td>
+                                                <td>Sundry Creditors</td>
+                                            </tr>
+                                            <tr>
+                                                <td>CGST Payable under RCM</td>
+                                                <td>Duties &amp; Taxes</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SGST Payable under RCM</td>
+                                                <td>Duties &amp; Taxes</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Bank Account</td>
+                                                <td>Bank Accounts</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Input CGST</td>
+                                                <td>Duties &amp; Taxes</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Input SGST</td>
+                                                <td>Duties &amp; Taxes</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>Configure the GST details and tax classifications correctly. If TallyPrime's GST
+                                    configuration already manages the relevant tax ledgers and RCM calculations, avoid
+                                    creating duplicate ledgers unnecessarily.</p>
+                                <p>The names above are illustrative. The correct setup depends on the transaction type,
+                                    accounting policy, and software configuration. For ledger setup guidance, see <a
+                                        class="inline-link" routerLink="/create-gst-ledgers-in-tallyprime">How to Create
+                                        GST Ledgers in TallyPrime</a>.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">02</span>
+                            <div>
+                                <h3>Record the Purchase or Expense</h3>
+                                <p>Open the appropriate purchase voucher or accounting voucher in TallyPrime. For this
+                                    example, the service expense is ₹10,000.</p>
+                                <div class="table-wrap">
+                                    <table class="article-table compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Particulars</th>
+                                                <th>Debit</th>
+                                                <th>Credit</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Service Expense A/c</td>
+                                                <td>₹10,000</td>
+                                                <td>—</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Supplier A/c</td>
+                                                <td>—</td>
+                                                <td>₹10,000</td>
+                                            </tr>
+                                            <tr class="total-row">
+                                                <td>Total</td>
+                                                <td>₹10,000</td>
+                                                <td>₹10,000</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>In TallyPrime, select the appropriate supplier, expense ledger, and invoice details.
+                                    Apply the correct GST and RCM classification using the supported voucher
+                                    configuration.</p>
+                                <div class="notice-box"><strong>Note</strong>
+                                    <p>The table shows the basic purchase accounting entry before separately
+                                        illustrating the RCM tax liability. Your actual voucher may include additional
+                                        GST details or use a different supported workflow.</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">03</span>
+                            <div>
+                                <h3>Calculate the GST Payable Under RCM</h3>
+                                <p>For this example, assume the intra-state taxable service attracts 9% CGST and 9%
+                                    SGST.</p>
+                                <div class="table-wrap">
+                                    <table class="article-table compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Particulars</th>
+                                                <th>Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Taxable value</td>
+                                                <td>₹10,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td>CGST at 9%</td>
+                                                <td>₹900</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SGST at 9%</td>
+                                                <td>₹900</td>
+                                            </tr>
+                                            <tr class="total-row">
+                                                <td>Total GST payable under RCM</td>
+                                                <td>₹1,800</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>For an eligible inter-state transaction, the applicable tax may instead be IGST.
+                                    Always verify the correct rate and tax type for the actual transaction.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">04</span>
+                            <div>
+                                <h3>Record the RCM Tax Liability</h3>
+                                <p>If your TallyPrime configuration requires a separate journal entry to recognise the
+                                    RCM liability, a simplified illustration is:</p>
+                                <div class="table-wrap">
+                                    <table class="article-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Particulars</th>
+                                                <th>Debit</th>
+                                                <th>Credit</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>RCM GST Expense or appropriate expense/clearing account</td>
+                                                <td>₹1,800</td>
+                                                <td>—</td>
+                                            </tr>
+                                            <tr>
+                                                <td>CGST Payable under RCM</td>
+                                                <td>—</td>
+                                                <td>₹900</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SGST Payable under RCM</td>
+                                                <td>—</td>
+                                                <td>₹900</td>
+                                            </tr>
+                                            <tr class="total-row">
+                                                <td>Total</td>
+                                                <td>₹1,800</td>
+                                                <td>₹1,800</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="notice-box"><strong>Important accounting note</strong>
+                                    <p>This is an illustrative accounting structure, not a universal voucher template.
+                                        The correct debit treatment depends on the business's accounting policy and ITC
+                                        eligibility. If GST is configured to calculate the RCM liability through the
+                                        purchase voucher or another supported voucher workflow, do not post the same
+                                        liability again through a manual journal entry.</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">05</span>
+                            <div>
+                                <h3>Record the GST Payment</h3>
+                                <p>The recipient must discharge the RCM tax liability in accordance with the applicable
+                                    GST rules. RCM liability generally needs to be paid through the electronic cash
+                                    ledger rather than being discharged directly using input tax credit.</p>
+                                <p>Once the liability is ready for payment, record the corresponding payment and tax
+                                    settlement in the appropriate accounting and GST workflow.</p>
+                                <div class="table-wrap">
+                                    <table class="article-table compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Particulars</th>
+                                                <th>Debit</th>
+                                                <th>Credit</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>CGST Payable under RCM</td>
+                                                <td>₹900</td>
+                                                <td>—</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SGST Payable under RCM</td>
+                                                <td>₹900</td>
+                                                <td>—</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Bank A/c</td>
+                                                <td>—</td>
+                                                <td>₹1,800</td>
+                                            </tr>
+                                            <tr class="total-row">
+                                                <td>Total</td>
+                                                <td>₹1,800</td>
+                                                <td>₹1,800</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>This entry illustrates the settlement of the accounting liability. The actual GST
+                                    payment process also involves the appropriate GST portal payment and
+                                    liability-settlement records.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">06</span>
+                            <div>
+                                <h3>Record Eligible Input Tax Credit</h3>
+                                <p>If the business satisfies the applicable input tax credit conditions, it may claim
+                                    eligible ITC on the GST paid under RCM.</p>
+                                <ul>
+                                    <li>Input CGST: ₹900.</li>
+                                    <li>Input SGST: ₹900.</li>
+                                    <li>Total potential input tax credit: ₹1,800.</li>
+                                </ul>
+                                <p>This credit is not automatic in every situation. It depends on eligibility, the
+                                    nature and use of the supply, and applicable GST rules. Record the eligible credit
+                                    using the appropriate TallyPrime GST workflow. Avoid manually recording ITC if the
+                                    configured voucher process already accounts for it.</p>
+                            </div>
+                        </article>
+                        <article class="step-card"><span class="step-index">07</span>
+                            <div>
+                                <h3>Verify the GST Reports</h3>
+                                <p>After recording the transaction, review the relevant GST reports and accounting
+                                    ledgers in TallyPrime.</p>
+                                <ul>
+                                    <li>Purchase or expense voucher details.</li>
+                                    <li>RCM liability and tax amounts.</li>
+                                    <li>GST payment and liability-settlement records.</li>
+                                    <li>Eligible input tax credit entries.</li>
+                                    <li>Relevant GST return information and reconciliation reports.</li>
+                                </ul>
+                                <p>The reports should reflect the transaction correctly without duplicate liability or
+                                    credit entries. You can also review <a class="inline-link"
+                                        routerLink="/how-to-check-gst-reports-in-tallyprime">How to Check GST Reports in
+                                        TallyPrime</a>.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="article-block" id="practical-example">
+                    <span class="section-eyebrow">06 / PRACTICE EXAMPLE</span>
+                    <h2>Practical RCM Entry Example for Accounting Students</h2>
+                    <p>Consider another practice question.</p>
+                    <div class="article-highlight"><strong>Question</strong>
+                        <p>A business receives an eligible service worth ₹20,000 under RCM at an illustrative GST rate
+                            of 18%. Assume the supply is intra-state. Calculate the GST liability.</p>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="article-table compact-table">
+                            <thead>
+                                <tr>
+                                    <th>Particulars</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Service value</td>
+                                    <td>₹20,000</td>
+                                </tr>
+                                <tr>
+                                    <td>CGST at 9%</td>
+                                    <td>₹1,800</td>
+                                </tr>
+                                <tr>
+                                    <td>SGST at 9%</td>
+                                    <td>₹1,800</td>
+                                </tr>
+                                <tr class="total-row">
+                                    <td>Total RCM liability</td>
+                                    <td>₹3,600</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>Accounting treatment</h3>
+                    <ol class="article-ordered-list">
+                        <li>Record the service expense and supplier liability.</li>
+                        <li>Recognise the applicable RCM tax liability through the correct TallyPrime GST workflow.</li>
+                        <li>Pay the RCM tax using the applicable GST cash-payment process.</li>
+                        <li>Record eligible ITC, if the business satisfies the conditions.</li>
+                        <li>Verify the resulting GST reports and accounting balances.</li>
+                    </ol>
+                    <div class="tip-box"><strong>Practice tip</strong>
+                        <p>Practising this sequence helps students understand the relationship between purchase
+                            accounting, GST liability, tax payment, and input tax credit.</p>
+                    </div>
+                </section>
+
+                <section class="article-block" id="common-mistakes">
+                    <span class="section-eyebrow">07 / AVOID ERRORS</span>
+                    <h2>Common Mistakes to Avoid When Recording RCM in TallyPrime</h2>
+                    <div class="problem-list">
+                        <article class="problem-card">
+                            <h3><span>01</span>Applying RCM to Every Purchase</h3>
+                            <p>Not all purchases attract reverse charge. Verify the applicable GST provisions before
+                                classifying a transaction under RCM.</p>
+                            <p><strong>Solution:</strong> Confirm that the transaction falls under the relevant RCM
+                                provisions and notifications.</p>
+                        </article>
+                        <article class="problem-card">
+                            <h3><span>02</span>Selecting the Wrong GST Rate</h3>
+                            <p>Using an incorrect tax rate can result in inaccurate liability calculations and
+                                reporting.</p>
+                            <p><strong>Solution:</strong> Confirm the classification and applicable rate before saving
+                                the voucher.</p>
+                        </article>
+                        <article class="problem-card">
+                            <h3><span>03</span>Selecting the Wrong Tax Type</h3>
+                            <p>The transaction may be incorrectly classified as intra-state or inter-state.</p>
+                            <p><strong>Solution:</strong> Determine whether CGST and SGST or IGST applies based on the
+                                relevant supply and place-of-supply rules.</p>
+                        </article>
+                        <article class="problem-card">
+                            <h3><span>04</span>Recording the Same Liability Twice</h3>
+                            <p>If TallyPrime automatically calculates the RCM liability, an additional manual journal
+                                entry could duplicate the amount.</p>
+                            <p><strong>Solution:</strong> Review the voucher and GST reports before posting adjustments.
+                            </p>
+                        </article>
+                        <article class="problem-card">
+                            <h3><span>05</span>Claiming Ineligible Input Tax Credit</h3>
+                            <p>Payment of RCM tax does not automatically make every amount eligible for ITC.</p>
+                            <p><strong>Solution:</strong> Verify the applicable conditions before claiming credit.</p>
+                        </article>
+                        <article class="problem-card">
+                            <h3><span>06</span>Ignoring GST Reconciliation</h3>
+                            <p>Differences may remain between accounting records and return information.</p>
+                            <p><strong>Solution:</strong> Review the relevant GST reports and return information to
+                                identify discrepancies before filing.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="article-block" id="faqs">
+                    <span class="section-eyebrow">08 / COMMON QUESTIONS</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>1. What is an RCM entry in TallyPrime?</summary>
+                            <div class="faq-answer">
+                                <p>An RCM entry in TallyPrime records a transaction where the recipient is responsible
+                                    for paying GST under the applicable reverse charge provisions. It involves recording
+                                    the purchase or expense, recognising the GST liability, settling the liability, and
+                                    recording eligible ITC where applicable.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>2. Which voucher is used for RCM entries in TallyPrime?</summary>
+                            <div class="faq-answer">
+                                <p>The voucher depends on the transaction and the configured workflow. Purchase vouchers
+                                    are commonly used to record purchases, while payment vouchers may be used for
+                                    payments and journal vouchers may be used for certain adjustments. Use the supported
+                                    RCM configuration for your TallyPrime version to avoid duplicate entries.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>3. Can we claim ITC on GST paid under RCM?</summary>
+                            <div class="faq-answer">
+                                <p>Eligible businesses may claim input tax credit on GST paid under RCM, subject to the
+                                    applicable GST conditions and restrictions. Credit should be recorded only when the
+                                    relevant eligibility requirements are satisfied.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>4. Is RCM applicable to all purchases?</summary>
+                            <div class="faq-answer">
+                                <p>No. RCM applies only to specified categories of goods or services and other
+                                    transactions covered by applicable GST provisions and notifications.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>5. How do I check RCM liability in TallyPrime?</summary>
+                            <div class="faq-answer">
+                                <p>Review the relevant GST reports, voucher details, tax ledgers, and liability records.
+                                    Confirm that the RCM amount is correctly classified and that the liability has not
+                                    been recorded twice.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>6. What is the difference between regular GST and RCM?</summary>
+                            <div class="faq-answer">
+                                <p>Under a regular taxable transaction, the supplier generally collects and pays the
+                                    applicable GST. Under RCM, the recipient is responsible for paying GST when the
+                                    transaction falls under the applicable reverse charge provisions.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>7. Do accounting students need to learn RCM in TallyPrime?</summary>
+                            <div class="faq-answer">
+                                <p>Yes. Understanding RCM helps students develop practical knowledge of GST accounting,
+                                    purchase entries, tax liabilities, payment records, and input tax credit. These are
+                                    useful skills for accounting and taxation roles.</p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <section class="article-block" id="conclusion">
+                    <span class="section-eyebrow">09 / KEY TAKEAWAY</span>
+                    <h2>Conclusion</h2>
+                    <p>Learning how to record Reverse Charge Mechanism entries in TallyPrime helps accounting students
+                        and working professionals understand an important part of GST accounting.</p>
+                    <p>The key steps are to identify an eligible RCM transaction, configure the required ledgers and GST
+                        settings, record the purchase or expense, recognise the tax liability, settle the GST payment,
+                        and record eligible input tax credit. Finally, verify the relevant GST reports to ensure the
+                        entries are accurate.</p>
+                    <p>For the best results, practise different RCM scenarios in a test company in TallyPrime and
+                        understand why each accounting entry is required, rather than memorising voucher entries alone.
+                    </p>
+                    <div class="training-cta"><span class="cta-kicker">PRACTICAL ACCOUNTING TRAINING</span>
+                        <h3>Want to improve your practical accounting skills?</h3>
+                        <p>At RLT Edzaro, learners can explore Tally training to build their understanding of
+                            accounting, GST, and practical software workflows.</p><a
+                            href="https://rltedzaro.com/tally-training-institute-in-chennai" target="_blank"
+                            rel="noopener">Explore Tally Training in Chennai <span>↗</span></a>
+                    </div>
+                </section>
+
+                <section class="related-articles-section" id="related-articles">
+                    <span class="section-eyebrow">10 / CONTINUE LEARNING</span>
+                    <h2>Related Articles</h2>
+                    <p>Explore these TallyPrime tutorials to strengthen your understanding of GST accounting, vouchers,
+                        reporting, and reconciliation.</p>
+                    <div class="related-grid">
+                        <a class="related-card" routerLink="/tallyprime-voucher-types-explained-with-examples"><span
+                                class="related-category">ACCOUNTING BASICS</span>
+                            <h3>TallyPrime Voucher Types Explained</h3><span class="related-read">Read article
+                                <b>↗</b></span>
+                        </a>
+                        <a class="related-card" routerLink="/create-gst-ledgers-in-tallyprime"><span
+                                class="related-category">GST LEDGER SETUP</span>
+                            <h3>How to Create GST Ledgers in TallyPrime</h3><span class="related-read">Read article
+                                <b>↗</b></span>
+                        </a>
+                        <a class="related-card" routerLink="/how-to-record-gst-purchase-entries-in-tallyprime"><span
+                                class="related-category">PURCHASE ACCOUNTING</span>
+                            <h3>How to Record GST Purchase Entries in TallyPrime</h3><span class="related-read">Read
+                                article <b>↗</b></span>
+                        </a>
+                        <a class="related-card" routerLink="/how-to-check-gst-reports-in-tallyprime"><span
+                                class="related-category">GST REPORTING</span>
+                            <h3>How to Check GST Reports in TallyPrime</h3><span class="related-read">Read article
+                                <b>↗</b></span>
+                        </a>
+                        <a class="related-card" routerLink="/tallyprime-gst-invoice-format"><span
+                                class="related-category">GST INVOICING</span>
+                            <h3>TallyPrime GST Invoice Format: Complete Guide</h3><span class="related-read">Read
+                                article <b>↗</b></span>
+                        </a>
+                        <a class="related-card" routerLink="/generate-trial-balance-in-tallyprime"><span
+                                class="related-category">FINANCIAL REPORTS</span>
+                            <h3>How to Generate a Trial Balance in TallyPrime</h3><span class="related-read">Read
+                                article <b>↗</b></span>
+                        </a>
+                    </div>
+                </section>
+
+                <div class="article-footer-actions">
+                    <a href="#top" class="back-to-top" (click)="scrollToTop($event)">↑ Back to Top</a>
+                    <a routerLink="/blogs" class="all-articles-link">Explore all articles →</a>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>

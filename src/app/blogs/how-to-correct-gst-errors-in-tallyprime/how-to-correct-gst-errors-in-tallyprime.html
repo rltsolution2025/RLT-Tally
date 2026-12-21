@@ -1,0 +1,839 @@
+<!-- =========================================================
+  RLT EDZARO | HOW TO CORRECT GST ERRORS IN TALLYPRIME
+  Angular component template
+========================================================= -->
+<div class="gst-errors-blog-page" id="top">
+    <!-- HERO -->
+    <section class="article-hero" aria-labelledby="article-title">
+        <div class="container">
+            <div class="article-hero-content">
+                <button type="button" class="back-to-blog" (click)="goToBlogs()">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    Back to Blog
+                </button>
+                <div class="article-category">
+                    <i class="fa-solid fa-file-circle-exclamation" aria-hidden="true"></i>
+                    Tally &amp; Finance
+                </div>
+                <h1 id="article-title">How to Correct <span>GST Errors</span> in TallyPrime</h1>
+                <p class="article-intro">
+                    Learn how to identify and correct incorrect GST rates, GSTIN details, HSN or SAC codes,
+                    tax calculations, duplicate vouchers, and GST report mismatches in TallyPrime.
+                </p>
+                <div class="article-meta" aria-label="Article information">
+                    <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 12–15 min read</span>
+                    <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Beginner-friendly guide</span>
+                    <span><i class="fa-solid fa-receipt" aria-hidden="true"></i> GST troubleshooting</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLE BODY -->
+    <section class="article-section">
+        <div class="container article-layout">
+            <article class="article-content">
+                <!-- QUICK ANSWER -->
+                <section class="quick-answer" id="quick-answer">
+                    <div class="quick-answer-label"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick Answer
+                    </div>
+                    <h2>How do you correct GST errors in TallyPrime?</h2>
+                    <p>
+                        Identify the affected transaction, compare it with the original invoice or supporting document,
+                        inspect the relevant voucher and master settings, correct the source of the error, and review
+                        the
+                        updated GST reports. If the return has already been filed, check the separate correction or
+                        amendment procedure that applies to that return and tax period.
+                    </p>
+                    <div class="quick-answer-footer">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>Editing a voucher in TallyPrime does not automatically amend a GST return that has already
+                            been filed. Verify the applicable GST procedure before making post-filing
+                            corrections.</span>
+                    </div>
+                </section>
+
+                <!-- INTRODUCTION -->
+                <section class="article-block" id="introduction">
+                    <div class="section-number">01 / GETTING STARTED</div>
+                    <h2>How to Correct GST Errors in TallyPrime</h2>
+                    <p>
+                        GST errors in TallyPrime can occur while recording sales invoices, purchase vouchers, tax rates,
+                        customer details, or GST classifications. Even a small accounting mistake can create differences
+                        between your books of accounts and GST reports.
+                    </p>
+                    <p>
+                        For businesses, correcting GST errors is important for maintaining accurate accounting records
+                        and
+                        preparing GST returns. For accounting students and aspiring accountants, learning how to
+                        identify
+                        and resolve these errors is an essential practical accounting skill.
+                    </p>
+                    <p>
+                        TallyPrime provides accounting vouchers, GST configurations, and reports that help users
+                        identify
+                        discrepancies and correct transaction details.
+                    </p>
+                    <p>
+                        This guide explains how to identify common GST errors, correct incorrect GST rates and GSTIN
+                        details,
+                        resolve tax calculation issues, and verify GST reports after making corrections.
+                    </p>
+                    <div class="quote-box">
+                        <span class="quote-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                        <strong>Find the cause before changing the entry. A correction should address the original
+                            transaction or configuration problem, not simply hide a difference in a report.</strong>
+                    </div>
+                </section>
+
+                <!-- WHAT ARE GST ERRORS -->
+                <section class="article-block" id="what-are-gst-errors">
+                    <div class="section-number">02 / UNDERSTAND THE BASICS</div>
+                    <h2>What Are GST Errors in TallyPrime?</h2>
+                    <p>
+                        GST errors in TallyPrime are mistakes or inconsistencies in transaction details, tax
+                        calculations,
+                        GST classifications, or reporting information. They may occur because of incorrect ledger
+                        settings,
+                        missing GSTIN details, wrong HSN or SAC codes, incorrect tax rates, or mistakes while entering
+                        sales
+                        and purchase vouchers.
+                    </p>
+                    <div class="error-type-grid">
+                        <div class="error-type-card"><span class="error-type-icon"><i class="fa-solid fa-percent"
+                                    aria-hidden="true"></i></span><strong>Incorrect GST rates</strong>
+                            <p>Tax rates entered incorrectly on sales or purchase invoices.</p>
+                        </div>
+                        <div class="error-type-card"><span class="error-type-icon"><i
+                                    class="fa-solid fa-map-location-dot" aria-hidden="true"></i></span><strong>Wrong tax
+                                selection</strong>
+                            <p>Incorrect CGST, SGST, or IGST classification.</p>
+                        </div>
+                        <div class="error-type-card"><span class="error-type-icon"><i class="fa-solid fa-id-card"
+                                    aria-hidden="true"></i></span><strong>GSTIN details</strong>
+                            <p>Missing or incorrect customer, supplier, or company registration details.</p>
+                        </div>
+                        <div class="error-type-card"><span class="error-type-icon"><i class="fa-solid fa-barcode"
+                                    aria-hidden="true"></i></span><strong>HSN or SAC codes</strong>
+                            <p>Incorrect goods or service classification in a master or voucher.</p>
+                        </div>
+                        <div class="error-type-card"><span class="error-type-icon"><i class="fa-solid fa-calculator"
+                                    aria-hidden="true"></i></span><strong>Tax calculation</strong>
+                            <p>GST not calculating automatically or incorrect taxable values and tax amounts.</p>
+                        </div>
+                        <div class="error-type-card"><span class="error-type-icon"><i class="fa-solid fa-copy"
+                                    aria-hidden="true"></i></span><strong>Duplicate entries</strong>
+                            <p>Transactions recorded more than once or incorrectly imported.</p>
+                        </div>
+                    </div>
+                    <p>
+                        Other issues include differences between accounting records and GST reports. Identifying the
+                        cause
+                        before editing a transaction helps prevent additional accounting discrepancies.
+                    </p>
+                    <p>For the complete configuration process, see <a routerLink="/how-to-enable-gst-in-tallyprime">how
+                            to enable GST in TallyPrime</a> and <a routerLink="/create-gst-ledgers-in-tallyprime">how to
+                            create GST ledgers in TallyPrime</a>.</p>
+                </section>
+
+                <!-- WHY CORRECT ERRORS -->
+                <section class="article-block" id="why-correct-gst-errors">
+                    <div class="section-number">03 / WHY ACCURACY MATTERS</div>
+                    <h2>Why Is It Important to Correct GST Errors?</h2>
+                    <p>Correcting GST errors helps businesses maintain reliable financial and tax records.</p>
+                    <div class="steps-list">
+                        <div class="step-summary"><span><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
+                            <div><strong>Accurate tax calculations</strong>
+                                <p>Ensure that recorded tax reflects the correct transaction details.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-file-invoice"
+                                    aria-hidden="true"></i></span>
+                            <div><strong>Reliable GST reports</strong>
+                                <p>Help accounting records agree with relevant GST summaries and return data.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-arrows-rotate"
+                                    aria-hidden="true"></i></span>
+                            <div><strong>Better reconciliation</strong>
+                                <p>Make it easier to identify differences between books, invoices, and GST portal
+                                    records.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-shield-halved"
+                                    aria-hidden="true"></i></span>
+                            <div><strong>Improved compliance</strong>
+                                <p>Reduce the risk of incorrect tax reporting and avoidable compliance issues.</p>
+                            </div>
+                        </div>
+                        <div class="step-summary"><span><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+                            <div><strong>Accurate financial statements</strong>
+                                <p>Maintain correct sales, purchase, expense, and tax balances.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="warning-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <p><strong>Important:</strong> Correcting a voucher in TallyPrime does not automatically correct
+                            a GST return that has already been filed. Filed returns may require a separate correction or
+                            adjustment under the applicable GST procedures.</p>
+                    </div>
+                </section>
+
+                <!-- IDENTIFY ERRORS -->
+                <section class="article-block" id="identify-gst-errors">
+                    <div class="section-number">04 / INVESTIGATE FIRST</div>
+                    <h2>How to Identify GST Errors in TallyPrime</h2>
+                    <p>Before correcting an error, identify where it occurred and why. Follow this review process.</p>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-number">01</span>
+                            <div class="timeline-content">
+                                <h3>Open the relevant company</h3>
+                                <p>Open TallyPrime and select the company in which the GST error was recorded. Confirm
+                                    that you are working in the correct company and financial period.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">02</span>
+                            <div class="timeline-content">
+                                <h3>Review the GST reports</h3>
+                                <p>Depending on your configuration, review GSTR-1, GSTR-3B-related summaries, sales and
+                                    purchase registers, GST tax analysis, and exception or reconciliation reports. Look
+                                    for missing transactions, incorrect tax amounts, classification errors, or
+                                    differences.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">03</span>
+                            <div class="timeline-content">
+                                <h3>Identify the incorrect voucher</h3>
+                                <p>Locate the sales, purchase, debit note, credit note, or other voucher associated with
+                                    the discrepancy. Check the voucher date, party ledger, taxable value, GST rate, and
+                                    tax amounts.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">04</span>
+                            <div class="timeline-content">
+                                <h3>Determine the root cause</h3>
+                                <p>Check whether the issue relates to transaction details, ledger configuration, stock
+                                    item or service classification, tax rate, place of supply, duplicate or missing
+                                    entries, or a mismatch with GST portal records.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Correcting the
+                            root cause is better than making an adjustment that only hides the discrepancy. Compare the
+                            voucher with the original invoice and other supporting documents.</span></div>
+                    <p>When you need to inspect the report after the correction, refer to <a
+                            routerLink="/how-to-check-gst-reports-in-tallyprime">how to check GST reports in
+                            TallyPrime</a>.</p>
+                </section>
+
+                <!-- COMMON GST ERRORS -->
+                <section class="article-block" id="correct-common-gst-errors">
+                    <div class="section-number">05 / CORRECTION WORKFLOWS</div>
+                    <h2>How to Correct Common GST Errors in TallyPrime</h2>
+                    <p>Use the relevant workflow below after confirming the error against the original invoice or
+                        supporting records.</p>
+
+                    <div class="correction-card" id="incorrect-gst-rate">
+                        <div class="correction-card-heading"><span class="correction-index">01</span>
+                            <div><span class="correction-label">TAX RATE</span>
+                                <h3>How to Correct an Incorrect GST Rate</h3>
+                            </div>
+                        </div>
+                        <p>An incorrect GST rate can result in excess or insufficient tax being recorded on a sales or
+                            purchase invoice.</p>
+                        <div class="example-card">
+                            <div class="example-heading"><span class="example-number">₹</span>
+                                <div><span class="example-kicker">ILLUSTRATIVE CALCULATION</span>
+                                    <h3>Compare the recorded and applicable rate</h3>
+                                </div>
+                            </div>
+                            <p>A business records a taxable sale of ₹10,000 using an illustrative GST rate of 18%, but
+                                the applicable rate for the actual supply is 12%.</p>
+                            <div class="table-responsive">
+                                <table class="article-table compact-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Particulars</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Taxable value</td>
+                                            <td>₹10,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>GST calculated at 18%</td>
+                                            <td>₹1,800</td>
+                                        </tr>
+                                        <tr>
+                                            <td>GST calculated at 12%</td>
+                                            <td>₹1,200</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Difference</strong></td>
+                                            <td><strong>₹600</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="example-note">These rates are used only to demonstrate the calculation. Verify the
+                                correct GST rate for the actual goods or services.</p>
+                        </div>
+                        <h4>Steps to correct the error</h4>
+                        <ol class="action-list">
+                            <li>Open the relevant sales or purchase voucher.</li>
+                            <li>Verify the goods or services and their GST classification.</li>
+                            <li>Check the applicable GST rate under current rules.</li>
+                            <li>Review the tax settings in the relevant ledger or stock item.</li>
+                            <li>Correct the voucher or configuration as appropriate.</li>
+                            <li>Save the changes.</li>
+                            <li>Review the updated tax calculation and GST reports.</li>
+                        </ol>
+                        <div class="warning-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <p>Do not change the GST rate simply to make the tax amount match an expected figure. Verify
+                                the legal classification and applicable rate first.</p>
+                        </div>
+                    </div>
+
+                    <div class="correction-card" id="incorrect-gstin">
+                        <div class="correction-card-heading"><span class="correction-index">02</span>
+                            <div><span class="correction-label">REGISTRATION DETAILS</span>
+                                <h3>How to Correct an Incorrect GSTIN</h3>
+                            </div>
+                        </div>
+                        <p>A GSTIN error can affect the accuracy of invoice details and GST reporting.</p>
+                        <ol class="action-list">
+                            <li>Identify the customer or supplier ledger.</li>
+                            <li>Open the ledger alteration screen.</li>
+                            <li>Review the GST registration type and GSTIN.</li>
+                            <li>Enter the correct details using the relevant supporting documents.</li>
+                            <li>Save the ledger.</li>
+                            <li>Reopen the affected voucher.</li>
+                            <li>Verify the GSTIN displayed on the invoice and in the relevant GST reports.</li>
+                        </ol>
+                        <div class="step-tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>If the
+                                error concerns your own company's GSTIN, correct the company registration details rather
+                                than the customer ledger. If the invoice has already been issued or included in a filed
+                                return, check whether a separate invoice correction, amendment, or other compliance
+                                action is required.</span></div>
+                    </div>
+
+                    <div class="correction-card" id="incorrect-tax-type">
+                        <div class="correction-card-heading"><span class="correction-index">03</span>
+                            <div><span class="correction-label">TAX CLASSIFICATION</span>
+                                <h3>How to Correct Incorrect CGST, SGST, or IGST</h3>
+                            </div>
+                        </div>
+                        <p>GST may be incorrectly classified when a transaction is recorded with the wrong state or
+                            place-of-supply details. Eligible intra-state transactions generally attract CGST and SGST,
+                            while eligible inter-state transactions generally attract IGST.</p>
+                        <ol class="action-list">
+                            <li>Open the affected voucher.</li>
+                            <li>Check the supplier's and recipient's details.</li>
+                            <li>Verify the place of supply and nature of the transaction.</li>
+                            <li>Confirm whether the transaction is intra-state or inter-state under the applicable
+                                rules.</li>
+                            <li>Review the tax classification and GST configuration.</li>
+                            <li>Correct the transaction using the appropriate tax treatment.</li>
+                            <li>Verify the revised tax amounts and GST reports.</li>
+                        </ol>
+                        <div class="warning-note"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                            <p>Do not determine the tax treatment using the customer's state alone. The applicable
+                                place-of-supply rules and transaction circumstances must also be considered.</p>
+                        </div>
+                    </div>
+
+                    <div class="correction-card" id="incorrect-hsn-sac">
+                        <div class="correction-card-heading"><span class="correction-index">04</span>
+                            <div><span class="correction-label">GOODS AND SERVICES CLASSIFICATION</span>
+                                <h3>How to Correct an Incorrect HSN or SAC Code</h3>
+                            </div>
+                        </div>
+                        <p>HSN codes classify goods, while SAC codes classify services. Incorrect classification can
+                            affect invoice details and GST reporting.</p>
+                        <ol class="action-list">
+                            <li>Identify the affected stock item or service ledger.</li>
+                            <li>Verify the correct classification for the goods or services.</li>
+                            <li>Open the relevant stock item or ledger configuration.</li>
+                            <li>Correct the HSN or SAC details where appropriate.</li>
+                            <li>Review the applicable GST rate and other tax settings.</li>
+                            <li>Open the affected voucher and verify the displayed classification.</li>
+                            <li>Check the relevant GST reports.</li>
+                        </ol>
+                        <p class="article-footnote"><i class="fa-solid fa-file-circle-check"
+                                aria-hidden="true"></i><span>The correct HSN or SAC and the information required on the
+                                invoice depend on the goods or services and applicable GST requirements.</span></p>
+                    </div>
+
+                    <div class="correction-card" id="gst-not-calculating">
+                        <div class="correction-card-heading"><span class="correction-index">05</span>
+                            <div><span class="correction-label">AUTOMATIC TAX CALCULATION</span>
+                                <h3>How to Fix GST Not Calculating Automatically</h3>
+                            </div>
+                        </div>
+                        <p>GST may not appear automatically when entering a sales or purchase voucher. Possible causes
+                            include incorrect company GST settings, incomplete ledger details, missing tax
+                            classifications, or an incorrectly configured stock item.</p>
+                        <ol class="action-list">
+                            <li>Open the company GST configuration.</li>
+                            <li>Confirm that GST is enabled and the registration details are correct.</li>
+                            <li>Open the relevant sales or purchase ledger.</li>
+                            <li>Verify the ledger's GST applicability and tax classification.</li>
+                            <li>Check the stock item or service details.</li>
+                            <li>Confirm the applicable tax rate and transaction type.</li>
+                            <li>Reopen the voucher and review the calculation.</li>
+                        </ol>
+                        <p>If the problem continues, check the configuration and help documentation for your TallyPrime
+                            release. You can also review <a routerLink="/how-to-enable-gst-in-tallyprime">the GST
+                                enabling guide</a> and <a routerLink="/create-gst-ledgers-in-tallyprime">GST ledger
+                                setup instructions</a>.</p>
+                    </div>
+
+                    <div class="correction-card" id="incorrect-taxable-value">
+                        <div class="correction-card-heading"><span class="correction-index">06</span>
+                            <div><span class="correction-label">VOUCHER VALUE</span>
+                                <h3>How to Correct an Incorrect Taxable Value</h3>
+                            </div>
+                        </div>
+                        <p>The taxable value is the amount used to calculate GST, subject to the applicable valuation
+                            rules. Errors can occur because of incorrect quantities, rates, discounts, additional
+                            charges, or voucher entries.</p>
+                        <ol class="action-list">
+                            <li>Open the relevant voucher.</li>
+                            <li>Check the quantity and rate of each item.</li>
+                            <li>Verify discounts and additional charges.</li>
+                            <li>Recalculate the taxable value.</li>
+                            <li>Review the GST calculation.</li>
+                            <li>Save the corrected voucher.</li>
+                            <li>Verify the updated totals and relevant reports.</li>
+                        </ol>
+                        <div class="success-note"><i class="fa-solid fa-check-circle" aria-hidden="true"></i><span>Make
+                                sure the corrected value reflects the actual transaction and the applicable GST
+                                valuation rules.</span></div>
+                    </div>
+
+                    <div class="correction-card" id="duplicate-gst-entries">
+                        <div class="correction-card-heading"><span class="correction-index">07</span>
+                            <div><span class="correction-label">DUPLICATE TRANSACTIONS</span>
+                                <h3>How to Correct Duplicate GST Entries</h3>
+                            </div>
+                        </div>
+                        <p>Duplicate entries can occur when a transaction is recorded more than once or imported into
+                            TallyPrime multiple times. They may cause overstated sales, purchases, or GST amounts.</p>
+                        <ol class="action-list">
+                            <li>Review the sales or purchase register for the relevant period.</li>
+                            <li>Compare voucher dates, invoice numbers, supplier or customer names, and amounts.</li>
+                            <li>Confirm whether the entries are genuine duplicates.</li>
+                            <li>Check whether either entry has already been included in a filed GST return.</li>
+                            <li>Correct or reverse the duplicate transaction using the appropriate accounting procedure.
+                            </li>
+                            <li>Review the updated ledgers and GST reports.</li>
+                        </ol>
+                        <div class="warning-note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <p>Do not delete a transaction merely because two entries have similar amounts. Confirm the
+                                underlying invoices and supporting documents first.</p>
+                        </div>
+                    </div>
+
+                    <div class="correction-card" id="gst-report-mismatches">
+                        <div class="correction-card-heading"><span class="correction-index">08</span>
+                            <div><span class="correction-label">REPORT RECONCILIATION</span>
+                                <h3>How to Correct GST Report Mismatches</h3>
+                            </div>
+                        </div>
+                        <p>GST report mismatches can occur when accounting data differs from invoice records, return
+                            data, or GST portal information.</p>
+                        <ol class="action-list">
+                            <li>Select the relevant reporting period.</li>
+                            <li>Review the applicable GST reports in TallyPrime.</li>
+                            <li>Identify missing, incorrect, or unmatched transactions.</li>
+                            <li>Compare the records with the original invoices and supporting documents.</li>
+                            <li>Correct the accounting voucher or classification where necessary.</li>
+                            <li>Recheck the relevant GST report.</li>
+                            <li>Determine whether any separate amendment or adjustment is required on the GST portal.
+                            </li>
+                        </ol>
+                        <p>A mismatch does not always mean that the accounting voucher is wrong. It may result from
+                            timing differences, reporting classifications, or data that has not been updated. For a
+                            detailed review process, see <a routerLink="/how-to-check-gst-reports-in-tallyprime">how to
+                                check GST reports in TallyPrime</a>.</p>
+                    </div>
+                </section>
+
+                <!-- AFTER FILING -->
+                <section class="article-block" id="correct-gst-errors-after-filing">
+                    <div class="section-number">06 / AFTER RETURN FILING</div>
+                    <h2>How to Correct GST Errors After Filing a Return</h2>
+                    <p>Correcting an error before filing a GST return is different from correcting an error after
+                        filing. If the return has not yet been filed, review and correct the relevant accounting entries
+                        and reports before completing the filing process.</p>
+                    <p>If the return has already been filed, follow a separate review process:</p>
+                    <div class="timeline compact-timeline">
+                        <div class="timeline-item"><span class="timeline-number">01</span>
+                            <div class="timeline-content">
+                                <h3>Identify the exact discrepancy</h3>
+                                <p>Determine which transaction, tax amount, or return detail is incorrect.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">02</span>
+                            <div class="timeline-content">
+                                <h3>Review the filed return and invoice</h3>
+                                <p>Compare the filed return with the underlying invoice and supporting records.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">03</span>
+                            <div class="timeline-content">
+                                <h3>Correct accounting records where appropriate</h3>
+                                <p>Update the source voucher or master only after confirming the correct treatment.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">04</span>
+                            <div class="timeline-content">
+                                <h3>Determine the permitted correction process</h3>
+                                <p>Check the procedure for the relevant return and tax period under applicable GST rules
+                                    and deadlines.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item"><span class="timeline-number">05</span>
+                            <div class="timeline-content">
+                                <h3>Reconcile and retain records</h3>
+                                <p>Reconcile updated records with the GST portal and maintain supporting documentation.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="warning-note"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                        <p><strong>Important:</strong> Editing a voucher in TallyPrime does not automatically amend a
+                            filed GST return. The available correction process depends on the type of error, the return
+                            involved, and applicable GST rules and deadlines. Consult a qualified GST professional when
+                            the correction affects filed returns or tax liability.</p>
+                    </div>
+                </section>
+
+                <!-- VERIFY AFTER CORRECTION -->
+                <section class="article-block" id="verify-gst-errors-after-correction">
+                    <div class="section-number">07 / FINAL VERIFICATION</div>
+                    <h2>How to Verify GST Errors After Correction</h2>
+                    <p>After correcting an error, verify that the change has resolved the discrepancy. Use this
+                        checklist before treating the correction as complete.</p>
+                    <div class="verification-checklist">
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>The correct customer or supplier
+                                is selected.</span></div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>The GSTIN and registration
+                                details are accurate.</span></div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>The HSN or SAC classification is
+                                appropriate.</span></div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>The applicable GST rate is
+                                correct.</span></div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>CGST, SGST, or IGST is correctly
+                                classified.</span></div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>The taxable value and tax amounts
+                                are accurate.</span></div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>No duplicate entry has been
+                                created.</span></div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>The relevant GST reports reflect
+                                the correction.</span></div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>Filed returns have been reviewed
+                                separately, where applicable.</span></div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>Supporting documents have been
+                                retained.</span></div>
+                    </div>
+                    <div class="success-note"><i class="fa-solid fa-clipboard-check"
+                            aria-hidden="true"></i><span>Completing the verification process helps maintain accurate
+                            accounting and tax records.</span></div>
+                </section>
+
+                <!-- COMMON MISTAKES -->
+                <section class="article-block" id="common-mistakes">
+                    <div class="section-number">08 / AVOID FURTHER ERRORS</div>
+                    <h2>Common Mistakes to Avoid When Correcting GST Errors</h2>
+                    <div class="mistake-list">
+                        <div class="mistake-item"><span class="mistake-number">01</span>
+                            <div>
+                                <h3>Editing Without Checking the Original Invoice</h3>
+                                <p>Always refer to the original invoice, purchase order, or supporting document before
+                                    changing a transaction.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-number">02</span>
+                            <div>
+                                <h3>Changing Ledger Settings Without Checking Other Transactions</h3>
+                                <p>A change to a shared ledger or stock item can affect other transactions. Check the
+                                    impact before modifying master data.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-number">03</span>
+                            <div>
+                                <h3>Recording Manual Adjustments Without Investigating the Cause</h3>
+                                <p>Manual journal entries may create further discrepancies if the original problem is
+                                    caused by an incorrect voucher or tax configuration.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-number">04</span>
+                            <div>
+                                <h3>Ignoring the GST Portal</h3>
+                                <p>TallyPrime records and GST portal records may not automatically match after a
+                                    correction. Verify whether a separate portal-level action is required.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item"><span class="mistake-number">05</span>
+                            <div>
+                                <h3>Deleting Vouchers Without Proper Documentation</h3>
+                                <p>Deleting or altering vouchers without checking the accounting and tax impact can make
+                                    reconciliation more difficult. Follow the appropriate correction process and retain
+                                    an audit trail where required.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ -->
+                <section class="article-block faq-section" id="faqs">
+                    <div class="section-number">09 / COMMON QUESTIONS</div>
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>1. How do I correct GST errors in TallyPrime?</summary>
+                            <p>Identify the incorrect transaction, review the original invoice, check the relevant
+                                ledger and GST settings, correct the voucher or configuration, and verify the updated
+                                GST reports.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>2. Why is GST not calculating in TallyPrime?</summary>
+                            <p>GST may not calculate because of incorrect company settings, incomplete ledger
+                                information, missing tax classifications, or incorrect stock item details. Review the
+                                GST configuration and transaction setup.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>3. How can I correct the wrong GST rate in TallyPrime?</summary>
+                            <p>Verify the correct GST classification and rate for the actual supply, correct the
+                                relevant configuration or voucher, and review the recalculated tax amount.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>4. How do I correct a wrong GSTIN in TallyPrime?</summary>
+                            <p>Open the relevant company or party ledger, verify the registration details, enter the
+                                correct GSTIN, and check the affected voucher and invoice output.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>5. How do I fix CGST and SGST being calculated instead of IGST?</summary>
+                            <p>Review the transaction details, state information, place of supply, and applicable GST
+                                rules. Correct the tax classification only after confirming whether the supply is
+                                intra-state or inter-state.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>6. Can I correct a GST invoice after saving it?</summary>
+                            <p>Generally, you can reopen and alter a saved voucher if your permissions and configuration
+                                allow it. However, the appropriate procedure depends on whether the invoice has been
+                                issued, reported, or included in a filed return.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>7. Will correcting a voucher automatically update a filed GST return?</summary>
+                            <p>No. Editing the voucher does not itself amend a filed return. Review the relevant GST
+                                portal procedure and applicable correction rules.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>8. How do I find GST errors in TallyPrime?</summary>
+                            <p>Review the relevant GST reports, transaction registers, and exception or reconciliation
+                                reports available in your version. Compare discrepancies with the original invoices and
+                                supporting records.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>9. Is it safe to delete an incorrect GST voucher?</summary>
+                            <p>Deleting a voucher without checking its accounting and tax impact is not recommended.
+                                Determine whether alteration, cancellation, reversal, or another correction method is
+                                appropriate, especially if the transaction has already been reported.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>10. Can beginners learn GST error correction in TallyPrime?</summary>
+                            <p>Yes. Beginners can practise correcting tax rates, GSTIN details, HSN or SAC
+                                classifications, and voucher entries in a test company. Practical exercises help them
+                                understand the connection between accounting entries and GST reporting.</p>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- CONCLUSION -->
+                <section class="article-block" id="conclusion">
+                    <div class="section-number">10 / KEY TAKEAWAY</div>
+                    <h2>Conclusion</h2>
+                    <p>
+                        Correcting GST errors in TallyPrime is an important skill for maintaining accurate accounting
+                        records
+                        and preparing reliable GST reports. By checking the original invoices, reviewing ledger
+                        configurations,
+                        correcting tax classifications, verifying calculations, and reconciling reports, users can
+                        identify the
+                        cause of common GST discrepancies and resolve them more effectively.
+                    </p>
+                    <p>
+                        Accounting students should practise these corrections in a test company before handling live
+                        business
+                        transactions. They should also understand that changes to accounting records and corrections to
+                        filed
+                        GST returns are separate processes.
+                    </p>
+                    <div class="training-cta">
+                        <div class="training-cta-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                        </div>
+                        <div class="training-cta-content">
+                            <span>LEARN WITH RLT EDZARO</span>
+                            <h2>Want to improve your practical GST accounting skills?</h2>
+                            <p>RLT Edzaro offers Tally training for learners who want to develop practical accounting
+                                knowledge and improve their understanding of GST workflows.</p>
+                            <a class="training-button" href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                                target="_blank" rel="noopener">Explore Tally Training <i
+                                    class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RELATED ARTICLES -->
+                <section class="related-articles-section" id="related-articles"
+                    aria-labelledby="related-articles-heading">
+                    <div class="section-number">11 / CONTINUE LEARNING</div>
+                    <h2 id="related-articles-heading">Related Articles</h2>
+                    <p>Explore these related TallyPrime and GST guides to strengthen your practical accounting
+                        knowledge.</p>
+                    <div class="related-articles-grid">
+                        <a class="related-article-card" routerLink="/tallyprime-gst-invoice-format">
+                            <span class="related-article-icon"><i class="fa-solid fa-file-invoice"
+                                    aria-hidden="true"></i></span><span class="related-article-category">GST
+                                INVOICING</span>
+                            <h3>TallyPrime GST Invoice Format: Complete Guide</h3>
+                            <p>Understand GST invoice details and how to review invoice particulars.</p><span
+                                class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card"
+                            routerLink="/how-to-record-reverse-charge-entries-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-rotate"
+                                    aria-hidden="true"></i></span><span class="related-article-category">GST
+                                ACCOUNTING</span>
+                            <h3>How to Record Reverse Charge Entries in TallyPrime</h3>
+                            <p>Learn the accounting workflow for transactions covered by reverse charge.</p><span
+                                class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/how-to-check-gst-reports-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-chart-column"
+                                    aria-hidden="true"></i></span><span class="related-article-category">GST
+                                REPORTS</span>
+                            <h3>How to Check GST Reports in TallyPrime</h3>
+                            <p>Review GST reports, tax details, and return-related information.</p><span
+                                class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/how-to-perform-bank-reconciliation-in-tallyprime">
+                            <span class="related-article-icon"><i class="fa-solid fa-building-columns"
+                                    aria-hidden="true"></i></span><span
+                                class="related-article-category">RECONCILIATION</span>
+                            <h3>How to Perform Bank Reconciliation in TallyPrime</h3>
+                            <p>Learn to compare bank transactions and investigate accounting differences.</p><span
+                                class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                        <a class="related-article-card" routerLink="/tallyprime-voucher-types-explained-with-examples">
+                            <span class="related-article-icon"><i class="fa-solid fa-receipt"
+                                    aria-hidden="true"></i></span><span class="related-article-category">VOUCHER
+                                MANAGEMENT</span>
+                            <h3>TallyPrime Voucher Types Explained</h3>
+                            <p>Understand the vouchers used to record and correct accounting transactions.</p><span
+                                class="related-article-link">Read article <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i></span>
+                        </a>
+                    </div>
+                </section>
+
+                <button type="button" class="back-to-top" (click)="scrollToTop($event)"><i class="fa-solid fa-arrow-up"
+                        aria-hidden="true"></i> Back to Top</button>
+                <div class="article-footnote"><i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <p><strong>Publishing note:</strong> Verify TallyPrime menu names against the release used by your
+                        institute. Tax treatment and post-filing correction procedures depend on the transaction, return
+                        period, and applicable GST rules.</p>
+                </div>
+            </article>
+
+            <!-- SIDEBAR -->
+            <aside class="article-sidebar" aria-label="Article navigation and information">
+                <div class="sidebar-card">
+                    <div class="sidebar-heading"><span class="sidebar-heading-icon"><i class="fa-solid fa-list-ul"
+                                aria-hidden="true"></i></span>
+                        <div><span>ON THIS PAGE</span>
+                            <h3>Table of Contents</h3>
+                        </div>
+                    </div>
+                    <nav class="article-toc" aria-label="Table of contents">
+                        <a href="#introduction"
+                            (click)="scrollToSection($event, 'introduction')"><span>01</span><strong>Introduction</strong></a>
+                        <a href="#what-are-gst-errors"
+                            (click)="scrollToSection($event, 'what-are-gst-errors')"><span>02</span><strong>What Are GST
+                                Errors?</strong></a>
+                        <a href="#why-correct-gst-errors"
+                            (click)="scrollToSection($event, 'why-correct-gst-errors')"><span>03</span><strong>Why
+                                Correct GST Errors?</strong></a>
+                        <a href="#identify-gst-errors"
+                            (click)="scrollToSection($event, 'identify-gst-errors')"><span>04</span><strong>Identify GST
+                                Errors</strong></a>
+                        <a href="#correct-common-gst-errors"
+                            (click)="scrollToSection($event, 'correct-common-gst-errors')"><span>05</span><strong>Correct
+                                Common GST Errors</strong></a>
+                        <a href="#correct-gst-errors-after-filing"
+                            (click)="scrollToSection($event, 'correct-gst-errors-after-filing')"><span>06</span><strong>Errors
+                                After Filing</strong></a>
+                        <a href="#verify-gst-errors-after-correction"
+                            (click)="scrollToSection($event, 'verify-gst-errors-after-correction')"><span>07</span><strong>Verify
+                                Corrections</strong></a>
+                        <a href="#common-mistakes"
+                            (click)="scrollToSection($event, 'common-mistakes')"><span>08</span><strong>Common
+                                Mistakes</strong></a>
+                        <a href="#faqs"
+                            (click)="scrollToSection($event, 'faqs')"><span>09</span><strong>FAQs</strong></a>
+                        <a href="#conclusion"
+                            (click)="scrollToSection($event, 'conclusion')"><span>10</span><strong>Conclusion</strong></a>
+                        <a href="#related-articles"
+                            (click)="scrollToSection($event, 'related-articles')"><span>11</span><strong>Related
+                                Articles</strong></a>
+                    </nav>
+                </div>
+                <div class="sidebar-card article-info-card">
+                    <span class="sidebar-label">ARTICLE INFORMATION</span>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-regular fa-clock"
+                                aria-hidden="true"></i></span>
+                        <div><small>Reading time</small><strong>12–15 minutes</strong></div>
+                    </div>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-solid fa-signal"
+                                aria-hidden="true"></i></span>
+                        <div><small>Level</small><strong>Beginner to intermediate</strong></div>
+                    </div>
+                    <div class="article-info-item"><span class="info-icon"><i class="fa-solid fa-tags"
+                                aria-hidden="true"></i></span>
+                        <div><small>Category</small><strong>TallyPrime GST Accounting</strong></div>
+                    </div>
+                </div>
+                <div class="sidebar-card sidebar-course">
+                    <span class="sidebar-course-icon"><i class="fa-solid fa-graduation-cap"
+                            aria-hidden="true"></i></span>
+                    <span class="course-label">BUILD PRACTICAL SKILLS</span>
+                    <h3>Learn TallyPrime with RLT Edzaro</h3>
+                    <p>Develop practical knowledge of GST, vouchers, accounting entries, and business workflows.</p>
+                    <div class="course-points">
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> GST accounting</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> Practical vouchers</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> Reports</div>
+                        <div><i class="fa-solid fa-check" aria-hidden="true"></i> Hands-on learning</div>
+                    </div>
+                    <a class="sidebar-button" href="https://rltedzaro.com/tally-training-institute-in-chennai"
+                        target="_blank" rel="noopener">Explore Tally Training <i class="fa-solid fa-arrow-right"
+                            aria-hidden="true"></i></a>
+                </div>
+                <div class="sidebar-card related-topics"><span class="sidebar-label">RELATED TOPICS</span>
+                    <div class="topic-tags"><span>GST</span><span>TallyPrime</span><span>GSTIN</span><span>HSN /
+                            SAC</span><span>Tax rates</span><span>Reconciliation</span></div>
+                </div>
+                <button type="button" class="sidebar-back" (click)="scrollToTop($event)"><i class="fa-solid fa-arrow-up"
+                        aria-hidden="true"></i> Back to Top</button>
+            </aside>
+        </div>
+    </section>
+</div>

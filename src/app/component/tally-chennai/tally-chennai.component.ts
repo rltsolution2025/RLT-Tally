@@ -1,0 +1,855 @@
+import { CommonModule, DOCUMENT } from '@angular/common';
+import {
+  Component,
+  Inject,
+  OnInit,
+  Renderer2,
+  inject,
+} from '@angular/core';
+import {
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { Meta, Title } from '@angular/platform-browser';
+import { ApiService } from '../../services/api.service';
+
+
+// =====================================================
+// INTERFACES
+// =====================================================
+
+interface CourseModule {
+  title: string;
+  topics: string[];
+}
+
+interface LearningAudience {
+  title: string;
+  description: string;
+}
+
+interface CourseProgram {
+  title: string;
+  description: string;
+}
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+// =====================================================
+// COMPONENT
+// =====================================================
+
+@Component({
+  selector: 'app-tally-chennai',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+
+  ],
+  templateUrl: './tally-chennai.component.html',
+  styleUrl: './tally-chennai.component.css',
+})
+export class TallyChennaiComponent implements OnInit {
+
+  // =====================================================
+  // DEPENDENCY INJECTION
+  // Fix for TS2729: FormBuilder initialized using inject()
+  // =====================================================
+
+  private readonly formBuilder = inject(FormBuilder);
+
+  // =====================================================
+  // BASIC PAGE SETTINGS
+  // =====================================================
+
+  readonly pageUrl =
+    'https://rltedzaro.com/tally-training-institute-in-chennai';
+
+  readonly certificateImage =
+    '/Cert/tally-authorised-certificate.jpg';
+
+  // Keep image files inside the Angular public folder at these paths.
+  // Example: public/SEO-IMAGES/Tally/tallyprime-practice.jpg
+  readonly pageImages = {
+    heroTraining: '/SEO-IMAGES/Mentorship/Training.jpeg',
+    tallyPrimePractice: '/SEO-IMAGES/Tally/tallyprime-practice.jpg',
+    gstPractice: '/SEO-IMAGES/Tally/gst-accounting-practice.jpg',
+    inventoryPractice: '/SEO-IMAGES/Tally/inventory-management.jpg',
+    masterAccountant: '/SEO-IMAGES/Tally/master-accountant-training.jpg',
+  };
+
+  // Focus areas highlighted in the Master Accountant Using Tally programme.
+  readonly masterAccountantSkills = [
+    'Accounting fundamentals and company setup',
+    'Ledger creation and voucher management',
+    'GST-related accounting entries and reports',
+    'Inventory records and stock management',
+    'Payroll concepts and employee records',
+    'Financial statements and business reports',
+  ];
+
+  isSubmitting = false;
+  submitMessage = '';
+  submitSuccess = false;
+  certificateImageError = false;
+
+  // =====================================================
+  // COURSE OPTIONS
+  // =====================================================
+
+  readonly courseOptions = [
+    'Tally Essential Comprehensive',
+    'Tally Professional',
+    'GST Using TallyPrime',
+    'GST Simulation',
+    'Payroll & Income Tax',
+    'Master Accountant Using Tally',
+    'Complete Guide to Inventory Management',
+    'Not sure yet - please guide me',
+  ];
+
+  // =====================================================
+  // ENQUIRY FORM
+  // =====================================================
+
+  readonly enquiryForm = this.formBuilder.group({
+    name: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(2),
+        Validators.maxLength(80),
+      ],
+    ],
+
+    phone: [
+      '',
+      [
+        Validators.required,
+        Validators.pattern(/^[6-9][0-9]{9}$/),
+      ],
+    ],
+
+    email: [
+      '',
+      [
+        Validators.email,
+        Validators.maxLength(120),
+      ],
+    ],
+
+    course: [
+      '',
+      Validators.required,
+    ],
+
+    message: [
+      '',
+      [
+        Validators.maxLength(600),
+      ],
+    ],
+  });
+
+  // =====================================================
+  // TALLY COURSE CURRICULUM
+  // =====================================================
+
+  readonly curriculum: CourseModule[] = [
+
+    {
+      title: 'TallyPrime Fundamentals',
+      topics: [
+        'Introduction to TallyPrime',
+        'Accounting fundamentals',
+        'Company creation and configuration',
+        'Interface, navigation and software settings',
+      ],
+    },
+
+    {
+      title: 'Accounting & Voucher Management',
+      topics: [
+        'Ledger creation and management',
+        'Accounting groups',
+        'Payment, receipt, contra and journal vouchers',
+        'Sales, purchase, debit and credit notes',
+      ],
+    },
+
+    {
+      title: 'GST Using TallyPrime',
+      topics: [
+        'GST fundamentals and company setup',
+        'GST ledger creation',
+        'GST sales and purchase entries',
+        'Taxable, exempt transactions and reports',
+      ],
+    },
+
+    {
+      title: 'Inventory Management',
+      topics: [
+        'Stock groups and stock items',
+        'Units of measurement',
+        'Godown management',
+        'Stock tracking and inventory reports',
+      ],
+    },
+
+    {
+      title: 'Banking & Financial Reports',
+      topics: [
+        'Bank accounts and reconciliation',
+        'Cash and bank transactions',
+        'Profit and loss statement',
+        'Balance sheet and financial reporting',
+      ],
+    },
+
+    {
+      title: 'Payroll Management',
+      topics: [
+        'Employee records',
+        'Payroll configuration',
+        'Salary structures and processing',
+        'Payroll reports',
+      ],
+    },
+
+    {
+      title: 'Business Accounting & Reports',
+      topics: [
+        'Day-to-day business accounting',
+        'Business transaction management',
+        'Outstanding receivables and payables',
+        'Accounting reports and financial data',
+      ],
+    },
+
+  ];
+
+  // =====================================================
+  // WHO CAN JOIN
+  // =====================================================
+
+  readonly audiences: LearningAudience[] = [
+
+    {
+      title: 'Commerce students',
+      description:
+        'Connect classroom accounting concepts with computerised accounting tasks.',
+    },
+
+    {
+      title: 'Graduates & freshers',
+      description:
+        'Build familiarity with ledgers, vouchers, GST entries and business records.',
+    },
+
+    {
+      title: 'Job seekers',
+      description:
+        'Develop software skills relevant to entry-level accounts and office responsibilities.',
+    },
+
+    {
+      title: 'Working professionals',
+      description:
+        'Strengthen your understanding of accounting workflows and financial operations.',
+    },
+
+    {
+      title: 'Business owners',
+      description:
+        'Understand how business transactions, stock details and financial records are organised.',
+    },
+
+    {
+      title: 'Career changers',
+      description:
+        'Explore computerised accounting as an additional professional skill.',
+    },
+
+  ];
+
+  // =====================================================
+  // AVAILABLE COURSE PROGRAMS
+  // =====================================================
+
+  readonly coursePrograms: CourseProgram[] = [
+
+    {
+      title: 'Tally Essential Comprehensive',
+      description:
+        'Build a foundation in accounting concepts, business transactions, ledger management and voucher entry.',
+    },
+
+    {
+      title: 'Tally Professional',
+      description:
+        'Explore Tally, GST, payroll, inventory management and financial reporting in a broader programme.',
+    },
+
+    {
+      title: 'GST Using TallyPrime',
+      description:
+        'Understand GST-related accounting transactions and relevant features within TallyPrime.',
+    },
+
+    {
+      title: 'GST Simulation',
+      description:
+        'Practise GST-related accounting workflows through guided exercises.',
+    },
+
+    {
+      title: 'Payroll & Income Tax',
+      description:
+        'Learn about employee records, payroll processes, salary calculations and income tax concepts.',
+    },
+
+    {
+      title: 'Master Accountant Using Tally',
+      description:
+        'Develop wider accounting and software knowledge for business financial management.',
+    },
+
+    {
+      title: 'Complete Guide to Inventory Management',
+      description:
+        'Explore stock records, inventory concepts and the processes used to organise stock information.',
+    },
+
+  ];
+
+  // =====================================================
+  // CAREER OPPORTUNITIES
+  // =====================================================
+
+  readonly careerRoles = [
+    'Junior Accountant',
+    'Accounts Assistant',
+    'Billing Executive',
+    'GST Accounts Assistant',
+    'Inventory Executive',
+    'Payroll Assistant',
+  ];
+
+  // =====================================================
+  // FREQUENTLY ASKED QUESTIONS
+  // =====================================================
+
+  readonly faqs: FaqItem[] = [
+
+    {
+      question: 'What is a Tally course?',
+      answer:
+        'A Tally course introduces learners to accounting software used to record business transactions and organise information such as GST-related entries, inventory, payroll and financial reports. TallyPrime is used for computerised accounting and business financial management.',
+    },
+
+    {
+      question: 'Where can I learn Tally in Chennai?',
+      answer:
+        'RLT EDZARO offers Tally training at its Kodambakkam centre in Chennai. Course options cover TallyPrime, GST, accounting, inventory management and payroll.',
+    },
+
+    {
+      question: 'Can I learn Tally without accounting knowledge?',
+      answer:
+        'Yes. Beginners can start with accounting fundamentals and become familiar with TallyPrime step by step. Learning the concepts alongside software practice can make the process easier to follow.',
+    },
+
+    {
+      question: 'Does the Tally course include GST?',
+      answer:
+        'RLT EDZARO has Tally training and GST-related learning options. Depending on the selected programme, topics may include GST configuration, accounting entries, tax-related transactions and GST reports in TallyPrime.',
+    },
+
+    {
+      question: 'Is Tally useful for getting an accounting job?',
+      answer:
+        'TallyPrime skills can be relevant to roles such as accounts assistant, junior accountant and billing executive. Employers may also look for accounting fundamentals, Excel skills, communication and business documentation knowledge.',
+    },
+
+    {
+      question: 'How long does it take to learn Tally?',
+      answer:
+        'Duration depends on the selected syllabus, training schedule and your previous knowledge. Basic software concepts can be introduced first, while GST, inventory, payroll and advanced accounting topics need further practice.',
+    },
+
+    {
+      question: 'Who can join a Tally course?',
+      answer:
+        'Students, commerce graduates, freshers, job seekers, business owners and working professionals can learn TallyPrime to develop accounting software skills.',
+    },
+
+    {
+      question: 'What is the difference between Tally and TallyPrime?',
+      answer:
+        'TallyPrime is the business accounting software platform from Tally Solutions. It supports accounting, inventory, taxation and business reporting, with an interface and features that differ from older Tally versions.',
+    },
+
+    {
+      question: 'Does Tally training include practical exercises?',
+      answer:
+        'Practical activities may include company creation, ledger setup, voucher entry, GST transactions, inventory records and report generation, depending on the programme.',
+    },
+
+    {
+      question: 'What are the career opportunities after learning Tally?',
+      answer:
+        'Learners may explore accounting, billing, bookkeeping, inventory, payroll and business administration roles. Career outcomes depend on individual qualifications, practical knowledge and experience.',
+    },
+
+    {
+      question: 'Where is RLT EDZARO located in Chennai?',
+      answer:
+        'The Chennai training centre is at 2, 1st Street, Corporation Colony, Rangarajapuram, Kodambakkam, Chennai, Tamil Nadu 600024.',
+    },
+
+    {
+      question: 'Is RLT EDZARO associated with Tally Education?',
+      answer:
+        'RLT EDZARO identifies as an authorised partner of Tally Education. Confirm the certification route, assessment requirements and course-specific conditions with the institute before enrolment.',
+    },
+
+  ];
+
+  // =====================================================
+  // CONSTRUCTOR
+  // =====================================================
+
+  constructor(
+    private readonly apiService: ApiService,
+    private readonly meta: Meta,
+    private readonly title: Title,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document,
+  ) { }
+
+  // =====================================================
+  // COMPONENT INITIALIZATION
+  // =====================================================
+
+  ngOnInit(): void {
+    this.setSeoMetadata();
+    this.setCanonicalUrl(this.pageUrl);
+    this.addStructuredData();
+  }
+
+  // =====================================================
+  // SMOOTH SCROLL
+  // =====================================================
+
+  scrollToSection(
+    sectionId: string,
+    event?: Event,
+  ): void {
+
+    event?.preventDefault();
+
+    const target =
+      this.document.getElementById(sectionId);
+
+    if (!target) {
+      return;
+    }
+
+    target.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }
+
+  // =====================================================
+  // COURSE SELECTION
+  // =====================================================
+
+  selectCourse(
+    course: string,
+    event?: Event,
+  ): void {
+
+    event?.preventDefault();
+
+    this.enquiryForm.controls.course.setValue(course);
+
+    this.scrollToSection('tc-enquiry');
+  }
+
+  // =====================================================
+  // CERTIFICATE IMAGE ERROR
+  // =====================================================
+
+  onCertificateImageError(): void {
+    this.certificateImageError = true;
+  }
+
+  // Hide a missing image and reveal the designed CSS fallback in its frame.
+  onContentImageError(event: Event): void {
+    const image = event.target as HTMLImageElement | null;
+
+    if (!image) {
+      return;
+    }
+
+    image.style.display = 'none';
+    image.closest('.tc-image-frame')?.classList.add('tc-image-missing');
+  }
+
+  // =====================================================
+  // PHONE NUMBER NORMALIZATION
+  // =====================================================
+
+  private normalizePhoneNumber(value: unknown): string {
+    return String(value ?? '').replace(/\D/g, '').trim();
+  }
+
+  // =====================================================
+  // ENQUIRY FORM SUBMISSION
+  // =====================================================
+
+  submitEnquiry(): void {
+    if (this.enquiryForm.invalid) {
+      this.enquiryForm.markAllAsTouched();
+      this.submitSuccess = false;
+      this.submitMessage =
+        'Please check the required fields and try again.';
+      return;
+    }
+
+    if (this.isSubmitting) {
+      return;
+    }
+
+    this.isSubmitting = true;
+    this.submitMessage = '';
+    this.submitSuccess = false;
+
+    const formValue = this.enquiryForm.getRawValue();
+    const mobileNumber = this.normalizePhoneNumber(formValue.phone);
+
+    // Validate the mobile number before sending it to the API.
+    if (!/^[6-9][0-9]{9}$/.test(mobileNumber)) {
+      this.isSubmitting = false;
+      this.submitSuccess = false;
+      this.submitMessage =
+        'Please enter a valid 10-digit Indian mobile number.';
+      this.enquiryForm.controls.phone.markAsTouched();
+      return;
+    }
+
+    // IMPORTANT:
+    // The Mongoose contact schema stores the number in `mobile`.
+    // Keep the form control named `phone`, but send `mobile` to the backend.
+    const payload = {
+      name: String(formValue.name ?? '').trim(),
+      email: String(formValue.email ?? '').trim(),
+      mobile: mobileNumber,
+      course: String(formValue.course ?? '').trim(),
+      message: String(formValue.message ?? '').trim(),
+      enquiryLocation: 'Chennai',
+      pageName: 'Tally Course in Chennai',
+    };
+
+    // Debug safely: do not print the visitor's complete phone number.
+    console.log('Tally enquiry payload:', {
+      ...payload,
+      mobile: `******${mobileNumber.slice(-4)}`,
+      mobileLength: mobileNumber.length,
+    });
+
+    this.apiService.contact(payload).subscribe({
+      next: (response: any) => {
+        console.log('Tally enquiry API response:', response);
+
+        this.isSubmitting = false;
+        this.submitSuccess = true;
+        this.submitMessage =
+          'Thank you. Your course enquiry has been submitted successfully.';
+
+        this.enquiryForm.reset({
+          name: '',
+          phone: '',
+          email: '',
+          course: '',
+          message: '',
+        });
+      },
+
+      error: (error: any) => {
+        console.error('Tally enquiry API error:', error);
+
+        this.isSubmitting = false;
+        this.submitSuccess = false;
+        this.submitMessage =
+          'We could not submit your enquiry right now. Please call +91 96006 81581 or try again.';
+      },
+    });
+  }
+
+  // =====================================================
+  // SEO METADATA
+  // =====================================================
+
+  private setSeoMetadata(): void {
+    const pageTitle =
+      'Tally Training Institute in Chennai | TallyPrime & GST Course - RLT Edzaro';
+
+    const description =
+      'Learn TallyPrime, accounting, GST, inventory and payroll at RLT Edzaro in Kodambakkam, Chennai. Explore practical course modules and enquire about available programmes.';
+
+    this.title.setTitle(pageTitle);
+
+    this.meta.updateTag({
+      name: 'description',
+      content: description,
+    });
+
+    // Google does not use the meta keywords tag for ranking.
+    // Remove any old value inherited from index.html.
+    this.meta.removeTag("name='keywords'");
+
+    this.meta.updateTag({
+      name: 'robots',
+      content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    });
+
+    this.meta.updateTag({
+      name: 'author',
+      content: 'RLT Edzaro',
+    });
+
+    this.meta.updateTag({
+      name: 'theme-color',
+      content: '#0b2a68',
+    });
+
+    // Open Graph metadata
+    this.meta.updateTag({
+      property: 'og:title',
+      content: pageTitle,
+    });
+
+    this.meta.updateTag({
+      property: 'og:description',
+      content: description,
+    });
+
+    this.meta.updateTag({
+      property: 'og:type',
+      content: 'website',
+    });
+
+    this.meta.updateTag({
+      property: 'og:url',
+      content: this.pageUrl,
+    });
+
+    this.meta.updateTag({
+      property: 'og:image',
+      content: 'https://rltedzaro.com/SEO-IMAGES/Mentorship/Training.jpeg',
+    });
+
+    this.meta.updateTag({
+      property: 'og:image:alt',
+      content: 'TallyPrime and accounting training at RLT Edzaro in Chennai',
+    });
+
+    this.meta.updateTag({
+      property: 'og:site_name',
+      content: 'RLT Edzaro',
+    });
+
+    this.meta.updateTag({
+      property: 'og:locale',
+      content: 'en_IN',
+    });
+
+    // X / Twitter metadata
+    this.meta.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+
+    this.meta.updateTag({
+      name: 'twitter:title',
+      content: pageTitle,
+    });
+
+    this.meta.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+
+    this.meta.updateTag({
+      name: 'twitter:image',
+      content: 'https://rltedzaro.com/SEO-IMAGES/Mentorship/Training.jpeg',
+    });
+  }
+
+  // =====================================================
+  // CANONICAL URL
+  // =====================================================
+
+  private setCanonicalUrl(url: string): void {
+
+    let link =
+      this.document.querySelector<HTMLLinkElement>(
+        "link[rel='canonical']",
+      );
+
+    if (!link) {
+
+      link =
+        this.renderer.createElement('link') as HTMLLinkElement;
+
+      this.renderer.setAttribute(
+        link,
+        'rel',
+        'canonical',
+      );
+
+      this.renderer.appendChild(
+        this.document.head,
+        link,
+      );
+
+    }
+
+    this.renderer.setAttribute(
+      link,
+      'href',
+      url,
+    );
+
+  }
+
+  // =====================================================
+  // JSON-LD STRUCTURED DATA
+  // =====================================================
+
+  private addStructuredData(): void {
+    const organizationId = 'https://rltedzaro.com/#organization';
+    const websiteId = 'https://rltedzaro.com/#website';
+    const pageId = `${this.pageUrl}#webpage`;
+    const courseId = `${this.pageUrl}#course`;
+
+    const schemas = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'EducationalOrganization',
+          '@id': organizationId,
+          name: 'RLT Edzaro',
+          alternateName: 'RLT Academy of Excellence',
+          url: 'https://rltedzaro.com/',
+          description:
+            'RLT Edzaro provides software, IT, Tally and accounting training in Chennai.',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://rltedzaro.com/assets/logo.png',
+          },
+          email: 'contact@rltedzaro.com',
+          telephone: ['+91 96006 81581', '+91 89255 00513'],
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress:
+              '2, 1st Street, Corporation Colony, Rangarajapuram, Kodambakkam',
+            addressLocality: 'Chennai',
+            addressRegion: 'Tamil Nadu',
+            postalCode: '600024',
+            addressCountry: 'IN',
+          },
+          areaServed: {
+            '@type': 'City',
+            name: 'Chennai',
+          },
+        },
+        {
+          '@type': 'WebSite',
+          '@id': websiteId,
+          url: 'https://rltedzaro.com/',
+          name: 'RLT Edzaro',
+          publisher: { '@id': organizationId },
+          inLanguage: 'en-IN',
+        },
+        {
+          '@type': 'WebPage',
+          '@id': pageId,
+          url: this.pageUrl,
+          name:
+            'Tally Training Institute in Chennai | TallyPrime & GST Course - RLT Edzaro',
+          description:
+            'TallyPrime, GST, accounting, inventory and payroll training at RLT Edzaro, Kodambakkam, Chennai.',
+          isPartOf: { '@id': websiteId },
+          about: { '@id': courseId },
+          publisher: { '@id': organizationId },
+          inLanguage: 'en-IN',
+          breadcrumb: { '@id': `${this.pageUrl}#breadcrumb` },
+        },
+        {
+          '@type': 'Course',
+          '@id': courseId,
+          name: 'Tally Training Course in Chennai with GST',
+          description:
+            'Training covering TallyPrime fundamentals, accounting, voucher management, GST-related transactions, inventory, banking, payroll and financial reporting.',
+          provider: { '@id': organizationId },
+          inLanguage: 'en-IN',
+          courseMode: 'Onsite',
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${this.pageUrl}#breadcrumb`,
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: 'https://rltedzaro.com/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Tally Training Institute in Chennai',
+              item: this.pageUrl,
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${this.pageUrl}#faq`,
+          mainEntity: this.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
+    };
+
+    const scriptId = 'rlt-tally-chennai-jsonld';
+    const existing = this.document.getElementById(scriptId);
+
+    if (existing) {
+      this.renderer.removeChild(this.document.head, existing);
+    }
+
+    const script = this.renderer.createElement('script') as HTMLScriptElement;
+
+    this.renderer.setAttribute(script, 'type', 'application/ld+json');
+    this.renderer.setAttribute(script, 'id', scriptId);
+    this.renderer.setProperty(script, 'text', JSON.stringify(schemas));
+    this.renderer.appendChild(this.document.head, script);
+  }
+
+}
