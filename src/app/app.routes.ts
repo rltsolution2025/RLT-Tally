@@ -150,6 +150,7 @@ import { SamplePage } from './page/sample-page/sample-page';
 import { SamplePage2 } from './page/sample-page-2/sample-page-2';
 import { AiemProgram } from './specail-programs/aiem-program/aiem-program';
 import { TallyprimeSkillsForAccountingJobs } from './blogs/tallyprime-skills-for-accounting-jobs/tallyprime-skills-for-accounting-jobs';
+import { HolidayCalendar } from './holidays-list/holiday-calendar/holiday-calendar';
 
 export const routes: Routes = [
   { path: '', component: Home, pathMatch: 'full' },
@@ -469,6 +470,10 @@ export const routes: Routes = [
   //Special Programs
   { path: 'future-tech-programs-for-kids', component: KidsProgram },
   { path: 'aiem-program', component: AiemProgram },
+
+  //Calender 
+  { path: 'holiday_list', redirectTo: 'holiday_list/2027', pathMatch: 'full' },
+  { path: 'holiday_list/:year', component: HolidayCalendar },
 ];
 
 /**
