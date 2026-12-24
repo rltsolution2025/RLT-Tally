@@ -1,1 +1,138 @@
-<p>holiday-calendar works!</p>
+<main class="holiday-page">
+    <section class="holiday-heading">
+        <div class="heading-content">
+            <p class="eyebrow">{{ selectedState?.name }} | HOLIDAY CALENDAR</p>
+            <h1>{{ selectedState?.name }} Public Holidays</h1>
+            <p class="intro">
+                Browse public holidays for {{ selectedState?.name }}. Select a year, month, holiday type or religion to filter the list.
+            </p>
+        </div>
+
+        <a class="back-link" routerLink="/holiday_list" aria-label="Back to state selection">
+            <span aria-hidden="true">&#8592;</span> All States and Union Territories
+        </a>
+    </section>
+
+    <section class="holiday-panel" aria-label="Holiday filters and list">
+        <div class="filter-toolbar">
+            <div class="filters">
+                <div class="filter-field">
+                    <label for="yearFilter">Year</label>
+                    <select id="yearFilter" name="year" [(ngModel)]="selectedYear" (ngModelChange)="onYearChange($event)">
+            @for (year of years; track year) {
+              <option [ngValue]="year">{{ year }}</option>
+            }
+          </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="monthFilter">Month</label>
+                    <select id="monthFilter" name="month" [(ngModel)]="selectedMonth">
+            <option [ngValue]="'All'">-- Select Month --</option>
+            @for (month of months; track month.value) {
+              <option [ngValue]="month.value">{{ month.label }}</option>
+            }
+          </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="typeFilter">Type</label>
+                    <select id="typeFilter" name="type" [(ngModel)]="selectedType">
+            <option [ngValue]="'All'">-- Select Type --</option>
+            @for (type of holidayTypes; track type) {
+              @if (type !== 'All') {
+                <option [ngValue]="type">{{ type }}</option>
+              }
+            }
+          </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="religionFilter">Religion</label>
+                    <select id="religionFilter" name="religion" [(ngModel)]="selectedReligion">
+            @for (religion of religions; track religion.value) {
+              <option [ngValue]="religion.value">{{ religion.label }}</option>
+            }
+          </select>
+                </div>
+
+                <button type="button" class="reset-button" (click)="resetFilters()">
+          Reset
+        </button>
+            </div>
+
+            <p class="effective-date">
+                Effective From: <strong>{{ effectiveFrom }}</strong>
+            </p>
+        </div>
+
+        <div class="table-summary">
+            <span>{{ sortedHolidays.length }} holidays found</span>
+            <span>Year: {{ selectedYear }}</span>
+        </div>
+
+        <div class="table-scroll" role="region" [attr.aria-label]="(selectedState?.name ?? 'State') + ' public holiday list'" tabindex="0">
+            <table class="holiday-table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="serial-column">S.No</th>
+                        <th scope="col" class="holiday-column">
+                            <button type="button" class="sort-button" (click)="sortBy('name')">
+                Holidays
+                <span class="sort-icon" [class.active]="isSortedBy('name')" [class.desc]="isSortedBy('name') && !sortAscending"></span>
+              </button>
+                        </th>
+                        <th scope="col">
+                            <button type="button" class="sort-button" (click)="sortBy('month')">
+                Month
+                <span class="sort-icon" [class.active]="isSortedBy('month')" [class.desc]="isSortedBy('month') && !sortAscending"></span>
+              </button>
+                        </th>
+                        <th scope="col">
+                            <button type="button" class="sort-button" (click)="sortBy('date')">
+                Date
+                <span class="sort-icon" [class.active]="isSortedBy('date')" [class.desc]="isSortedBy('date') && !sortAscending"></span>
+              </button>
+                        </th>
+                        <th scope="col">
+                            <button type="button" class="sort-button" (click)="sortBy('day')">
+                Day
+                <span class="sort-icon" [class.active]="isSortedBy('day')" [class.desc]="isSortedBy('day') && !sortAscending"></span>
+              </button>
+                        </th>
+                        <th scope="col">
+                            <button type="button" class="sort-button" (click)="sortBy('type')">
+                Type
+                <span class="sort-icon" [class.active]="isSortedBy('type')" [class.desc]="isSortedBy('type') && !sortAscending"></span>
+              </button>
+                        </th>
+                        <th scope="col" class="remarks-column">Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (holiday of sortedHolidays; track holiday.id; let index = $index) {
+                    <tr>
+                        <td class="serial-cell">{{ index + 1 }}</td>
+                        <td class="holiday-name">{{ holiday.name }}</td>
+                        <td>{{ getMonthShort(holiday.date) }}</td>
+                        <td class="date-cell">{{ formatDate(holiday.date) }}</td>
+                        <td>{{ getWeekday(holiday.date) }}</td>
+                        <td>
+                            <span class="type-label" [class.national]="holiday.type === 'National'" [class.optional]="holiday.type === 'Optional'">{{ holiday.type }}</span>
+                        </td>
+                        <td>{{ holiday.remarks }}</td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td colspan="7" class="empty-cell">
+                            @if (hasStateSpecificHolidayData) { No holidays match the selected filters. Try another month, type or religion. } @else { Holiday records for {{ selectedState?.name }} in {{ selectedYear }} have not been added yet. }
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+</main>

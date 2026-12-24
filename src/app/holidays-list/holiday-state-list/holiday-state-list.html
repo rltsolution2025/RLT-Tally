@@ -1,0 +1,56 @@
+<section class="state-list-page" aria-labelledby="state-list-title">
+    <header class="page-heading">
+        <div class="heading-copy">
+            <span class="eyebrow">INDIA HOLIDAY CALENDAR</span>
+            <h1 id="state-list-title">State-wise Public Holidays</h1>
+            <p class="intro-text">
+                Select a state or Union Territory to view its public holiday list. Choose a year to open the corresponding calendar.
+            </p>
+        </div>
+
+        <div class="state-count" aria-live="polite">
+            <span class="count-number">{{ filteredStates.length }}</span>
+            <span class="count-label">
+                {{ filteredStates.length === 1 ? 'location' : 'states & union territories' }}
+            </span>
+        </div>
+    </header>
+
+    <div class="state-toolbar">
+        <div class="search-control">
+            <label for="state-search">Search state or Union Territory</label>
+            <input id="state-search" type="search" placeholder="Search by name..." [value]="searchTerm" (input)="onSearchChange($event)" autocomplete="off" />
+        </div>
+
+        <div class="year-control">
+            <label for="holiday-year">Select Year</label>
+            <select id="holiday-year" [value]="selectedYear" (change)="onYearChange($event)">
+                @for (year of years; track year) {
+                <option [value]="year">{{ year }}</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="state-grid" aria-label="Indian states and Union Territories">
+        @for (state of filteredStates; track state.slug) {
+        <a class="state-card" [routerLink]="['/holiday_list', state.slug, selectedYear]" [attr.aria-label]="'View ' + state.name + ' holidays for ' + selectedYear">
+            <span class="state-name">{{ state.name }}</span>
+            <span class="effective-date">Effective date: {{ effectiveDate }}</span>
+            <span class="state-category">
+                {{ state.category === 'Union Territory' ? 'Union Territory' : 'State' }}
+            </span>
+        </a>
+        } @empty {
+        <div class="empty-state">
+            <strong>No matching state found</strong>
+            <span>Try another state or Union Territory name.</span>
+            <button type="button" (click)="searchTerm = ''">Clear search</button>
+        </div>
+        }
+    </div>
+
+    <p class="page-note">
+        Select a card to view the holiday calendar for the chosen location and year.
+    </p>
+</section>

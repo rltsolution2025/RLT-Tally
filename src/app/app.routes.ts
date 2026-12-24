@@ -151,7 +151,7 @@ import { SamplePage2 } from './page/sample-page-2/sample-page-2';
 import { AiemProgram } from './specail-programs/aiem-program/aiem-program';
 import { TallyprimeSkillsForAccountingJobs } from './blogs/tallyprime-skills-for-accounting-jobs/tallyprime-skills-for-accounting-jobs';
 import { HolidayCalendar } from './holidays-list/holiday-calendar/holiday-calendar';
-
+import { HolidayStateList } from './holidays-list/holiday-state-list/holiday-state-list';
 export const routes: Routes = [
   { path: '', component: Home, pathMatch: 'full' },
   { path: 'header', component: Header },
@@ -471,9 +471,33 @@ export const routes: Routes = [
   { path: 'future-tech-programs-for-kids', component: KidsProgram },
   { path: 'aiem-program', component: AiemProgram },
 
-  //Calender 
-  { path: 'holiday_list', redirectTo: 'holiday_list/2027', pathMatch: 'full' },
-  { path: 'holiday_list/:year', component: HolidayCalendar },
+  // ==========================================
+  // INDIA STATE-WISE HOLIDAY CALENDAR
+  // ==========================================
+
+  // State selection page: /holiday_list/
+  {
+    path: 'holiday_list',
+    component: HolidayStateList,
+    pathMatch: 'full',
+  },
+
+  // State-specific holiday calendar:
+  // /holiday_list/tamil-nadu/2025/
+  // /holiday_list/karnataka/2026/
+  // /holiday_list/andaman-and-nicobar-islands/2026/
+  {
+    path: 'holiday_list/:state/:year',
+    component: HolidayCalendar,
+  },
+
+  // Backward-compatible redirect for old year-only URLs:
+  // /holiday_list/2025/ -> /holiday_list/tamil-nadu/2025/
+  {
+    path: 'holiday_list/:year',
+    redirectTo: '/holiday_list/tamil-nadu/:year',
+    pathMatch: 'full',
+  },
 ];
 
 /**
