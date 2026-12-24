@@ -332,7 +332,7 @@ export class HolidayCalendar implements OnInit, OnDestroy {
 
       // The URL must contain a valid state slug from state-data.ts.
       if (!state) {
-        void this.router.navigate(['/holiday_list'], { replaceUrl: true });
+        void this.router.navigate(['/holidays'], { replaceUrl: true });
         return;
       }
 
@@ -351,7 +351,7 @@ export class HolidayCalendar implements OnInit, OnDestroy {
       // All states support the same 2019-2027 year range.
       if (!this.availableYears.includes(routeYear)) {
         void this.router.navigate(
-          ['/holiday_list', state.slug, DEFAULT_HOLIDAY_YEAR],
+          ['/holidays', state.slug, DEFAULT_HOLIDAY_YEAR],
           { replaceUrl: true },
         );
         return;
@@ -419,7 +419,7 @@ export class HolidayCalendar implements OnInit, OnDestroy {
 
     if (this.selectedState && this.availableYears.includes(year)) {
       void this.router.navigate([
-        '/holiday_list',
+        '/holidays',
         this.selectedState.slug,
         year,
       ]);
