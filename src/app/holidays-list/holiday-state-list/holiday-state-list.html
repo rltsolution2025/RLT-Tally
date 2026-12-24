@@ -34,7 +34,7 @@
 
     <div class="state-grid" aria-label="Indian states and Union Territories">
         @for (state of filteredStates; track state.slug) {
-        <a class="state-card" [routerLink]="['/holiday_list', state.slug, selectedYear]" [attr.aria-label]="'View ' + state.name + ' holidays for ' + selectedYear">
+        <a class="state-card" [routerLink]="['/holidays', state.slug, selectedYear]" [attr.aria-label]="'View ' + state.name + ' holidays for ' + selectedYear">
             <span class="state-name">{{ state.name }}</span>
             <span class="effective-date">Effective date: {{ effectiveDate }}</span>
             <span class="state-category">
