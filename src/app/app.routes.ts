@@ -475,9 +475,9 @@ export const routes: Routes = [
   // INDIA STATE-WISE HOLIDAY CALENDAR
   // ==========================================
 
-  // State selection page: /holiday_list/
+  // State selection page: /holidays/
   {
-    path: 'holiday_list',
+    path: 'holidays',
     component: HolidayStateList,
     pathMatch: 'full',
   },
@@ -487,15 +487,15 @@ export const routes: Routes = [
   // /holiday_list/karnataka/2026/
   // /holiday_list/andaman-and-nicobar-islands/2026/
   {
-    path: 'holiday_list/:state/:year',
+    path: 'holidays/:state/:year',
     component: HolidayCalendar,
   },
 
   // Backward-compatible redirect for old year-only URLs:
-  // /holiday_list/2025/ -> /holiday_list/tamil-nadu/2025/
+  // /holidays/2025/ -> /holidays/tamil-nadu/2025/
   {
-    path: 'holiday_list/:year',
-    redirectTo: '/holiday_list/tamil-nadu/:year',
+    path: 'holidays/:year',
+    redirectTo: '/holidays/tamil-nadu/:year',
     pathMatch: 'full',
   },
 ];
