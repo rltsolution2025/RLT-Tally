@@ -152,6 +152,8 @@ import { AiemProgram } from './specail-programs/aiem-program/aiem-program';
 import { TallyprimeSkillsForAccountingJobs } from './blogs/tallyprime-skills-for-accounting-jobs/tallyprime-skills-for-accounting-jobs';
 import { HolidayCalendar } from './holidays-list/holiday-calendar/holiday-calendar';
 import { HolidayStateList } from './holidays-list/holiday-state-list/holiday-state-list';
+import { HowToFindOutstandingPaymentsInTallyprime } from './blogs/how-to-find-outstanding-payments-in-tallyprime/how-to-find-outstanding-payments-in-tallyprime';
+import { TallyCourseForWorkingProfessionals } from './components/tally-course-for-working-professionals/tally-course-for-working-professionals';
 export const routes: Routes = [
   { path: '', component: Home, pathMatch: 'full' },
   { path: 'header', component: Header },
@@ -440,6 +442,7 @@ export const routes: Routes = [
   },
   { path: 'generate-payslips-in-tallyprime', component: GeneratePayslipsInTallyprime },
   { path: 'import-excel-data-into-tallyprime', component: ImportExcelDataIntoTallyprime },
+  { path: 'how-to-find-outstanding-payments-in-tallyprime', component: HowToFindOutstandingPaymentsInTallyprime },
   {
     path: 'how-to-backup-and-restore-company-data-in-tallyprime',
     component: HowToBackupAndRestoreCompanyDataInTallyprime,
@@ -498,6 +501,8 @@ export const routes: Routes = [
     redirectTo: '/holidays/tamil-nadu/:year',
     pathMatch: 'full',
   },
+
+  { path: 'tally-course-for-working-professionals', component: TallyCourseForWorkingProfessionals },
 ];
 
 /**
